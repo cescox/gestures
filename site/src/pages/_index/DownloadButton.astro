@@ -1,0 +1,62 @@
+---
+import { DOWNLOAD, TITLE } from "./project";
+
+const subject = encodeURIComponent(TITLE);
+const address = encodeURIComponent(Astro.url.href);
+---
+
+<a class="download" href={DOWNLOAD}>
+  Download for Mac
+</a>
+{/* On a phone, which can't open the app: the page goes to a Mac by AirDrop, a message or a note. */}
+<a class="send" href={`mailto:?subject=${subject}&body=${address}`}>
+  Send to your Mac
+</a>
+
+<script>
+  const buttons = (name: string) => document.querySelectorAll<HTMLAnchorElement>(name);
+
+  for (const button of buttons(".send")) {
+    button.addEventListener("click", (event) => {
+      if (!navigator.share) return;
+      event.preventDefault();
+      // Closing the sheet without sending is reported as an error.
+      navigator.share({ title: document.title, url: location.pathname }).catch(() => {});
+    });
+  }
+
+  // macOS refuses the app the first time, so the steps to open it are shown as it downloads.
+  for (const button of buttons(".download")) {
+    button.addEventListener("click", () => {
+      const steps = document.querySelector<HTMLElement>("#install ol")!;
+      steps.scrollIntoView({ block: "nearest" });
+      steps.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .send {
+    display: none;
+  }
+
+  @media (pointer: coarse) {
+    .download {
+      display: none;
+    }
+
+    .send {
+      display: inline-block;
+    }
+  }
+</style>

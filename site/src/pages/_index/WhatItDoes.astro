@@ -1,0 +1,130 @@
+---
+import Demo from "@/demo/Demo.astro";
+import type { Tile } from "@/demo/page/tiles";
+
+/** From what opens the most, down to what asks for something of one's own. */
+const tiles: Tile[] = [
+  {
+    title: "Press any keyboard shortcut",
+    message: "The ones you use all day, and the ones you never remember.",
+    examples: ["fill", "lock-screen"],
+    picture: "keyboard",
+  },
+  {
+    title: "Write with your voice",
+    message: "Start your Mac's Dictation, wherever you're writing.",
+    examples: ["dictation"],
+    picture: {
+      desktop: {
+        windows: [
+          {
+            app: "notes",
+            place: { x: 60, y: 60, width: 760, height: 480 },
+            writing: { text: "Tell Anna the train is at nine.", written: 0 },
+          },
+        ],
+      },
+      area: { x: 290, y: 44, width: 560 },
+    },
+  },
+  {
+    title: "Middle click",
+    message: "The button your trackpad never had. Open a link in a new tab.",
+    examples: ["open-link"],
+    picture: {
+      desktop: {
+        windows: [
+          {
+            app: "browser",
+            place: { x: 60, y: 60, width: 700, height: 440 },
+            tabs: [{ page: "bread", scrolled: 610 }, { page: "radio" }],
+          },
+        ],
+        pointer: { x: 470, y: 366 },
+      },
+      area: { x: 40, y: 40, width: 740 },
+    },
+  },
+  {
+    title: "Middle drag",
+    message: "Turn and pan around in 3D and CAD apps, without a mouse.",
+    examples: ["middle-drag"],
+    picture: {
+      desktop: { windows: [{ app: "modeller" }], pointer: { x: 400, y: 520 } },
+      area: { x: 40, y: 134, width: 868 },
+    },
+  },
+  {
+    title: "Control your music",
+    message: "Play, skip or change the volume, whatever app you're in.",
+    examples: ["play-pause"],
+    picture: {
+      desktop: {
+        windows: [
+          {
+            app: "music",
+            place: { x: 700, y: 146, width: 560, height: 300 },
+            song: { elapsed: 83, isPlaying: false },
+          },
+        ],
+      },
+      area: { x: 632, y: 34, width: 664 },
+    },
+  },
+  {
+    title: "Open any app or site",
+    message: "The one you need, in front of you at once.",
+    examples: ["open-browser", "open-website"],
+    picture: {
+      desktop: {
+        windows: [
+          {
+            app: "browser",
+            place: { x: 380, y: 456, width: 536, height: 292 },
+            tabs: [{ page: "walk", scrolled: 100 }],
+            inDock: 1,
+          },
+        ],
+      },
+      area: { x: 338, y: 437, width: 620 },
+    },
+  },
+  {
+    title: "Run your own Shortcuts",
+    message: "Whatever you've automated, started with one move.",
+    examples: ["run-shortcut"],
+    picture: {
+      desktop: {
+        windows: [{ app: "shortcuts", place: { x: 878, y: 52, width: 560, height: 420 } }],
+      },
+      area: { x: 860, y: 34, width: 436 },
+    },
+  },
+];
+---
+
+<section>
+  <header>
+    <h2>What you do most, one gesture away.</h2>
+    <p class="lead">
+      Every gesture starts empty, and does what you give it. On a MacBook, or with a Magic Trackpad.
+    </p>
+  </header>
+  <Demo
+    device="magic-trackpad"
+    movement="nine-gestures"
+    actions={[
+      "dictation",
+      "fill",
+      "open-link",
+      "middle-drag",
+      "play-pause",
+      "lock-screen",
+      "open-browser",
+      "open-website",
+      "run-shortcut",
+    ]}
+    {tiles}
+    description="A hand makes one gesture after another on a Magic Trackpad, and each sets something off on a Mac: a note that writes itself by voice, a keyboard shortcut, a link in a new tab, a 3D model that turns, music that plays, another keyboard shortcut, an app that opens from the Dock, a website, and a Shortcut that runs."
+  />
+</section>

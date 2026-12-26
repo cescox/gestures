@@ -1,0 +1,218 @@
+---
+import {
+  isArrow,
+  isCornerSymbol,
+  keyboardRows,
+  MODIFIER_SYMBOLS,
+} from "../devices/keyboard-layout";
+import type { ActionName } from "../macos/actions";
+import { captions } from "./captions";
+
+type Props = {
+  /** Those whose keys the demo presses. */
+  actions: ActionName[];
+};
+
+const { actions } = Astro.props;
+
+/** What is printed on a key, one line over the other, and how. */
+function printOn(legend: string): { lines: string[]; look: "middle" | "corner" | "corners" } {
+  const symbol = MODIFIER_SYMBOLS[legend];
+  if (symbol) return { lines: [symbol, legend], look: "corners" };
+  if (legend === "fn" || isCornerSymbol(legend)) return { lines: [legend], look: "corner" };
+  return { lines: [...legend], look: "middle" };
+}
+
+// The function keys are out of the picture.
+const rows = keyboardRows.slice(1).map((row) =>
+  row.map((key, i) => ({
+    ...key,
+    ...printOn(key.legend),
+    side: i < row.length / 2 ? "left" : "right",
+    pressedBy: [] as ActionName[],
+  })),
+);
+
+// Of two alike, the one on the left.
+for (const action of actions) {
+  const caption = captions[action];
+  if (!("keys" in caption)) throw new Error(`${action} has no keys to press`);
+  for (const name of caption.keys) {
+    const key = rows.flat().find(({ legend, lines }) => legend === name || lines.includes(name));
+    if (!key) throw new Error(`No key for ${name}`);
+    key.pressedBy.push(action);
+  }
+}
+---
+
+{/* A MacBook's keyboard, seen from above. */}
+<div class="keyboard">
+  {rows.map((row) => (
+    <div class="row">
+      {row.map(({ legend, width, lines, look, side, pressedBy }) =>
+        isArrow(legend) ? (
+          <div class="arrows">
+            {lines.map((arrow) => (
+              <span class="key">{arrow}</span>
+            ))}
+          </div>
+        ) : (
+          <span
+            class:list={["key", look, side]}
+            style={{ flexGrow: width }}
+            data-pressed-by={pressedBy.length ? pressedBy.join(" ") : undefined}
+          >
+            {lines.map((line) => (
+              <span>{line}</span>
+            ))}
+          </span>
+        ),
+      )}
+    </div>
+  ))}
+  {actions.map((action) => (
+    <div class="name" data-action={action}>
+      {captions[action].name}
+    </div>
+  ))}
+</div>
+
+<style>
+  .keyboard {
+    position: relative;
+    --margin: 1.5cqi;
+    /* From one letter key to the next. */
+    --pitch: calc((100cqi - 2 * var(--margin)) / 14.5);
+    --space: calc(var(--pitch) * 0.12);
+    display: flex;
+    flex-direction: column;
+    /* The number keys go on past the top. */
+    justify-content: flex-end;
+    gap: var(--space);
+    height: 100%;
+    padding: var(--margin);
+    overflow: hidden;
+    background: #060607;
+    font-size: calc(var(--pitch) * 0.36);
+    line-height: 1;
+  }
+
+  .row,
+  .arrows {
+    display: flex;
+    flex: none;
+    gap: var(--space);
+  }
+
+  .row {
+    height: calc(var(--pitch) * 0.87);
+  }
+
+  .key {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22em;
+    border-radius: calc(var(--pitch) * 0.13);
+    background: linear-gradient(#2b2b2f, #222225);
+    /* The light on its far edge. */
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13);
+    color: #ececf0;
+    transition: 0.3s;
+  }
+
+  /* Two characters, one over the other. */
+  .middle:has(:nth-child(2)) {
+    font-size: 0.8em;
+  }
+
+  .corner,
+  .corners {
+    justify-content: flex-end;
+    padding: calc(var(--pitch) * 0.13);
+    font-size: 0.86em;
+  }
+
+  .left {
+    align-items: flex-start;
+  }
+
+  .right {
+    align-items: flex-end;
+  }
+
+  /* A symbol towards the middle of the keyboard, and its name in the corner nearest the edge. */
+  .corners {
+    justify-content: space-between;
+  }
+
+  .corners :first-child {
+    align-self: flex-end;
+  }
+
+  .corners.right :first-child {
+    align-self: flex-start;
+  }
+
+  .corners :last-child {
+    font-size: 0.72em;
+  }
+
+  .middle {
+    align-items: center;
+  }
+
+  .arrows {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1px;
+  }
+
+  .arrows .key {
+    flex: none;
+    height: calc(50% - 0.5px);
+    font-size: 0.5em;
+  }
+
+  .key[data-pressed] {
+    background: var(--accent);
+    color: #fff;
+    scale: 0.95;
+    transition-duration: 0.1s;
+  }
+
+  /* After the ones held down with it. */
+  .middle[data-pressed] {
+    transition-delay: 0.14s;
+  }
+
+  /* What the keys do, for as long as they are down. Over the keys on the right, as most shortcuts
+     are on the left. */
+  .name {
+    position: absolute;
+    top: 50%;
+    left: 75%;
+    padding: 0.62em 0.95em;
+    border-radius: 0.8em;
+    background: #fff;
+    box-shadow: 0 0.5em 1.6em rgb(0 0 0 / 0.55);
+    color: var(--ink);
+    font-size: max(15px, 3.2cqi);
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    opacity: 0;
+    translate: -50% -50%;
+    scale: 0.94;
+    transition: 0.2s ease-in;
+  }
+
+  .name[data-shown] {
+    opacity: 1;
+    scale: 1;
+    transition: 0.24s 0.14s ease-out;
+  }
+</style>

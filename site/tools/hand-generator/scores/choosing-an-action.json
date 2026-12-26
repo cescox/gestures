@@ -1,0 +1,32 @@
+{
+  "seconds": 14.4,
+  "right": [
+    { "at": 0, "fingers": 1, "do": "rest" },
+    { "at": 0.4, "fingers": 1, "do": "trace", "from": [-0.6, 0.6], "by": [1.484, -1.385] },
+    { "at": 1.7, "fingers": 1, "do": "click" },
+    { "at": 2.3, "fingers": 1, "do": "trace", "by": [0.1, -0.45] },
+    { "at": 3.1, "fingers": 1, "do": "click" },
+    {
+      "at": 3.8,
+      "fingers": 1,
+      "do": "trace",
+      "from": [-0.1, -1.6],
+      "by": [0.033, 2.896],
+      "for": 1.4
+    },
+    { "at": 5.6, "fingers": 1, "do": "click" },
+    { "at": 6.3, "fingers": 1, "do": "trace", "from": [0, 1.0], "by": [0.11, -2.434] },
+    { "at": 7.5, "fingers": 1, "do": "click" },
+    {
+      "at": 8.5,
+      "fingers": 1,
+      "do": "trace",
+      "from": [1.2, -0.3],
+      "by": [-3.24, 0.25],
+      "for": 1.4
+    },
+    { "at": 10.2, "fingers": 1, "do": "click" },
+    { "at": 11.8, "fingers": 4, "do": "click", "from": [-0.1, 0.1] },
+    { "at": 13.3, "fingers": 1, "do": "rest", "from": [0, 0] }
+  ]
+}

@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from "astro";
+
+type Props = {
+  picture: ImageMetadata;
+  /** The narrowest frame the whole of the device fits in, as width over height. */
+  narrowest: number;
+  /** Whether it is the first thing on the page. */
+  isFirst: boolean;
+};
+
+const { picture, narrowest, isFirst } = Astro.props;
+---
+
+{/* The demo as it begins, to see until it can draw itself. It takes seconds the first time. */}
+<img
+  src={picture.src}
+  width={picture.width}
+  height={picture.height}
+  alt=""
+  style={`--narrowest: ${narrowest}`}
+  decoding={isFirst ? "sync" : "async"}
+  loading={isFirst ? "eager" : "lazy"}
+  fetchpriority={isFirst ? "high" : "auto"}
+/>
+
+<style>
+  /* In the middle of its frame, twice as tall, as the arm and the shadows go past it. In a narrow
+     frame it is smaller, as the camera has it. */
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: calc(2 * min(100cqh, 100cqw / var(--narrowest)));
+    translate: -50% -50%;
+  }
+</style>

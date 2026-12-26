@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light;
+  --ink: #1d1d1f;
+  --muted: #6a6a70;
+  --paper: #fff;
+  /* What the hand and its device stand on. */
+  --desk: #f1f1f4;
+  --line: #d8d8dd;
+  --accent: #0070f5;
+  font:
+    17px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(min(38px, 9.5vw), min(4.4vw, 8vh), 72px);
+}
+
+h2 {
+  font-size: clamp(30px, 3.6vw, 52px);
+}
+
+h3,
+dt {
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* A section of the page: its content no wider than reads well, and its heading over it. */
+main > section:not(:first-child) {
+  padding: 112px max(24px, (100vw - 1160px) / 2);
+}
+
+section > header {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+section > header .lead {
+  max-width: 60ch;
+  margin: 14px auto 0;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: clamp(17px, 15.4px + 0.4vw, 20px);
+  text-wrap: balance;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

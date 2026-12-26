@@ -1,0 +1,100 @@
+---
+import type { Step } from "./steps";
+
+type Props = {
+  steps: Step[];
+  /** For what is done one after the other. */
+  areNumbered?: boolean;
+};
+
+const { steps, areNumbered } = Astro.props;
+---
+
+{/* The demo marks the one it is at as current, and says how much of it is over. */}
+<ol class:list={{ numbered: areNumbered }}>
+  {steps.map(({ title, message }) => (
+    <li>
+      <h3>{title}</h3>
+      {message && <p>{message}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  /* Whoever shows them says whether they go in a row or a column, and how large. */
+  ol {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: var(--steps-flow, column);
+    gap: var(--steps-gap, 28px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  li {
+    position: relative;
+    padding-top: 16px;
+    transition: color 0.3s;
+  }
+
+  /* A line that fills as the step goes by: what is playing goes on by itself, and for how long. */
+  li::before,
+  li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--line);
+  }
+
+  li::after {
+    background: var(--ink);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    /* Or the words are painted again each time it grows. */
+    will-change: transform;
+  }
+
+  /* While one is current, the others step back. */
+  ol:has([data-current]) li:not([data-current]) {
+    color: var(--muted);
+  }
+
+  h3 {
+    font-size: var(--step-title-size, 19px);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .numbered h3::before {
+    content: counter(list-item);
+    display: inline-grid;
+    place-items: center;
+    width: 1.7em;
+    height: 1.7em;
+    margin-right: 0.6em;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.1em;
+    font-size: 0.62em;
+    letter-spacing: 0;
+    vertical-align: 0.18em;
+  }
+
+  .numbered [data-current] h3::before {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  p {
+    display: var(--step-message, block);
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+</style>

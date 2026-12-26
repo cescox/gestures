@@ -1,0 +1,87 @@
+---
+import type { ActionName } from "../macos/actions";
+import ActionFace from "./ActionFace.astro";
+import { captions } from "./captions";
+
+type Props = { action: ActionName };
+
+const { action } = Astro.props;
+---
+
+<div class="caption" data-action={action}>
+  <small>Example action</small>
+  <div class="card">
+    <ActionFace {action} />
+    <p>{captions[action].name}</p>
+  </div>
+</div>
+
+<style>
+  .caption {
+    grid-area: 1 / 1;
+    font-size: var(--name-size, clamp(13px, 2.1cqh, 16px));
+    text-align: left;
+    /* Hidden too, not only transparent: each one would still cost a phone a layer. */
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.2s ease-in;
+    transition-property: opacity, visibility;
+  }
+
+  .caption[data-shown] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.18s ease-out;
+  }
+
+  /* In line with what is in the card. */
+  small {
+    display: block;
+    margin: 0 0 0.6em 1.15em;
+    color: var(--muted);
+    font-size: max(12px, 0.7em);
+    line-height: 1.2;
+  }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.62em 1em 0.62em 0.7em;
+    border-radius: 1.05em;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.05),
+      0 0.1em 0.3em rgb(0 0 0 / 0.05),
+      0 0.7em 1.9em rgb(20 20 50 / 0.13);
+  }
+
+  p {
+    margin: 0;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Out of the Mac's side, a little past its place and back; away faster, and less far. */
+    .card {
+      transform: translateX(-0.5em) scale(0.96);
+      transform-origin: left center;
+      transition: transform 0.2s ease-in;
+    }
+
+    .caption[data-shown] .card {
+      transform: none;
+      transition: none;
+      animation: arrive 0.5s cubic-bezier(0.25, 1.35, 0.45, 1);
+    }
+  }
+
+  @keyframes arrive {
+    0% {
+      transform: translateX(-1.6em) scale(0.86);
+    }
+  }
+</style>

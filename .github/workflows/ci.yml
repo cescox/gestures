@@ -27,6 +27,7 @@ on:
       - .github/readme/**
       - .github/ISSUE_TEMPLATE/**
       - site/**
+      - .github/workflows/site.yml
   pull_request:
     paths-ignore: *unbuilt
   workflow_dispatch:

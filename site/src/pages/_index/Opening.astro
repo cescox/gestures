@@ -1,0 +1,114 @@
+---
+import Demo from "@/demo/Demo.astro";
+import type { FollowUp } from "@/demo/follow-up";
+import type { Desktop } from "@/demo/macos/desktop";
+import DownloadButton from "./DownloadButton.astro";
+import { SUMMARY } from "./project";
+
+const desktop: Desktop = {
+  windows: [
+    { app: "music", song: { elapsed: 83, isPlaying: false } },
+    {
+      app: "browser",
+      place: { x: 28, y: 48, width: 880, height: 700 },
+      tabs: [{ page: "walk" }, { page: "radio" }],
+      inDock: 1,
+    },
+    {
+      app: "notes",
+      place: { x: 72, y: 92, width: 800, height: 480 },
+      writing: { text: "Don't forget the tent and the good coffee.", written: 0 },
+    },
+  ],
+  // Where each article's link to the next one comes to a stop under it.
+  pointer: { x: 520, y: 600 },
+  // The gesture made here with four fingers, as the app has it. The rest are still empty.
+  gestures: {
+    actions: {
+      "1 Tap": { name: "Play / Pause", media: "play-pause" },
+    },
+  },
+};
+
+const followUp: FollowUp = {
+  title: "How it works",
+  movement: "choosing-an-action",
+  actions: ["fill"],
+  steps: [
+    {
+      title: "Pick a gesture.",
+      message: "With three fingers or more, so pointing and scrolling stay as they are.",
+      at: 0,
+    },
+    {
+      title: "Give it an action.",
+      message: "Anything on the list, or any app, shortcut or key combination of yours.",
+      at: 1.9,
+    },
+    { title: "Then just use it.", message: "It works at once, in every app.", at: 8.3 },
+  ],
+  views: [
+    { view: "display", at: -2 },
+    { view: "whole", at: 8.5 },
+    // Where it begins, before the next round.
+    { view: "display", at: 14.9 },
+  ],
+  pause: 2,
+};
+---
+
+<section>
+  <Demo
+    device="macbook"
+    {desktop}
+    movement="six-gestures"
+    actions={["dictation", "open-browser", "open-link", "close-tab", "reopen-tab", "play-pause"]}
+    {followUp}
+    showsNames
+    description="A hand on a MacBook's trackpad makes one gesture after another, and each does something else: it starts Dictation, and a note writes itself; it opens the browser, opens a link in a new tab, closes a tab, brings it back and plays the music. Then the Gestures app opens on the Mac's screen, an empty gesture is given an action, and the hand makes it: the window in front fills the screen."
+  >
+    <header>
+      <h1>Your gestures, the actions you choose.</h1>
+      <p class="lead">{SUMMARY}</p>
+      <div class="ways">
+        <DownloadButton />
+        <a href="#homebrew">or install with Homebrew</a>
+      </div>
+    </header>
+  </Demo>
+</section>
+
+<style>
+  header {
+    /* Under the name of the app, which is over it. */
+    padding: max(6vh, 58px) 24px 0;
+  }
+
+  .lead {
+    max-width: 62ch;
+    margin: 16px auto 20px;
+  }
+
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .ways a {
+    color: var(--muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    /* A phone only sends the page to a Mac. */
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+</style>

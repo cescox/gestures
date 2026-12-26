@@ -1,0 +1,432 @@
+---
+import ActionCaption from "./page/ActionCaption.astro";
+import PlayButton from "./page/PlayButton.astro";
+import Steps from "./page/Steps.astro";
+import Still from "./page/Still.astro";
+import { stills } from "./page/stills";
+import Tiles from "./page/Tiles.astro";
+import type { SceneOptions } from "./scene";
+import { narrowestFrame } from "./stage/camera";
+
+type Props = SceneOptions & {
+  /** What the demo shows, for whoever cannot see it. */
+  description: string;
+  /** Whether each action is named beside the Mac, while it happens. */
+  showsNames?: boolean;
+};
+
+const { description, showsNames, ...scene } = Astro.props;
+const { device, movement, actions, steps, tiles, followUp } = scene;
+const still = stills[movement];
+---
+
+{/* Its slot is for words above the device, on the same desk. */}
+<gesture-demo
+  data-scene={JSON.stringify(scene)}
+  data-device={device}
+  data-follow-up={followUp && ""}
+>
+  <div class="view">
+    <canvas class="stage" role="img" aria-label={description}></canvas>
+    {still && (
+      <div class="frame still">
+        <Still picture={still} narrowest={narrowestFrame(device)} isFirst={!!followUp} />
+      </div>
+    )}
+    <div class="words" data-of="opening">
+      <slot />
+    </div>
+    <div class="frame">
+      {showsNames && (
+        <div class="captions" data-of="opening" aria-hidden="true">
+          {[...new Set(actions)].map((action) => (
+            <ActionCaption {action} />
+          ))}
+        </div>
+      )}
+    </div>
+    {followUp && (
+      <>
+        <div class="frame grown" />
+        <div class="words" data-of="follow-up" data-gone>
+          <h2 class="visually-hidden">{followUp.title}</h2>
+          <Steps steps={followUp.steps ?? []} areNumbered />
+        </div>
+      </>
+    )}
+    {tiles && <Tiles {tiles} />}
+    <PlayButton class="play" aria-description={description} />
+  </div>
+  <p class="description">{description}</p>
+  {steps && (
+    <div class="steps">
+      <Steps {steps} />
+    </div>
+  )}
+</gesture-demo>
+
+<script>
+  import "./gesture-demo";
+</script>
+
+<style>
+  gesture-demo {
+    display: block;
+  }
+
+  .view {
+    position: relative;
+    display: grid;
+  }
+
+  .stage {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--desk);
+    pointer-events: none;
+  }
+
+  .words,
+  .frame {
+    position: relative;
+  }
+
+  .frame {
+    container-type: size;
+    /* Nothing in it is clicked, and it can be over a button. */
+    pointer-events: none;
+  }
+
+  /* The still until the demo can draw itself, and nothing named until then: as the page opens, the
+     names would be seen fading away. */
+  gesture-demo[data-drawn] .still,
+  gesture-demo:not([data-drawn]) .captions {
+    display: none;
+  }
+
+  .steps {
+    margin-top: 32px;
+
+    @media (max-width: 820px) {
+      --steps-flow: row;
+      --steps-gap: 20px;
+    }
+  }
+
+  /* Beside the Mac, which is drawn to the height of the canvas, in its middle. */
+  .captions {
+    position: absolute;
+    top: 27cqh;
+    left: calc(50% + 40cqh);
+    display: grid;
+    justify-items: start;
+  }
+
+  .play {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* A demo in the middle of a page: the hands and the device on a card. */
+  gesture-demo:not([data-follow-up]) {
+    .stage {
+      /* As tall as its row, whatever the size of the canvas's own picture. */
+      height: 0;
+      min-height: 100%;
+      border-radius: 18px;
+    }
+
+    .still {
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    .words {
+      display: none;
+    }
+
+    &[data-device="macbook"] {
+      .view {
+        aspect-ratio: 2;
+
+        @media (max-width: 820px) {
+          aspect-ratio: 1;
+        }
+      }
+
+      :is(.stage, .frame) {
+        grid-area: 1 / 1;
+      }
+    }
+  }
+
+  /* The trackpad in the middle of the last two rows, with what its gestures do round it. */
+  gesture-demo[data-device="magic-trackpad"] {
+    .view {
+      grid-template-columns: repeat(4, 1fr);
+      --gap: 20px;
+      gap: var(--gap);
+      /* All of it on the screen at once, in a window with nearly the height for it. */
+      width: clamp(min(100%, 980px), (100svh - 40px) * 1.36, 100%);
+      margin: 0 auto;
+    }
+
+    :is(.stage, .frame, .play) {
+      grid-area: 2 / 2 / 4 / 4;
+    }
+
+    /* In a corner of the hand's cell, clear of the arm. */
+    .play {
+      top: 16px;
+      bottom: auto;
+    }
+
+    /* The hand over what it does. */
+    @media (max-width: 1000px) {
+      .view {
+        --gap: 14px;
+      }
+
+      :is(.stage, .frame, .play) {
+        grid-area: 1 / 1 / 2 / -1;
+      }
+
+      .stage {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 2;
+      }
+    }
+
+    /* The hand stays on the screen while the reader goes down what it does. */
+    @media (max-width: 640px) {
+      .view {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      :is(.stage, .frame, .play) {
+        position: sticky;
+        z-index: 2;
+        top: 10px;
+      }
+
+      .stage {
+        aspect-ratio: 1.6;
+      }
+
+      :is(.stage, .frame) {
+        margin-bottom: 10px;
+      }
+
+      /* Behind the card, and square, or what goes under it would show past its round corners. It
+         ends softly, or the last line of a tile would stay in sight. */
+      .frame:not(.still) {
+        z-index: 1;
+        background: var(--paper);
+        box-shadow:
+          0 0 0 14px var(--paper),
+          0 8px 8px 10px var(--paper);
+      }
+
+      .play {
+        top: 20px;
+        align-self: start;
+        justify-self: end;
+        /* As tall as the card with its margin, to leave the screen with it. */
+        margin: 10px 10px calc(100% / 1.6 - 40px);
+      }
+    }
+  }
+
+  /* The opening of the page: the words, and the device in what is left. In a tall window it stops
+     before the Mac is too large to leave room beside it. */
+  [data-follow-up] {
+    overflow: clip;
+
+    .view {
+      grid-template-rows: auto var(--device-row, minmax(420px, 54vw));
+    }
+
+    /* Behind the words, and as wide as the page, so nothing cuts the shadows off. */
+    .stage {
+      position: absolute;
+      inset: 0;
+      grid-area: 1 / 1 / 3 / 2;
+      height: calc(100% + var(--past-view, 0px));
+    }
+
+    :is(.frame, .play) {
+      grid-area: 2 / 1 / 3 / 2;
+    }
+
+    /* Down to where the canvas ends, over whatever is above. */
+    .still {
+      clip-path: inset(-100vh 0 calc(-1 * var(--past-view, 0px)));
+    }
+
+    .words[data-of="opening"] {
+      grid-row: 1;
+      text-align: center;
+    }
+
+    [data-of="follow-up"] {
+      width: min(1160px, 100% - 48px);
+      margin: 48px auto;
+
+      /* The three lines say enough, and the Mac needs the room. */
+      @media (max-width: 820px) {
+        --steps-gap: 14px;
+        --step-title-size: 16px;
+        --step-message: none;
+      }
+    }
+
+    .grown {
+      display: none;
+    }
+
+    @media (aspect-ratio <= 1), (width <= 740px) {
+      /* Room for the name of what is happening, over the Mac. */
+      --name-size: clamp(13px, 1.6svh, 16px);
+      --name-room: calc(5.2 * var(--name-size));
+      --device-row: minmax(0, max(420px, min(100vw + var(--name-room), 75svh)));
+
+      .frame:not(.grown) {
+        margin-top: var(--name-room);
+      }
+
+      .captions {
+        inset: auto 0 calc(100% - 1cqh);
+        justify-items: center;
+      }
+    }
+  }
+
+  /* The view stays where it is while the reader scrolls on and the Mac grows, in a window with the
+     height for it. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    [data-follow-up]:not([data-failed]) {
+      height: 230svh;
+      /* A phone's window grows as its browser's bars go away, and the arm must reach its new end. */
+      --past-view: calc(100lvh - 100svh);
+
+      .view {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+
+      /* All that follows the scroll is on a layer of its own, or a phone paints the words again at
+         every frame. */
+      .words {
+        opacity: var(--shown);
+        will-change: opacity, translate;
+
+        &[data-gone] {
+          visibility: hidden;
+        }
+      }
+
+      /* A little up as they fade, out of the way of the Mac. */
+      .words[data-of="opening"] {
+        translate: 0 calc((var(--shown, 1) - 1) * 4svh);
+      }
+
+      /* Gone sooner than the words: the Mac grows towards them. */
+      .captions {
+        opacity: calc(var(--shown, 1) * 2 - 1);
+        will-change: opacity;
+      }
+
+      .words[data-of="follow-up"] {
+        position: absolute;
+        top: 28px;
+        right: 0;
+        left: 0;
+        margin-block: 0;
+      }
+
+      /* Over the whole view, and not only the row the first frame is in. */
+      .grown {
+        display: block;
+        position: absolute;
+        grid-area: auto;
+        inset: 150px 0 0;
+
+        @media (max-width: 820px) {
+          top: 110px;
+        }
+      }
+
+      @media (aspect-ratio > 1) and (width > 740px) {
+        --device-row: minmax(0, 54vw);
+      }
+
+      /* Room for the steps beside the Mac. */
+      @media (min-width: 1100px) and (min-aspect-ratio: 3/2) {
+        --margin: max(40px, 50vw - 740px);
+        --column: clamp(230px, 20vw, 300px);
+
+        .words[data-of="follow-up"] {
+          top: 50%;
+          right: auto;
+          left: var(--margin);
+          width: var(--column);
+          margin: 0;
+          translate: 0 -50%;
+          --steps-flow: row;
+          --steps-gap: 34px;
+          --step-title-size: clamp(22px, 2vw, 30px);
+        }
+
+        /* The arm goes on below the window, so the Mac can be larger. */
+        .grown {
+          inset: 0 0 -10svh calc(var(--margin) + var(--column));
+        }
+      }
+    }
+  }
+
+  /* Only for a demo that cannot play: its files did not arrive, or scripts are off. */
+  .description {
+    display: none;
+    place-content: center;
+    max-width: 70ch;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  [data-failed] {
+    &:not([data-follow-up])[data-device="macbook"] .view,
+    :is(.stage, .frame, .play) {
+      display: none;
+    }
+
+    &[data-follow-up] .view {
+      grid-template-rows: none;
+    }
+
+    > .description {
+      display: grid;
+    }
+  }
+
+  @media (scripting: none) {
+    [data-device="macbook"]:not([data-follow-up]) .view,
+    :is(.stage, .frame) {
+      display: none;
+    }
+
+    [data-follow-up] .view {
+      grid-template-rows: none;
+    }
+
+    .description {
+      display: grid;
+    }
+  }
+</style>

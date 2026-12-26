@@ -1,0 +1,173 @@
+---
+import type { ActionName } from "../macos/actions";
+import { captions } from "./captions";
+
+type Props = { action: ActionName };
+
+/** What is drawn on a Mac's own keys. */
+const SIGNS = {
+  microphone:
+    "M12 2.5A3.4 3.4 0 0 1 15.4 5.9v5a3.4 3.4 0 0 1-6.8 0v-5A3.4 3.4 0 0 1 12 2.5zM5.2 10.4h1.8a5 5 0 0 0 10 0h1.8a6.8 6.8 0 0 1-5.9 6.7v2.5h2.9v1.8H8.2v-1.8h2.9v-2.5a6.8 6.8 0 0 1-5.9-6.7z",
+  "play-pause": "M3 5.5v13L13 12zM14.5 6h2.8v12h-2.8zM19 6h2.8v12H19z",
+};
+
+const caption = captions[Astro.props.action];
+---
+
+{/* What an action stands in for: its keys, a mouse, an app's icon or an address. It
+    moves while something it is in is shown. */}
+<div class="face" aria-hidden="true">
+  {"keys" in caption && caption.keys.map((key) => <span class="key">{key}</span>)}
+  {"sign" in caption && (
+    <span class="key">
+      <svg viewBox="0 0 24 24">
+        <path d={SIGNS[caption.sign]} />
+      </svg>
+    </span>
+  )}
+  {"mouse" in caption && (
+    <span class:list={["mouse", caption.mouse]}>
+      <span class="wheel" />
+    </span>
+  )}
+  {"address" in caption && <span class="address">{caption.address}</span>}
+  {/* Drawn in the browser, with the icons of the Dock. */}
+  {"app" in caption && <canvas class="app" data-app={caption.app} width="256" height="256" />}
+</div>
+
+<style>
+  .face {
+    --face: 1.8em;
+    display: flex;
+    justify-content: center;
+    gap: 0.16em;
+    min-width: var(--face);
+    height: var(--face);
+  }
+
+  .key,
+  .mouse {
+    --lift: 0.075em;
+    background: linear-gradient(#fbfbfc, #f1f1f4);
+    box-shadow:
+      0 var(--lift) 0 #cfcfd7,
+      0 0 0 1px rgb(0 0 0 / 0.09);
+  }
+
+  .key {
+    display: grid;
+    place-items: center;
+    width: var(--face);
+    height: calc(var(--face) - var(--lift));
+    border-radius: 0.4em;
+    font-size: 1em;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .key svg {
+    width: 0.92em;
+    fill: currentColor;
+  }
+
+  .mouse {
+    position: relative;
+    width: calc(var(--face) * 0.64);
+    height: calc(var(--face) - var(--lift));
+    border-radius: 0.58em;
+  }
+
+  /* Room to move. */
+  .drag {
+    margin-inline: 0.36em;
+  }
+
+  .wheel {
+    position: absolute;
+    top: 17%;
+    left: calc(50% - 0.095em);
+    width: 0.19em;
+    height: 0.46em;
+    border-radius: 1em;
+    background: var(--accent);
+  }
+
+  /* Seen only while the wheel is pressed. */
+  .wheel::before {
+    content: "";
+    position: absolute;
+    inset: -0.18em -0.22em;
+    border-radius: 1em;
+    background: var(--accent);
+    opacity: 0;
+  }
+
+  .address {
+    display: grid;
+    place-items: center;
+    height: calc(var(--face) - 0.1em);
+    padding: 0 0.7em;
+    border-radius: 1em;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.09);
+    font-size: 0.95em;
+    line-height: 1;
+  }
+
+  /* The icon is three quarters of its canvas, with its shadow round it. */
+  .app {
+    width: calc(var(--face) / 0.75);
+    height: calc(var(--face) / 0.75);
+    margin: calc(var(--face) / -6);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Once it is there, a key goes down by itself. */
+    :global([data-shown]) .key {
+      animation: press 0.36s 0.2s ease-out;
+    }
+
+    :global([data-shown]) .wheel::before {
+      animation: press-wheel 0.5s 0.2s ease-out;
+    }
+
+    /* As the hand goes: to the right, and back. */
+    :global([data-shown]) .drag {
+      animation: drag 3.5s ease-in-out;
+    }
+
+    /* Held down for as long as the mouse moves. */
+    :global([data-shown]) .drag .wheel::before {
+      animation-duration: 3.5s;
+      animation-timing-function: linear;
+    }
+  }
+
+  @keyframes press {
+    30%,
+    55% {
+      transform: translateY(var(--lift));
+      background: #e6e6ec;
+      box-shadow:
+        0 0 0 #cfcfd7,
+        0 0 0 1px rgb(0 0 0 / 0.12);
+    }
+  }
+
+  @keyframes press-wheel {
+    12%,
+    85% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes drag {
+    0%,
+    90% {
+      transform: translateX(-0.36em);
+    }
+    45% {
+      transform: translateX(0.36em);
+    }
+  }
+</style>

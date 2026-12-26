@@ -1,0 +1,80 @@
+---
+import { REPOSITORY } from "./project";
+---
+
+<section id="privacy">
+  <h2>One permission, and nothing to sign up for.</h2>
+  <dl>
+    <div>
+      <dt>What it's for</dt>
+      <dd>
+        The app uses Accessibility, called Device Control and Data Access from macOS 27, to see your
+        gestures and to press keys or click for you. It doesn't read what you type.
+      </dd>
+    </div>
+    <div>
+      <dt>No account</dt>
+      <dd>
+        And no server of ours. If you let it, the app asks GitHub once a day whether a new version
+        is out. It sends nothing about you or your Mac.
+      </dd>
+    </div>
+    <div>
+      <dt>Your Mac's own gestures</dt>
+      <dd>
+        They keep working. If macOS already uses a gesture, the app tells you which setting to turn
+        off to make it yours.
+      </dd>
+    </div>
+    <div>
+      <dt>Open source</dt>
+      <dd>
+        Every release is built from <a href={REPOSITORY}>the public repository</a>. It runs in the
+        App Sandbox, and reads the trackpad through Apple's public API.
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px 64px;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
+    margin: 6px 0 0;
+  }
+
+  dt {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1000px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    dl {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

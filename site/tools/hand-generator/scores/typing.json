@@ -1,0 +1,28 @@
+{
+  "seconds": 16.4,
+  "right": [
+    { "at": 0, "do": "arrive", "for": 1.45 },
+    { "at": 0, "fingers": "keys", "do": "rest" },
+    { "at": 2.2, "do": "type", "text": "Ask Marco for a ride." },
+    { "at": 8.7, "fingers": 4, "do": "rest", "from": [0.9, -1.1], "arm": 1, "thumb": true },
+    { "at": 10.7, "do": "lift" },
+    {
+      "at": 13.5,
+      "fingers": 3,
+      "do": "tap",
+      "from": [-0.15, -1.6],
+      "arm": 1,
+      "thumb": true,
+      "high": 2.1
+    },
+    { "at": 13.84, "fingers": 3, "do": "tap", "thumb": true },
+    { "at": 14.4, "do": "leave", "for": 1.5 }
+  ],
+  "left": [
+    { "at": 0.05, "do": "arrive", "for": 1.45 },
+    { "at": 0, "fingers": "keys", "do": "rest" },
+    { "at": 2.2, "do": "type", "text": "Ask Marco for a ride." },
+    { "at": 8.5, "fingers": "keys", "do": "rest", "from": [3.2, 0.3], "arm": 1 },
+    { "at": 14.75, "do": "leave", "for": 1.4 }
+  ]
+}
