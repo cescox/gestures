@@ -1,16 +1,17 @@
 #!/bin/bash
 #
-# Builds the app as it leaves this repository, for Apple silicon and Intel both, zipped in
-# .build/package/:
+# Builds the app as it leaves this repository, for Apple silicon and Intel both, in .build/package/:
 #
-#   ./scripts/package.sh            Release, the download, with its SHA-256 beside it
-#   ./scripts/package.sh --dogfood  Dogfood, Release with the debug tools, which the UI suite drives
+#   ./scripts/package.sh            Release, the download: a disk image, with its SHA-256 beside it.
+#                                   Needs uv, which runs the tool that lays out its window
+#   ./scripts/package.sh --dogfood  Dogfood, Release with the debug tools, which the UI suite drives,
+#                                   zipped
 #
-# CI builds both once, on one Xcode, and every later step tests or publishes these zips.
+# CI builds both once, on one Xcode, and every later step tests or publishes these files.
 #
 # Release is signed with the release certificate, and the script stops without it. SIGNING_IDENTITY
 # names another certificate, or `-` for ad hoc, which only a fork's pull request should need: it is
-# never given the certificate. Dogfood's zip is always ad hoc: under the release certificate it would
+# never given the certificate. Dogfood is always ad hoc: under the release certificate it would
 # inherit the Accessibility grant of every Mac it reached, debug tools and all. `build.sh --dogfood`
 # is another matter: it never leaves this Mac, so it shares this Mac's grant.
 #
@@ -31,14 +32,14 @@ esac
 SIGNING="--release"
 if [ "$CONFIGURATION" = "Dogfood" ]; then SIGNING="--ad-hoc"; fi
 PRODUCT="$(sed -n 's/^ *APP_NAME: *//p' project.yml)"
-VERSION="$(sed -n 's/^ *MARKETING_VERSION: *"*\([^"]*\)"*/\1/p' project.yml)"
 OUT=".build/package"
 APP="${OUT}/Build/Products/${CONFIGURATION}/${PRODUCT}.app"
-ZIP="${OUT}/${PRODUCT}-${VERSION}.zip"
-if [ "$CONFIGURATION" = "Dogfood" ]; then ZIP="${OUT}/${PRODUCT}-${VERSION}-dogfood.zip"; fi
+# Without its version: the website links to the latest release's download, by this name.
+PACKAGE="${OUT}/${PRODUCT}.dmg"
+if [ "$CONFIGURATION" = "Dogfood" ]; then PACKAGE="${OUT}/${PRODUCT}-dogfood.zip"; fi
 
 xcodegen generate --quiet
-rm -rf "${OUT}/Build/Products/${CONFIGURATION}" "$ZIP" "${ZIP}.sha256"
+rm -rf "${OUT}/Build/Products/${CONFIGURATION}" "$PACKAGE" "${PACKAGE}.sha256"
 # Ad hoc signing injects get-task-allow, which lets any debugger attach, so base injection is off.
 # The generic destination builds for Apple silicon and Intel both; a Mac's own builds only its own.
 xcodebuild -project App.xcodeproj -scheme App -configuration "$CONFIGURATION" \
@@ -92,8 +93,28 @@ if [ "$(plutil -p "$HELPER_ENTITLEMENTS" | grep -c '=> true')" != 2 ] \
     exit 1
 fi
 
-ditto -c -k --keepParent "$APP" "$ZIP"
-(cd "$OUT" && shasum -a 256 "$(basename "$ZIP")" > "$(basename "$ZIP").sha256")
+if [ "$CONFIGURATION" = "Dogfood" ]; then
+    ditto -c -k --keepParent "$APP" "$PACKAGE"
+else
+    # The two sizes a picture needs to be sharp on every display, which dmgbuild pairs by name.
+    sips -s format png scripts/dmg/background.svg --out "${OUT}/background@2x.png" > /dev/null
+    sips --resampleWidth 640 "${OUT}/background@2x.png" --out "${OUT}/background.png" > /dev/null
+    # The date holds what dmgbuild itself depends on to the versions of that day.
+    uvx --exclude-newer 2026-12-27 --from 'dmgbuild[badge-icons]==2.0.0' \
+        dmgbuild --settings scripts/dmg/settings.py \
+        -D app="$APP" -D background="${OUT}/background.png" "$PRODUCT" "$PACKAGE"
+    # Again inside the image: an attribute added on the way in is enough to break the signature.
+    VOLUME="$(mktemp -d)"
+    hdiutil attach -quiet -readonly -nobrowse -mountpoint "$VOLUME" "$PACKAGE"
+    INTACT=true
+    codesign --verify --deep --strict "${VOLUME}/${PRODUCT}.app" || INTACT=false
+    hdiutil detach -quiet -force "$VOLUME"
+    if [ "$INTACT" = false ]; then
+        echo "❌ the app's signature was broken on its way into the disk image"
+        exit 1
+    fi
+fi
+(cd "$OUT" && shasum -a 256 "$(basename "$PACKAGE")" > "$(basename "$PACKAGE").sha256")
 
-echo "✅ ${ZIP}"
-echo "   $(cat "${ZIP}.sha256")"
+echo "✅ ${PACKAGE}"
+echo "   $(cat "${PACKAGE}.sha256")"

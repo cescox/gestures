@@ -23,7 +23,7 @@ cd "$(dirname "$0")/.."
 PRODUCT="$(sed -n 's/^ *APP_NAME: *//p' project.yml)"
 VERSION="$(sed -n 's/^ *MARKETING_VERSION: *"*\([^"]*\)"*/\1/p' project.yml)"
 OUT=".build/package"
-NOTES="${OUT}/${PRODUCT}-${VERSION}.md"
+NOTES="${OUT}/${PRODUCT}.md"
 
 # The lines under "## <version>", up to the next heading of that level.
 awk -v heading="## ${VERSION}" '/^## / { inside = ($0 == heading); next } inside' CHANGELOG.md \
@@ -39,15 +39,15 @@ if [ -z "${SPARKLE_ED_KEY:-}" ]; then
 fi
 
 REPO="${GITHUB_REPOSITORY:-$(git remote get-url origin | sed -E 's#.*github\.com[:/]##; s#\.git$##')}"
-ZIP="${OUT}/${PRODUCT}-${VERSION}.zip"
+DOWNLOAD="${OUT}/${PRODUCT}.dmg"
 # Sparkle's own tools, which Swift Package Manager fetched and checked with the framework.
 TOOLS="${OUT}/SourcePackages/artifacts/sparkle/Sparkle/bin"
 
-# A folder holding the zip and its notes alone, since the tool lists every archive it finds, and no
-# earlier feed, which it would add to rather than replace. The notes share the zip's name, as the
-# tool expects.
+# A folder holding the download and its notes alone, since the tool lists every archive it finds, and
+# no earlier feed, which it would add to rather than replace. The notes share the download's name, as
+# the tool expects.
 FOLDER="$(mktemp -d)"
-cp "$ZIP" "$NOTES" "$FOLDER/"
+cp "$DOWNLOAD" "$NOTES" "$FOLDER/"
 rm -f "${OUT}/appcast.xml"
 echo "$SPARKLE_ED_KEY" | "${TOOLS}/generate_appcast" --ed-key-file - \
     --download-url-prefix "https://github.com/${REPO}/releases/download/v${VERSION}/" \

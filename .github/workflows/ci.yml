@@ -1,6 +1,6 @@
 # Builds the app once and tests that build. A new version is tested on every Mac it supports, and
-# pushed to main releases that very zip and puts it in the Homebrew tap; anything else is tested on
-# macOS 27 alone, so it asks GitHub for far fewer Macs.
+# pushed to main releases that very download and puts it in the Homebrew tap; anything else is
+# tested on macOS 27 alone, so it asks GitHub for far fewer Macs.
 #
 #   version      which of the two this run is, and the Macs it is tested on
 #   build        the download and a Dogfood build of the same commit, on one Xcode. Dogfood is
@@ -8,7 +8,7 @@
 #                and the UI suite needs for the hooks only a debug build has
 #   build-tests  the test code, once for each Xcode the Macs below run it with
 #   test         per Mac: the engine and AppTests, the UI suite driving that Dogfood build, then
-#                the download itself, unzipped into Applications
+#                the download itself, copied into Applications
 #   release      pushes to main only, once every test passes, and only for a new version, with
 #                the feed that offers it to every copy already installed
 #   tap          the cask in cescox/homebrew-tap, pointed at the release just made
@@ -129,6 +129,7 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/release.p12"
+      - run: brew install uv
       - run: ./scripts/package.sh
       # The feed for that download, signed with the update key, in this step's environment only. A
       # fork's pull request is not given it, and has no feed: it is never released.
@@ -148,11 +149,10 @@ jobs:
         with:
           name: download
           path: |
-            .build/package/*.zip
-            .build/package/*.zip.sha256
+            .build/package/*.dmg
+            .build/package/*.dmg.sha256
             .build/package/*.md
             .build/package/appcast.xml
-            !.build/package/*-dogfood.*
           if-no-files-found: error
           # Signed with the release certificate, yet released only through the job below.
           retention-days: 7
@@ -228,9 +228,11 @@ jobs:
         run: |
           /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$DOGFOOD"
           rm -rf "$DOGFOOD"
-          ditto -x -k "$RUNNER_TEMP"/download/*.zip "$RUNNER_TEMP/download"
-          DOWNLOAD="/Applications/$(basename "$RUNNER_TEMP"/download/*.app)"
-          mv "$RUNNER_TEMP"/download/*.app "$DOWNLOAD"
+          mkdir "$RUNNER_TEMP/volume"
+          hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/volume" "$RUNNER_TEMP"/download/*.dmg
+          DOWNLOAD="/Applications/$(basename "$RUNNER_TEMP"/volume/*.app)"
+          ditto "$RUNNER_TEMP"/volume/*.app "$DOWNLOAD"
+          hdiutil detach -force "$RUNNER_TEMP/volume"
           echo "DOWNLOAD=$DOWNLOAD" >> "$GITHUB_ENV"
       - if: ${{ !cancelled() }}
         uses: ./.github/actions/grant-accessibility
@@ -249,7 +251,7 @@ jobs:
     needs: [version, test]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Attestations prove the zip was built by this workflow from this commit.
+    # Attestations prove the download was built by this workflow from this commit.
     permissions:
       contents: write
       id-token: write
@@ -265,7 +267,7 @@ jobs:
       - if: needs.version.outputs.new
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/download/*.zip
+          subject-path: ${{ runner.temp }}/download/*.dmg
       # Never a prerelease or a draft: installed copies read the feed of the latest release, which
       # skips both. The page says what the feed's window says.
       - if: needs.version.outputs.new
@@ -275,7 +277,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/download"
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --notes-file *.md --title "${TAG#v}" *.zip *.zip.sha256 appcast.xml
+              --notes-file *.md --title "${TAG#v}" *.dmg *.dmg.sha256 appcast.xml
 
   # Should the tap or an install fail, re-running the run's failed jobs retries it: the release stays.
   tap:
@@ -293,8 +295,8 @@ jobs:
           TAP_DEPLOY_KEY: ${{ secrets.TAP_DEPLOY_KEY }}
         run: |
           VERSION="${TAG#v}"
-          gh release download "$TAG" --pattern '*.zip.sha256' --dir "$RUNNER_TEMP"
-          SHA256="$(cut -d ' ' -f 1 "$RUNNER_TEMP"/*.zip.sha256)"
+          gh release download "$TAG" --pattern '*.dmg.sha256' --dir "$RUNNER_TEMP"
+          SHA256="$(cut -d ' ' -f 1 "$RUNNER_TEMP"/*.dmg.sha256)"
           mkdir -p ~/.ssh && echo "$TAP_DEPLOY_KEY" > ~/.ssh/tap && chmod 600 ~/.ssh/tap
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/tap -o StrictHostKeyChecking=accept-new"
           git clone git@github.com:cescox/homebrew-tap.git "$RUNNER_TEMP/tap"
@@ -307,7 +309,7 @@ jobs:
           git diff --cached --quiet || git commit -m "${TOKEN} ${VERSION}"
           git push origin HEAD
 
-  # The cask alone: the test jobs above already opened this zip on every Mac.
+  # The cask alone: the test jobs above already opened this download on every Mac.
   install:
     needs: tap
     runs-on: macos-15

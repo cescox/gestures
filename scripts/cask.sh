@@ -26,7 +26,7 @@ cask "${TOKEN}" do
   version "${VERSION}"
   sha256 "${SHA256}"
 
-  url "https://github.com/${REPO}/releases/download/v#{version}/${PRODUCT}-#{version}.zip"
+  url "https://github.com/${REPO}/releases/download/v#{version}/${PRODUCT}.dmg"
   name "${PRODUCT}"
   desc "Choose what your trackpad's multi-finger gestures do"
   homepage "https://github.com/${REPO}"
