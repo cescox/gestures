@@ -6,3 +6,10 @@ extension Bundle {
         object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 }
+
+extension String {
+    /// Compares versions, where 0.10 is newer than 0.9.
+    func isVersion(atLeast other: String) -> Bool {
+        compare(other, options: .numeric) != .orderedAscending
+    }
+}

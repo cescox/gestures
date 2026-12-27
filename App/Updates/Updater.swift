@@ -7,9 +7,6 @@ protocol Updater: AnyObject {
     var isAutomatic: Bool? { get set }
     /// Whether a check can start now: not while one runs, and never in a build that does not update.
     var canCheck: Bool { get }
-    /// Whether an update can replace the app where it is: not where it was downloaded, which macOS
-    /// runs from a read-only copy, nor on a disk image.
-    var canReplaceApp: Bool { get }
     /// When a check last ended, whatever it found; nil before the first.
     var lastCheck: Date? { get }
     /// Checks now, and shows what it finds, including that the app is up to date.

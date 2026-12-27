@@ -6,7 +6,6 @@ import Foundation
 final class UpdaterStandIn: Updater {
     var isAutomatic: Bool?
     var canCheck = true
-    var canReplaceApp = true
     var lastCheck: Date?
     var whenReady: ((@escaping @MainActor () -> Void) -> Void)?
     var whenChecked: (@MainActor () -> Void)?

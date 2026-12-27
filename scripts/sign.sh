@@ -78,6 +78,9 @@ if [ -d "$SPARKLE" ]; then
     codesign --force --sign "$IDENTITY" --timestamp=none --options runtime "$SPARKLE"
 fi
 
+codesign --force --sign "$IDENTITY" --timestamp=none --options runtime \
+    "${APP}/Contents/XPCServices/InstallerService.xpc"
+
 # Beside the executable sit the permission tool and, in Debug, the libraries Xcode splits the code
 # into.
 MAIN="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "${APP}/Contents/Info.plist")"

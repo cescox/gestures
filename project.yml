@@ -114,6 +114,8 @@ targets:
         embed: true
         copy:
           destination: executables
+      # Into Contents/XPCServices, where `NSXPCConnection` finds it.
+      - target: InstallerService
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.cescox.$(APP_NAME:rfc1034identifier:lower)
@@ -148,8 +150,8 @@ targets:
         # The updater's one request, for the list of versions on GitHub, and the download.
         ENABLE_OUTGOING_NETWORK_CONNECTIONS: YES
 
-        # The permission process is a program of its own, built by its own target below.
-        EXCLUDED_SOURCE_FILE_NAMES: "*/PermissionTool/*"
+        # Programs of their own, each built by its own target below.
+        EXCLUDED_SOURCE_FILE_NAMES: "*/PermissionTool/* */InstallerService/*"
     # The app alone: the tests have a scheme of their own, which never builds the app.
     scheme: {}
 
@@ -177,6 +179,31 @@ targets:
         CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         # So its signature names it by bundle identifier, as the app's does, not by file name.
         CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        SKIP_INSTALL: YES
+
+  # Moves the app into Applications, which the app's sandbox does not let it do. An XPC service has
+  # its own sandbox or none, where a child would inherit the app's; this one has none, so a build for
+  # the App Store, which installs apps itself, has to leave it out.
+  InstallerService:
+    type: xpc-service
+    platform: macOS
+    sources:
+      - path: App/Installation/InstallerService
+      # Also compiled into the app: what the two say to each other, and which copy is which.
+      - path: App/Installation/Installing.swift
+      - path: App/Installation/InstalledApp.swift
+      - path: App/Helpers/BundleName.swift
+      - path: App/Helpers/BundleVersion.swift
+    # Written by XcodeGen, like the app's: without this key macOS does not start the service.
+    info:
+      path: App/Installation/InstallerService/Info.plist
+      properties:
+        XPCService:
+          ServiceType: Application
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cescox.$(APP_NAME:rfc1034identifier:lower).installer
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         SKIP_INSTALL: YES
 
   # The tests that check what App/ computes, without a running app.
@@ -210,8 +237,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.cescox.$(APP_NAME:rfc1034identifier:lower).tests
         # The icon left out: nothing here draws it, and Xcode 26 on macOS 15 crashes compiling it.
         # A build setting, since XcodeGen cannot exclude a bundle such as this from a synced folder.
-        # The permission process is left out for the same reason the app leaves it out.
-        EXCLUDED_SOURCE_FILE_NAMES: AppIcon.icon */PermissionTool/*
+        # The programs of their own are left out for the same reason the app leaves them out.
+        EXCLUDED_SOURCE_FILE_NAMES: AppIcon.icon */PermissionTool/* */InstallerService/*
 
   # The tests that need a running app. They drive a built bundle from outside rather than
   # linking against it, so nothing here is `@testable` and no engine code is reachable —

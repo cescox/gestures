@@ -5,7 +5,7 @@ import Testing
 @MainActor
 @Suite struct VersionRowTests {
     @Test func aCheckNeverMadeSaysSo() {
-        let caption = VersionRow.caption(lastCheck: nil, needsMoving: false, now: .now)
+        let caption = VersionRow.caption(lastCheck: nil, now: .now)
 
         #expect(caption == "Not checked yet")
     }
@@ -14,7 +14,7 @@ import Testing
     @Test func aCheckJustMadeSaysJustNow() {
         let now = Date.now
         let caption = VersionRow.caption(
-            lastCheck: now.addingTimeInterval(-30), needsMoving: false, now: now)
+            lastCheck: now.addingTimeInterval(-30), now: now)
 
         #expect(caption == "Last checked just now")
     }
@@ -22,16 +22,9 @@ import Testing
     @Test func aCheckMadeSaysWhen() {
         let now = Date.now
         let caption = VersionRow.caption(
-            lastCheck: now.addingTimeInterval(-120), needsMoving: false, now: now)
+            lastCheck: now.addingTimeInterval(-120), now: now)
 
         #expect(caption.hasPrefix("Last checked "))
         #expect(caption != "Last checked just now")
-    }
-
-    /// Before when it last checked: until it moves, no check can replace it.
-    @Test func anAppThatCannotBeReplacedSaysToMoveIt() {
-        let caption = VersionRow.caption(lastCheck: .now, needsMoving: true, now: .now)
-
-        #expect(caption == "Move \(Bundle.main.name) to the Applications folder")
     }
 }

@@ -52,15 +52,12 @@ final class Updates {
     /// Whether the person has yet to answer, which a first setup's last step asks.
     var isChoiceOwed: Bool { answer == nil }
 
-    /// Whether a check can start now, and could install what it finds.
-    var canCheck: Bool { updater.canCheck && updater.canReplaceApp }
+    /// Whether a check can start now.
+    var canCheck: Bool { updater.canCheck }
 
     func check() {
         updater.check()
     }
-
-    /// Whether the app must move to Applications before any update can replace it.
-    var needsMoving: Bool { !updater.canReplaceApp }
 
     // MARK: - Installing
 

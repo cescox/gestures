@@ -95,26 +95,6 @@ import Testing
 
         #expect(parts.updater.installs == 1)
     }
-
-    // MARK: - Where the app is
-
-    @Test(arguments: [true, false])
-    func anAppThatCannotBeReplacedNeedsMoving(canReplace: Bool) {
-        let parts = Parts()
-        parts.updater.canReplaceApp = canReplace
-
-        #expect(parts.updates.needsMoving == !canReplace)
-    }
-
-    /// Sparkle would only answer with the same advice General already shows.
-    @Test(arguments: [(true, true, true), (false, true, false), (true, false, false)])
-    func aCheckStartsOnlyWhereItCanReplaceTheApp(canCheck: Bool, canReplace: Bool, starts: Bool) {
-        let parts = Parts()
-        parts.updater.canCheck = canCheck
-        parts.updater.canReplaceApp = canReplace
-
-        #expect(parts.updates.canCheck == starts)
-    }
 }
 
 /// An `Updates` over a stand-in updater, a clock and an idle time the test sets.

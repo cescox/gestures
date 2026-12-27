@@ -35,12 +35,6 @@ final class SparkleUpdater: NSObject, Updater {
 
     var canCheck: Bool { updater.canCheckForUpdates }
 
-    /// What Sparkle checks before every check, read the same way.
-    var canReplaceApp: Bool {
-        let values = try? Bundle.main.bundleURL.resourceValues(forKeys: [.volumeIsReadOnlyKey])
-        return values?.volumeIsReadOnly != true
-    }
-
     var lastCheck: Date? { updater.lastUpdateCheckDate }
 
     func check() {

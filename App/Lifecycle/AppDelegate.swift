@@ -5,8 +5,9 @@ import AppKit
 /// parts must be built before anything reads them; `Assembly` holds that order and this says when.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    /// Built on first use, which `applicationWillFinishLaunching` forces.
-    private lazy var assembly = Assembly(on: .live())
+    /// Built on first use, which `applicationWillFinishLaunching` forces. Nil where the app cannot
+    /// work until it is moved, and all it does is offer that.
+    private lazy var assembly = Installation.isOwed ? nil : Assembly(on: .live())
 
     /// `LSUIElement` already makes this an accessory app; set here so the policy holds however the
     /// binary starts. The window raises it to `.regular` while it is open.
@@ -16,11 +17,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        assembly.start()
+        if let assembly { return assembly.start() }
+        Task {
+            await Installation.live().run()
+            NSApp.terminate(nil)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        assembly.finish()
+        assembly?.finish()
     }
 
     /// Opening the app while it is running shows the window. For an accessory app with no window,
@@ -28,7 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// from a cold launch, which answers with the status item alone. `hasVisibleWindows` is not
     /// consulted: open, the window comes forward; closed, it is built.
     func applicationShouldHandleReopen(_ application: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        assembly.showWindow()
+        assembly?.showWindow()
         return true
     }
 }

@@ -93,6 +93,12 @@ if [ "$(plutil -p "$HELPER_ENTITLEMENTS" | grep -c '=> true')" != 2 ] \
     exit 1
 fi
 
+if codesign -d --entitlements - --xml "${APP}/Contents/XPCServices/InstallerService.xpc" 2>/dev/null \
+    | grep 'app-sandbox' > /dev/null; then
+    echo "❌ the installer service is sandboxed, so it cannot move the app into Applications"
+    exit 1
+fi
+
 if [ "$CONFIGURATION" = "Dogfood" ]; then
     ditto -c -k --keepParent "$APP" "$PACKAGE"
 else

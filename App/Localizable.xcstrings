@@ -49,6 +49,18 @@
         }
       }
     },
+    "%@ could not move itself": {
+      "comment": "Heading of the alert shown when moving to Applications failed. %@ is the app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ could not move itself"
+          }
+        }
+      }
+    },
     "%@ is added": {
       "comment": "Heading of onboarding's first-gesture step once its action is added, whether or not macOS has allowed the app yet. %@ is the action's name, such as Middle Click.",
       "extractionState": "manual",
@@ -773,6 +785,18 @@
         }
       }
     },
+    "Drag it to your Applications folder in Finder, then open it from there. Your Mac may ask for an administrator's password.": {
+      "comment": "Under the alert shown when the app could not move itself to Applications, most often because the person's account is not an administrator's: how to do it by hand.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag it to your Applications folder in Finder, then open it from there. Your Mac may ask for an administrator's password."
+          }
+        }
+      }
+    },
     "Drags like a mouse's middle button, for 3D and CAD apps.": {
       "comment": "Help tag of the Middle Drag switch on a gesture page, and what VoiceOver reads as its hint: while on, moving that many fingers holds the middle mouse button down and moves the pointer, which 3D and CAD apps such as Blender and FreeCAD pan and rotate with.",
       "extractionState": "manual",
@@ -1377,14 +1401,26 @@
         }
       }
     },
-    "Move %@ to the Applications folder": {
-      "comment": "On General, under the app's version, while it runs from where it was downloaded or from a disk image, where no update can replace it. %@ is the app's name.",
+    "Move %@ to Applications?": {
+      "comment": "Heading of the alert shown when the app is opened from its disk image or from where it was downloaded, before anything else of it starts. %@ is the app's name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move %@ to the Applications folder"
+            "value": "Move %@ to Applications?"
+          }
+        }
+      }
+    },
+    "Move to Applications": {
+      "comment": "Default button of the alert that offers to move the app to the Applications folder.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Applications"
           }
         }
       }
@@ -1973,6 +2009,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy & Security"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "comment": "Button of the alerts about moving the app to the Applications folder: closes the app and moves nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit"
           }
         }
       }
@@ -2573,6 +2621,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap, swipe or click to try it out"
+          }
+        }
+      }
+    },
+    "That's where %@ works and keeps itself up to date. It opens again by itself once it has moved.": {
+      "comment": "Under the alert that offers to move the app to the Applications folder: why, and what happens next. %@ is the app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's where %@ works and keeps itself up to date. It opens again by itself once it has moved."
           }
         }
       }

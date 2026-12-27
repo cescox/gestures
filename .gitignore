@@ -9,6 +9,7 @@ Package.resolved
 *.xcodeproj/
 App/App.entitlements
 App/Info.plist
+App/Installation/InstallerService/Info.plist
 App/Permission/PermissionTool/PermissionTool.entitlements
 xcuserdata/
 *.xcuserdatad
