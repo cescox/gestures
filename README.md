@@ -12,13 +12,13 @@
 <p align="center">Choose what your trackpad's multi-finger gestures do.</p>
 
 <p align="center">
-  <a href="https://github.com/cescox/mac-gestures/releases/latest"><strong>Download</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#with-homebrew">Install with Homebrew</a>&nbsp;&nbsp;·&nbsp;&nbsp;macOS 15 or later
+  <a href="https://github.com/cescox/gestures/releases/latest"><strong>Download</strong></a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="#with-homebrew">Install with Homebrew</a>&nbsp;&nbsp;·&nbsp;&nbsp;macOS 15 or later
 </p>
 
 <p align="center">
-  <a href="https://github.com/cescox/mac-gestures/releases/latest"><img src="https://img.shields.io/github/v/release/cescox/mac-gestures?label=release&color=blue" alt="Latest release"></a>
-  <a href="https://github.com/cescox/mac-gestures/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/cescox/mac-gestures/ci.yml?branch=main&label=tests" alt="Tests on main"></a>
-  <a href="https://github.com/cescox/mac-gestures/attestations"><img src="https://img.shields.io/badge/build%20provenance-attested-2088FF?logo=github" alt="Build provenance attested"></a>
+  <a href="https://github.com/cescox/gestures/releases/latest"><img src="https://img.shields.io/github/v/release/cescox/gestures?label=release&color=blue" alt="Latest release"></a>
+  <a href="https://github.com/cescox/gestures/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/cescox/gestures/ci.yml?branch=main&label=tests" alt="Tests on main"></a>
+  <a href="https://github.com/cescox/gestures/attestations"><img src="https://img.shields.io/badge/build%20provenance-attested-2088FF?logo=github" alt="Build provenance attested"></a>
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Homebrew asks you to trust a tap it does not maintain, hence the second line. Th
 
 ### As a download
 
-Download the zip from [Releases](https://github.com/cescox/mac-gestures/releases), unzip it, and move Gestures to your Applications folder.
+Download the disk image from [Releases](https://github.com/cescox/gestures/releases), open it, and drag Gestures to your Applications folder.
 
 Gestures is not notarised, because that needs a paid Apple developer account, so macOS asks you to confirm the first time:
 
@@ -87,7 +87,7 @@ Quit Gestures and drag it to the Trash, or run `brew uninstall --cask --zap gest
 
 **Does it work with a Magic Mouse?** No, only with a trackpad.
 
-**Something not working, or missing?** [Open an issue](https://github.com/cescox/mac-gestures/issues/new/choose).
+**Something not working, or missing?** [Open an issue](https://github.com/cescox/gestures/issues/new/choose).
 
 ## Build from source
 
@@ -95,8 +95,8 @@ You need Xcode 26 or later on macOS 26 or later, and [XcodeGen](https://github.c
 
 ```sh
 brew install xcodegen
-git clone https://github.com/cescox/mac-gestures.git
-cd mac-gestures
+git clone https://github.com/cescox/gestures.git
+cd gestures
 ./scripts/build.sh --run
 ```
 
