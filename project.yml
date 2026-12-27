@@ -20,7 +20,7 @@ packages:
   # target without it.
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
-    exactVersion: 2.10.1
+    exactVersion: 2.11.1
 
 # Three builds. Debug is for working on the app and Release is what ships. Dogfood is the copy
 # a developer leaves running all day: optimised like Release, with the debug tools still in.
