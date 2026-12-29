@@ -34,21 +34,6 @@ enum SystemSettings {
         }
     }
 
-    /// What the Trackpad pane calls `key` in the app's language, or nil where this macOS keeps its
-    /// words elsewhere. macOS renames settings between releases, so the pane is asked first.
-    nonisolated static func trackpadName(_ key: String) -> String? {
-        trackpadNames[key]
-    }
-
-    /// Read once, in the app's language only: the pane's table holds every language.
-    nonisolated private static let trackpadNames: [String: String] = {
-        let table = NSDictionary(
-            contentsOfFile: "/System/Library/ExtensionKit/Extensions/TrackpadExtension.appex"
-                + "/Contents/Resources/Localizable.loctable") as? [String: Any]
-        let language = Bundle.main.preferredLocalizations.first ?? "en"
-        return (table?[language] as? [String: Any])?.compactMapValues { $0 as? String } ?? [:]
-    }()
-
     /// The link that opens the pane `identifier` names. The legacy preference-pane identifiers,
     /// which macOS keeps wired to the modern panes back to the oldest macOS this app runs on.
     /// Force-unwrapped: an identifier that will not parse is a typo, and should fail on the first

@@ -15,33 +15,17 @@ struct OpenSystemSettingsButton: View {
     }
 
     private static func title(_ location: SystemSettings.Location) -> String {
-        switch location {
-        case .pointAndClick, .moreGestures:
-            String(
-                localized: "Open Trackpad Settings…",
-                comment: """
-                    Button that opens System Settings at the Trackpad pane, on the sheet behind a \
-                    gesture page's note. The ellipsis says another window follows.
-                    """)
-        case .pointerControl:
-            String(
-                localized: "Open Pointer Control Settings…",
-                comment: """
-                    Button that opens System Settings at Accessibility's Pointer Control — on the \
-                    sheet behind the note on the Three Fingers page's Click and swipe rows while \
-                    Three Finger Drag is on. "Pointer Control" is the page's title, which must match \
-                    System Settings › Accessibility in this language. The ellipsis says another \
-                    window follows.
-                    """)
-        case .zoom:
-            String(
-                localized: "Open Zoom Settings…",
-                comment: """
-                    Button that opens System Settings at Accessibility's Zoom, on the sheet behind \
-                    the ⚠︎ on a Middle Drag row while Zoom's scroll gesture is on. "Zoom" is the \
-                    page's title, which must match System Settings › Accessibility in this \
-                    language. The ellipsis says another window follows.
-                    """)
+        let window: MacOSName = switch location {
+        case .pointAndClick, .moreGestures: .trackpad
+        case .pointerControl: .pointerControl
+        case .zoom: .zoom
         }
+        return String(
+            localized: "Open \(window.text) Settings…",
+            comment: """
+                Button that opens System Settings, on the sheet behind a gesture page's note. The \
+                value is the window it arrives at, a pane or a page of one, as macOS spells it. The \
+                ellipsis says another window follows.
+                """)
     }
 }

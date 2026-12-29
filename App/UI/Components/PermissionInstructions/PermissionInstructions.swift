@@ -111,21 +111,27 @@ struct PermissionInstructions: View {
                 """)
     }
 
+    /// A button's name that never breaks over two lines.
+    private static func unbroken(_ name: MacOSName) -> String {
+        name.text.replacing(" ", with: "\u{00A0}")
+    }
+
     private static let override = AttributedString(
-        localized: "Press **Override\u{00A0}System\u{00A0}Protections**, not Choose\u{00A0}Apps.",
+        localized: "Press **\(unbroken(.overrideSystemProtections))**, not \(unbroken(.chooseApps)).",
         comment: """
             Second of those steps: the buttons of the sheet macOS shows next. Choose Apps, its \
-            default, limits the app to apps the person picks and stops its gestures working. Use \
-            the words your macOS shows; keep the asterisks and the non-breaking spaces.
+            default, limits the app to apps the person picks and stops its gestures working. The \
+            values are those two buttons as macOS spells them; keep the asterisks.
             """)
 
     private static let confirm = AttributedString(
-        localized: "Press **OK** on each warning, then **Allow**.",
+        localized: "Press **\(MacOSName.ok.text)** on each warning, then **\(MacOSName.allowOverride.text)**.",
         comment: """
             Third of the steps to take in System Settings from macOS 27.3, in the panel kept \
             beside it: macOS lists several warnings, each with an OK button, some below the fold, \
             and keeps its Allow button disabled until all are pressed; then it asks for Touch ID \
-            or a password. Use the words your macOS shows; keep the asterisks.
+            or a password. The values are those two buttons as macOS spells them; keep the \
+            asterisks.
             """)
 
     private static let remove = AttributedString(
@@ -139,20 +145,21 @@ struct PermissionInstructions: View {
 
     private static let removeCaption = String(
         localized: """
-            Choose Apps stops every action from working. Once \(Bundle.main.name) is removed, add \
-            it again as below.
+            \(MacOSName.chooseApps.text) stops every action from working. Once \(Bundle.main.name) \
+            is removed, add it again as below.
             """,
         comment: """
             Under the step to remove the app, in the panel kept beside System Settings: the app \
-            asks macOS again by itself once removed, so the steps below can be taken at once. %@ \
-            is the app's name.
+            asks macOS again by itself once removed, so the steps below can be taken at once. The \
+            first value is the button Choose Apps as macOS spells it, the second the app's name.
             """)
 
     private static let overrideCaption = String(
-        localized: "Choose Apps would stop every action from working.",
+        localized: "\(MacOSName.chooseApps.text) would stop every action from working.",
         comment: """
             Under the step to press Override System Protections, in the panel kept beside System \
-            Settings from macOS 27.3. Choose Apps is macOS's default button on that sheet.
+            Settings from macOS 27.3. The value is Choose Apps, macOS's default button on that \
+            sheet, as macOS spells it.
             """)
 
     private static let warnings = String(

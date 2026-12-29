@@ -61,15 +61,15 @@ struct PermissionStep: View {
 
     private static let chosenAppsMessage = String(
         localized: """
-            Choose Apps stops every action from working, even in the apps you chose. Remove \
-            \(Bundle.main.name), then add it again.
+            \(MacOSName.chooseApps.text) stops every action from working, even in the apps you chose. \
+            Remove \(Bundle.main.name), then add it again.
             """,
         comment: """
             The paragraph under the heading of onboarding's permission step once the person chose \
             Choose Apps in System Settings: macOS then drops everything the app sends, so nothing \
             works, and the only way to every app is to remove the app and add it again. The step \
-            to remove it follows. "Choose Apps" is macOS's button: use the words your macOS shows. \
-            %@ is the app's name.
+            to remove it follows. The first value is Choose Apps, macOS's button, as macOS spells \
+            it, the second the app's name.
             """)
 
     /// The way to the permission, or after Choose Apps the one thing that comes first: macOS's
@@ -123,9 +123,9 @@ private struct SystemSettingsRow: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 5) {
                 Image(systemName: "gearshape.fill").foregroundStyle(.secondary)
-                Text(Self.systemSettings).foregroundStyle(.secondary)
+                Text(MacOSName.systemSettings.text).foregroundStyle(.secondary)
                 Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
-                Text(Self.privacyAndSecurity).fontWeight(.medium)
+                Text(MacOSName.privacyAndSecurity.text).fontWeight(.medium)
             }
             .font(.system(size: 12))
             .padding(.leading, 4)
@@ -166,20 +166,6 @@ private struct SystemSettingsRow: View {
             }
         }
     }
-
-    private static let systemSettings = String(
-        localized: "System Settings",
-        comment: """
-            In onboarding's picture of where to find the app: the name of macOS's System Settings \
-            app, as your macOS names it.
-            """)
-
-    private static let privacyAndSecurity = String(
-        localized: "Privacy & Security",
-        comment: """
-            In onboarding's picture of where to find the app, after "System Settings": the name \
-            of its Privacy & Security section, as your macOS names it.
-            """)
 }
 
 /// A switch drawn, never a control: the picture must not look clickable or take focus.

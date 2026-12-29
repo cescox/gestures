@@ -14,6 +14,11 @@ import Testing
         (.missionControlWithFourFingers, .appExposeWithFourFingers),
     ]
 
+    /// A first step that leads to `tab` of `pane`.
+    private static func path(_ pane: MacOSName, _ tab: MacOSName) -> String {
+        "Open \(MacOSName.systemSettings.text) › \(pane.text) › \(tab.text)."
+    }
+
     /// The sheet behind a row the option has on that page, with its partner where both are on.
     private func copy(
         _ option: SystemOption, on fingers: Int, with partner: SystemOption? = nil, bound: String? = nil
@@ -36,13 +41,13 @@ import Testing
     @Test func threeFingerDragIsSentToAccessibilityNotTheTrackpadPane() {
         let drag = copy(.threeFingerDrag, on: 3, bound: "Middle Click")
 
-        #expect(drag.steps[0].text.contains("Accessibility › Pointer Control"))
-        #expect(!drag.steps[0].text.contains("Trackpad ›"))
-        #expect(drag.steps[0].text.contains("Trackpad Options"))
+        #expect(drag.steps[0].text.contains("\(MacOSName.accessibility.text) › \(MacOSName.pointerControl.text)"))
+        #expect(!drag.steps[0].text.contains("\(MacOSName.trackpad.text) ›"))
+        #expect(drag.steps[0].text.contains(MacOSName.trackpadOptions.text))
         #expect(drag.location == .pointerControl)
-        #expect(drag.steps[1].text.contains("Use trackpad for dragging"))
-        #expect(drag.steps[1].text.contains("Dragging style"))
-        #expect(drag.steps[1].text.contains("Three Finger Drag"))
+        #expect(drag.steps[1].text.contains(MacOSName.useTrackpadForDragging.text))
+        #expect(drag.steps[1].text.contains(MacOSName.draggingStyle.text))
+        #expect(drag.steps[1].text.contains(MacOSName.threeFingerDrag.text))
         #expect(drag.line?.contains("Middle Click") == true)
         // One sheet for the click and every swipe: its words cover both, whichever row opened it.
         #expect(drag.title.contains("clicks and swipes"))
@@ -75,7 +80,7 @@ import Testing
         #expect(pair.why.contains("four- and five-finger swipes instead"))
         let alone = copy(.appExposeWithThreeFingers, on: 3)
         let aloneChoice = try #require(SystemOption.appExposeWithThreeFingers.otherChoice(freeing: 3))
-        #expect(alone.steps[1].text == "Turn off “App Exposé”, or set it to \(aloneChoice).")
+        #expect(alone.steps[1].text == "Turn off “\(MacOSName.appExpose.text)”, or set it to \(aloneChoice).")
         #expect(alone.why.contains("four- and five-finger swipes instead"))
     }
 
@@ -84,7 +89,7 @@ import Testing
     @Test func theVerticalPairOnTogetherIsNamedAndInstructedTogether() {
         for (option, partner) in Self.pairs {
             let copy = copy(option, on: 4, with: partner)
-            #expect(copy.steps[1].text.contains("Mission Control") && copy.steps[1].text.contains("App Exposé"))
+            #expect(copy.steps[1].text.contains(MacOSName.missionControl.text) && copy.steps[1].text.contains(MacOSName.appExpose.text))
             #expect(copy.steps[1].text.hasPrefix("Turn off both"))
             #expect(copy.why.hasPrefix("They share one choice"))
         }
@@ -93,10 +98,10 @@ import Testing
     /// Naming a setting already off would send the person to check it.
     @Test func oneOfTheVerticalPairOnAloneIsNamedAlone() {
         let missionControl = copy(.missionControlWithFourFingers, on: 5)
-        #expect(missionControl.steps[1].text == "Turn off “Mission Control”.")
-        #expect(!missionControl.why.contains("App Exposé") && !missionControl.why.contains("They"))
+        #expect(missionControl.steps[1].text == "Turn off “\(MacOSName.missionControl.text)”.")
+        #expect(!missionControl.why.contains(MacOSName.appExpose.text) && !missionControl.why.contains("They"))
         let appExpose = copy(.appExposeWithThreeFingers, on: 4)
-        #expect(appExpose.steps[1].text == "Turn off “App Exposé”.")
+        #expect(appExpose.steps[1].text == "Turn off “\(MacOSName.appExpose.text)”.")
     }
 
     /// The two three-finger choices of *Swipe between pages* write the same value, so the sheet
@@ -129,11 +134,11 @@ import Testing
     @Test func whatIsFoundInThePaneIsBoldAndNothingElseIs() throws {
         let steps = copy(.lookUp, on: 3).steps
         let choice = try #require(SystemOption.lookUp.otherChoice(freeing: 3))
-        #expect(steps[0].bold == ["Point & Click"])
-        #expect(steps[1].bold == ["Look up & data detectors", choice])
-        #expect(steps[1].text == "Turn off “Look up & data detectors”, or set it to \(choice).")
+        #expect(steps[0].bold == [MacOSName.pointAndClick.text])
+        #expect(steps[1].bold == [MacOSName.lookUp.text, choice])
+        #expect(steps[1].text == "Turn off “\(MacOSName.lookUp.text)”, or set it to \(choice).")
         let pair = copy(.missionControlWithThreeFingers, on: 3, with: .appExposeWithThreeFingers).steps
-        #expect(pair[1].bold == ["Mission Control", "App Exposé"])
+        #expect(pair[1].bold == [MacOSName.missionControl.text, MacOSName.appExpose.text])
     }
 
     /// As a Mac ships, two settings take three fingers moving. The sheet frees both in one trip:
@@ -146,9 +151,9 @@ import Testing
         #expect(copy.title == "macOS is using three-finger swipes")
         #expect(copy.message == "To use Middle Drag in \(Bundle.main.name):")
         #expect(copy.steps.map(\.text) == [
-            "Open System Settings › Trackpad › More Gestures.",
+            Self.path(.trackpad, .moreGestures),
             "Turn off “\(SystemOption.spacesWithThreeFingers.name)”, or set it to \(spaces).",
-            "Turn off “Mission Control”, or set it to \(missionControl).",
+            "Turn off “\(MacOSName.missionControl.text)”, or set it to \(missionControl).",
         ])
         #expect(copy.why == "A drag goes in every direction, so it needs every swipe with these fingers.")
         #expect(copy.line == nil)
@@ -162,7 +167,7 @@ import Testing
         #expect(copy.title == (fingers == 4 ? "macOS is using four-finger swipes" : "macOS is using five-finger swipes"))
         #expect(copy.steps.dropFirst().map(\.text) == [
             "Turn off “\(SystemOption.spacesWithThreeFingers.name)”.",
-            "Turn off “Mission Control”.",
+            "Turn off “\(MacOSName.missionControl.text)”.",
         ])
     }
 
@@ -181,10 +186,10 @@ import Testing
 
         #expect(copy.title == "macOS is using three-finger drags")
         #expect(copy.steps.count == 4)
-        #expect(copy.steps[0].text == "Open System Settings › Trackpad › More Gestures.")
-        #expect(copy.steps[1].text.contains("Swipe between pages"))
-        #expect(copy.steps[2].text.contains("Accessibility › Pointer Control"))
-        #expect(copy.steps[3].text.contains("Dragging style"))
+        #expect(copy.steps[0].text == Self.path(.trackpad, .moreGestures))
+        #expect(copy.steps[1].text.contains(MacOSName.swipeBetweenPages.text))
+        #expect(copy.steps[2].text.contains("\(MacOSName.accessibility.text) › \(MacOSName.pointerControl.text)"))
+        #expect(copy.steps[3].text.contains(MacOSName.draggingStyle.text))
         #expect(copy.location == .moreGestures)
     }
 
@@ -195,9 +200,9 @@ import Testing
 
         #expect(copy.title == "macOS is using five fingers")
         #expect(copy.steps.map(\.text) == [
-            "Open System Settings › Trackpad › More Gestures.",
+            Self.path(.trackpad, .moreGestures),
             "Turn off “\(SystemOption.apps.name)”.",
-            "Turn off “Show Desktop”.",
+            "Turn off “\(MacOSName.showDesktop.text)”.",
         ])
         #expect(copy.why == "Five fingers dragging can look like a pinch or a spread, so macOS takes some drags for one.")
         #expect(copy.location == .moreGestures)
@@ -225,17 +230,17 @@ import Testing
 
         #expect(copy.title.contains("⌥"))
         #expect(copy.steps.map(\.text) == [
-            "Open System Settings › Accessibility › Zoom.",
-            "Turn off “Use scroll gesture with modifier keys to zoom”, or set “Modifier key for scroll gesture” to a key you do not drag with.",
+            Self.path(.accessibility, .zoom),
+            "Turn off “\(MacOSName.useScrollGesture.text)”, or set “\(MacOSName.scrollGestureModifier.text)” to a key you do not drag with.",
         ])
-        #expect(copy.steps[0].bold == ["Zoom"])
+        #expect(copy.steps[0].bold == [MacOSName.zoom.text])
         #expect(copy.line == nil)
         #expect(copy.location == .zoom)
     }
 
     @Test func stepOneNamesTheTab() {
-        #expect(copy(.lookUp, on: 3).steps[0].text == "Open System Settings › Trackpad › Point & Click.")
-        #expect(copy(.spacesWithFourFingers, on: 5).steps[0].text == "Open System Settings › Trackpad › More Gestures.")
+        #expect(copy(.lookUp, on: 3).steps[0].text == Self.path(.trackpad, .pointAndClick))
+        #expect(copy(.spacesWithFourFingers, on: 5).steps[0].text == Self.path(.trackpad, .moreGestures))
     }
 }
 

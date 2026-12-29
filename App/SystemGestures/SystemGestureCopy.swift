@@ -127,39 +127,27 @@ struct SystemGestureCopy: Equatable {
     }
 
     static func open(_ location: SystemSettings.Location) -> AttributedString {
+        let app = MacOSName.systemSettings.text
         switch location {
-        case .pointAndClick, .moreGestures:
-            AttributedString(
-                localized: "Open System Settings › Trackpad › **\(location.name)**.",
+        case .pointAndClick, .moreGestures, .zoom:
+            let pane: MacOSName = location == .zoom ? .accessibility : .trackpad
+            return AttributedString(
+                localized: "Open \(app) › \(pane.text) › **\(location.name)**.",
                 comment: """
-                    The first step on the sheet: where the setting is. The value is the tab of \
-                    the Trackpad pane — "Point & Click" or "More Gestures" — as System Settings \
-                    spells it; the separators are yours. \
-                    The double asterisks make what is between them bold — what the person has to find \
-                    in the pane — and stay in every translation.
+                    The first step on a sheet: where the setting is, as the path to it. The three \
+                    values are macOS's System Settings, the pane in it, and the tab or page of that \
+                    pane, each as macOS spells it; the separators are yours. The double asterisks \
+                    make what is between them bold, what the person has to find, and stay in every \
+                    translation.
                     """)
         case .pointerControl:
-            AttributedString(
-                localized: "Open System Settings › Accessibility › **\(location.name)**, and click **Trackpad Options**.",
+            return AttributedString(
+                localized: "Open \(app) › \(MacOSName.accessibility.text) › **\(location.name)**, and click **\(MacOSName.trackpadOptions.text)**.",
                 comment: """
-                    The first step on the sheet for Three Finger Drag, which is not in the \
-                    Trackpad pane: where the setting is. The value is "Pointer Control", the page \
-                    of the Accessibility pane it sits under; the separators are yours. "Trackpad \
-                    Options" is the button there that opens the sheet holding the setting, which \
-                    reads "Trackpad Options…" — written without its ellipsis, which would run into \
-                    the full stop — and must match System Settings › Accessibility › Pointer \
-                    Control in this language: the Accessibility extension's string \
-                    pointerControl.trackpadOptions. The double asterisks make what is between them \
-                    bold — what the person has to find in the pane — and stay in every translation.
-                    """)
-        case .zoom:
-            AttributedString(
-                localized: "Open System Settings › Accessibility › **\(location.name)**.",
-                comment: """
-                    The first step on the sheet behind the ⚠︎ on a Middle Drag row: where the \
-                    setting is. The value is "Zoom", the page of the Accessibility pane it sits \
-                    under; the separators are yours. The double asterisks make what is between \
-                    them bold — what the person has to find in the pane — and stay in every \
+                    The first step on the sheet for Three Finger Drag: where the setting is. The \
+                    values are macOS's System Settings, its Accessibility pane, the Pointer Control \
+                    page, and the button there that opens the setting's sheet, each as macOS spells \
+                    it. The double asterisks make what is between them bold and stay in every \
                     translation.
                     """)
         }
@@ -170,17 +158,13 @@ struct SystemGestureCopy: Equatable {
         switch (option, change) {
         case (.threeFingerDrag, _):
             AttributedString(
-                localized: "Turn off “**Use trackpad for dragging**”, or set “**Dragging style**” to anything but “**\(option.name)**”.",
+                localized: "Turn off “**\(MacOSName.useTrackpadForDragging.text)**”, or set “**\(MacOSName.draggingStyle.text)**” to anything but “**\(option.name)**”.",
                 comment: """
                     The second step on the sheet for Three Finger Drag: turning off dragging \
                     altogether frees the three-finger click and swipes, and so does every other \
-                    choice of the Dragging style pop-up. Both names must match the sheet behind \
-                    System Settings › Accessibility › Pointer Control › Trackpad Options… in this \
-                    language: the Accessibility extension's strings \
-                    pointerControl.trackpadOptions.draggingEnabled and \
-                    pointerControl.trackpadOptions.draggingStyle. The value is the choice to move \
-                    away from. The double asterisks make what is between them bold — what the \
-                    person has to find in the pane — and stay in every translation.
+                    choice of the pop-up. The values are a switch, a pop-up and the choice to move \
+                    away from, each as macOS spells it. The double asterisks make what is between \
+                    them bold and stay in every translation.
                     """)
         case let (_, .otherChoice(choice)):
             AttributedString(
@@ -221,7 +205,7 @@ struct SystemGestureCopy: Equatable {
                 comment: """
                     The second step on the sheet for a four- or five-finger swipe: Off is the one \
                     choice of the setting that frees it, since either finger count takes it. The \
-                    value is that setting's name — Swipe between full-screen applications, Mission \
+                    value is that setting's name — Swipe between spaces, Mission \
                     Control, or App Exposé. \
                     The double asterisks make what is between them bold — what the person has to find \
                     in the pane — and stay in every translation.
@@ -233,13 +217,11 @@ struct SystemGestureCopy: Equatable {
         switch (option, change) {
         case (.lookUp, _):
             String(
-                localized: "It is set to Tap with Three Fingers, so macOS answers the first tap even when you tap twice or more.",
+                localized: "It is set to \(MacOSName.tapWithThreeFingers.text), so macOS answers the first tap even when you tap twice or more.",
                 comment: """
                     The explanation on the sheet while Look up & data detectors has every \
-                    three-finger tap: why a double or triple tap is taken along with the \
-                    single one. "Tap with Three Fingers" must match the pop-up in System \
-                    Settings › Trackpad › Point & Click in this language: the Trackpad \
-                    extension's string GNAME_LOOKUP_T3FAP.
+                    three-finger tap: why a double or triple tap is taken along with the single \
+                    one. The value is that setting's choice as macOS spells it.
                     """)
         case (.threeFingerDrag, _):
             String(
@@ -269,7 +251,7 @@ struct SystemGestureCopy: Equatable {
                 localized: "Set to four fingers, macOS takes four- and five-finger swipes instead, and those stop working in \(Bundle.main.name).",
                 comment: """
                     The explanation on the sheet for a three-finger swipe while the setting \
-                    that has it — Swipe between full-screen applications, Mission Control, or \
+                    that has it — Swipe between spaces, Mission Control, or \
                     App Exposé — is on three fingers: what its four-finger choice would do to \
                     the other pages. %@ is the app's name.
                     """)
@@ -287,7 +269,7 @@ struct SystemGestureCopy: Equatable {
                 localized: "Whether set to three fingers or four, it takes this swipe.",
                 comment: """
                     The explanation on the sheet for a four- or five-finger swipe: why neither finger \
-                    count of the setting that has it — Swipe between full-screen applications, Mission \
+                    count of the setting that has it — Swipe between spaces, Mission \
                     Control, or App Exposé — would free it, since each takes its own count and every \
                     count above.
                     """)
@@ -412,46 +394,14 @@ struct SystemGestureCopy: Equatable {
 }
 
 private extension SystemSettings.Location {
-    /// Its name as System Settings spells it.
+    /// The tab or page, as System Settings spells it.
     var name: String {
-        switch self {
-        case .pointAndClick:
-            String(
-                localized: "Point & Click",
-                comment: """
-                    The tab of the Trackpad pane that Look up & data detectors sits on, named \
-                    in the sheet behind a gesture page's note, on the path to the setting. \
-                    Must match System Settings › Trackpad in this language: the Trackpad \
-                    extension's string Point & Click.
-                    """)
-        case .moreGestures:
-            String(
-                localized: "More Gestures",
-                comment: """
-                    The tab of the Trackpad pane that the swipe options sit on, named in the \
-                    sheet behind a gesture page's note, on the path to the setting. Must \
-                    match System Settings › Trackpad in this language: the Trackpad \
-                    extension's string More Gestures.
-                    """)
-        case .pointerControl:
-            String(
-                localized: "Pointer Control",
-                comment: """
-                    The page of the Accessibility pane that Three Finger Drag sits under, \
-                    named in the sheet behind the Three Fingers page's Click and swipe rows, \
-                    on the path to the setting. Must match System Settings › Accessibility in \
-                    this language: the Accessibility extension's search term \
-                    AX_FEATURE_POINTERCONTROL.
-                    """)
-        case .zoom:
-            String(
-                localized: "Zoom",
-                comment: """
-                    The page of the Accessibility pane that the scroll gesture to zoom sits \
-                    under, named in the sheet behind the ⚠︎ on a Middle Drag row, on the path to \
-                    the setting. Must match System Settings › Accessibility in this language: the \
-                    Accessibility extension's search term AX_FEATURE_ZOOM.
-                    """)
+        let name: MacOSName = switch self {
+        case .pointAndClick: .pointAndClick
+        case .moreGestures: .moreGestures
+        case .pointerControl: .pointerControl
+        case .zoom: .zoom
         }
+        return name.text
     }
 }

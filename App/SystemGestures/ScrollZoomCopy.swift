@@ -19,7 +19,7 @@ extension SystemGestureCopy {
         steps = [
             Self.open(.zoom),
             AttributedString(
-                localized: "Turn off “**\(Self.scrollGesture)**”, or set “**\(Self.scrollGestureKey)**” to a key you do not drag with.",
+                localized: "Turn off “**\(MacOSName.useScrollGesture.text)**”, or set “**\(MacOSName.scrollGestureModifier.text)**” to a key you do not drag with.",
                 comment: """
                     The second step on the sheet behind the ⚠︎ on a Middle Drag row. The values \
                     are the switch and the pop-up in System Settings › Accessibility › Zoom, \
@@ -36,25 +36,5 @@ extension SystemGestureCopy {
                 """)
         line = nil
         location = .zoom
-    }
-
-    private static var scrollGesture: String {
-        String(
-            localized: "Use scroll gesture with modifier keys to zoom",
-            comment: """
-                A switch in System Settings › Accessibility › Zoom, named in the sheet behind the \
-                ⚠︎ on a Middle Drag row. Must match System Settings in this language: the \
-                Accessibility extension's string zoom.useScrollGesture.
-                """)
-    }
-
-    private static var scrollGestureKey: String {
-        String(
-            localized: "Modifier key for scroll gesture",
-            comment: """
-                A pop-up in System Settings › Accessibility › Zoom, named in the sheet behind the \
-                ⚠︎ on a Middle Drag row. Must match System Settings in this language: the \
-                Accessibility extension's string zoom.scrollGestureSelectModifier.
-                """)
     }
 }

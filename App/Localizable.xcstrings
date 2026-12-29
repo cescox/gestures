@@ -169,6 +169,30 @@
         }
       }
     },
+    "%@ stops every action from working, even in the apps you chose. Remove %@, then add it again.": {
+      "comment": "The paragraph under the heading of onboarding's permission step once the person chose Choose Apps in System Settings: macOS then drops everything the app sends, so nothing works, and the only way to every app is to remove the app and add it again. The step to remove it follows. The first value is Choose Apps, macOS's button, as macOS spells it, the second the app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ stops every action from working, even in the apps you chose. Remove %2$@, then add it again."
+          }
+        }
+      }
+    },
+    "%@ stops every action from working. Once %@ is removed, add it again as below.": {
+      "comment": "Under the step to remove the app, in the panel kept beside System Settings: the app asks macOS again by itself once removed, so the steps below can be taken at once. The first value is the button Choose Apps as macOS spells it, the second the app's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ stops every action from working. Once %2$@ is removed, add it again as below."
+          }
+        }
+      }
+    },
     "%@ Twice": {
       "comment": "Action: a modifier key pressed two times in a row. The value is the key's name, such as Fn.",
       "extractionState": "manual",
@@ -177,6 +201,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ Twice"
+          }
+        }
+      }
+    },
+    "%@ would stop every action from working.": {
+      "comment": "Under the step to press Override System Protections, in the panel kept beside System Settings from macOS 27.3. The value is Choose Apps, macOS's default button on that sheet, as macOS spells it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ would stop every action from working."
           }
         }
       }
@@ -329,6 +365,18 @@
         }
       }
     },
+    "Accessibility": {
+      "comment": "Copy what macOS writes in this language. A pane of System Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility"
+          }
+        }
+      }
+    },
     "Action": {
       "comment": "Title of the row holding the pop-up that chooses what a gesture does: in a gesture's sheet, and on onboarding's first-gesture step.",
       "extractionState": "manual",
@@ -438,7 +486,7 @@
       }
     },
     "Allow System & App Protection Override": {
-      "comment": "In the panel kept beside System Settings from macOS 27.3, drawn in its close-up of macOS's warnings: the button under them that grants the permission once every warning's OK is pressed, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The button under those warnings of macOS 27.3; named in the app's steps to allow it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -462,7 +510,7 @@
       }
     },
     "App Exposé": {
-      "comment": "The macOS trackpad option that hands three- or four-finger swipes down to App Exposé, named in the sheet behind a gesture page's note and in the log line for a swipe withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_APPEXPOSE.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -474,7 +522,7 @@
       }
     },
     "Apps": {
-      "comment": "The macOS trackpad option that opens Apps on a pinch with thumb and three fingers, named in the sheet behind the Five Fingers page's Middle Drag row and in the log line for a drag withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_LAUNCHPAD.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -534,7 +582,7 @@
       }
     },
     "Cancel": {
-      "comment": "Closes a gesture's sheet without changing what the gesture does. Also drawn in the close-up of macOS 27.3's sheet, on onboarding's permission step and in the panel kept beside System Settings, as your macOS names its middle button.",
+      "comment": "Closes a gesture's sheet without changing what the gesture does. Also macOS's own Cancel, drawn in the app's picture of the sheet macOS 27.3 shows while the app is being allowed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -582,7 +630,7 @@
       }
     },
     "Choose Apps": {
-      "comment": "In the close-up of macOS 27.3's sheet, on onboarding's permission step and in the panel kept beside System Settings: macOS's default button, which limits the app to chosen apps and stops every action from working, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The default button on that sheet of macOS 27.3, which limits the app; named where the app warns against it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -593,44 +641,8 @@
         }
       }
     },
-    "Choose Apps stops every action from working, even in the apps you chose. Remove %@, then add it again.": {
-      "comment": "The paragraph under the heading of onboarding's permission step once the person chose Choose Apps in System Settings: macOS then drops everything the app sends, so nothing works, and the only way to every app is to remove the app and add it again. The step to remove it follows. \"Choose Apps\" is macOS's button: use the words your macOS shows. %@ is the app's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Apps stops every action from working, even in the apps you chose. Remove %@, then add it again."
-          }
-        }
-      }
-    },
-    "Choose Apps stops every action from working. Once %@ is removed, add it again as below.": {
-      "comment": "Under the step to remove the app, in the panel kept beside System Settings: the app asks macOS again by itself once removed, so the steps below can be taken at once. %@ is the app's name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Apps stops every action from working. Once %@ is removed, add it again as below."
-          }
-        }
-      }
-    },
-    "Choose Apps would stop every action from working.": {
-      "comment": "Under the step to press Override System Protections, in the panel kept beside System Settings from macOS 27.3. Choose Apps is macOS's default button on that sheet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose Apps would stop every action from working."
-          }
-        }
-      }
-    },
     "Choose App…": {
-      "comment": "In the panel kept beside System Settings from macOS 27.3, drawn in its close-up of the + menu: the first item, which the person should not choose, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The menu item for picking an app. In the menu under +, in System Settings from macOS 27.3; drawn in the app's picture of it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -821,6 +833,18 @@
         }
       }
     },
+    "Dragging style": {
+      "comment": "Copy what macOS writes in this language. A setting in the Accessibility pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dragging style"
+          }
+        }
+      }
+    },
     "Drags like a mouse's middle button, for 3D and CAD apps.": {
       "comment": "Help tag of the Middle Drag switch on a gesture page, and what VoiceOver reads as its hint: while on, moving that many fingers holds the middle mouse button down and moves the pointer, which 3D and CAD apps such as Blender and FreeCAD pan and rotate with.",
       "extractionState": "manual",
@@ -926,7 +950,7 @@
       }
     },
     "Force Click with One Finger": {
-      "comment": "The choice of Look up & data detectors that frees three-finger taps, offered in the second step of the sheet behind a tap row's note. Must match the pop-up in System Settings › Trackpad › Point & Click in this language: the Trackpad extension's string GNAME_LOOKUP_FORCECLICK.",
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1053,14 +1077,14 @@
       "comment": "Tuning row label, behind Advanced: the border along the trackpad's bottom and side edges inside which a touch is taken for the palm — its width is what the slider sets, and the Ignore palm brushes switch on the page is what ignores it.",
       "extractionState": "manual"
     },
-    "It is set to Tap with Three Fingers, so macOS answers the first tap even when you tap twice or more.": {
-      "comment": "The explanation on the sheet while Look up & data detectors has every three-finger tap: why a double or triple tap is taken along with the single one. \"Tap with Three Fingers\" must match the pop-up in System Settings › Trackpad › Point & Click in this language: the Trackpad extension's string GNAME_LOOKUP_T3FAP.",
+    "It is set to %@, so macOS answers the first tap even when you tap twice or more.": {
+      "comment": "The explanation on the sheet while Look up & data detectors has every three-finger tap: why a double or triple tap is taken along with the single one. The value is that setting's choice as macOS spells it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It is set to Tap with Three Fingers, so macOS answers the first tap even when you tap twice or more."
+            "value": "It is set to %@, so macOS answers the first tap even when you tap twice or more."
           }
         }
       }
@@ -1294,7 +1318,7 @@
       }
     },
     "Look up & data detectors": {
-      "comment": "The macOS trackpad option that hands three-finger taps to Look up, named in the sheet behind the Three Fingers page's note and in the log line for a tap withheld for it. Must match System Settings › Trackpad › Point & Click in this language: the Trackpad extension's string GNAME_LOOKUP.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1366,7 +1390,7 @@
       }
     },
     "Mission Control": {
-      "comment": "The macOS trackpad option that hands three- or four-finger swipes up to Mission Control, named in the sheet behind a gesture page's note and in the log line for a swipe withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_MISSIONCONTROL.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1390,7 +1414,7 @@
       }
     },
     "Modifier key for scroll gesture": {
-      "comment": "A pop-up in System Settings › Accessibility › Zoom, named in the sheet behind the ⚠︎ on a Middle Drag row. Must match System Settings in this language: the Accessibility extension's string zoom.scrollGestureSelectModifier.",
+      "comment": "Copy what macOS writes in this language. A setting in the Accessibility pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1402,7 +1426,7 @@
       }
     },
     "More Gestures": {
-      "comment": "The tab of the Trackpad pane that the swipe options sit on, named in the sheet behind a gesture page's note, on the path to the setting. Must match System Settings › Trackpad in this language: the Trackpad extension's string More Gestures.",
+      "comment": "Copy what macOS writes in this language. A tab of the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1594,7 +1618,7 @@
       }
     },
     "OK": {
-      "comment": "In the panel kept beside System Settings from macOS 27.3, drawn in its close-up of macOS's warnings: the button beside each warning, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The button beside each warning macOS 27.3 then shows; named in the app's steps to allow it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1629,6 +1653,42 @@
         }
       }
     },
+    "Open %@ Settings…": {
+      "comment": "Button that opens System Settings, on the sheet behind a gesture page's note. The value is the window it arrives at, a pane or a page of one, as macOS spells it. The ellipsis says another window follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %@ Settings…"
+          }
+        }
+      }
+    },
+    "Open %@ › %@ › **%@**, and click **%@**.": {
+      "comment": "The first step on the sheet for Three Finger Drag: where the setting is. The values are macOS's System Settings, its Accessibility pane, the Pointer Control page, and the button there that opens the setting's sheet, each as macOS spells it. The double asterisks make what is between them bold and stay in every translation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %1$@ › %2$@ › **%3$@**, and click **%4$@**."
+          }
+        }
+      }
+    },
+    "Open %@ › %@ › **%@**.": {
+      "comment": "The first step on a sheet: where the setting is, as the path to it. The three values are macOS's System Settings, the pane in it, and the tab or page of that pane, each as macOS spells it; the separators are yours. The double asterisks make what is between them bold, what the person has to find, and stay in every translation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %1$@ › %2$@ › **%3$@**."
+          }
+        }
+      }
+    },
     "Open App…": {
       "comment": "Action: launches an application. Named as the Shortcuts app names its own action. The ellipsis says a choice follows.",
       "extractionState": "manual",
@@ -1637,18 +1697,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open App…"
-          }
-        }
-      }
-    },
-    "Open Pointer Control Settings…": {
-      "comment": "Button that opens System Settings at Accessibility's Pointer Control — on the sheet behind the note on the Three Fingers page's Click and swipe rows while Three Finger Drag is on. \"Pointer Control\" is the page's title, which must match System Settings › Accessibility in this language. The ellipsis says another window follows.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Pointer Control Settings…"
           }
         }
       }
@@ -1665,54 +1713,6 @@
         }
       }
     },
-    "Open System Settings › Accessibility › **%@**, and click **Trackpad Options**.": {
-      "comment": "The first step on the sheet for Three Finger Drag, which is not in the Trackpad pane: where the setting is. The value is \"Pointer Control\", the page of the Accessibility pane it sits under; the separators are yours. \"Trackpad Options\" is the button there that opens the sheet holding the setting, which reads \"Trackpad Options…\" — written without its ellipsis, which would run into the full stop — and must match System Settings › Accessibility › Pointer Control in this language: the Accessibility extension's string pointerControl.trackpadOptions. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open System Settings › Accessibility › **%@**, and click **Trackpad Options**."
-          }
-        }
-      }
-    },
-    "Open System Settings › Accessibility › **%@**.": {
-      "comment": "The first step on the sheet behind the ⚠︎ on a Middle Drag row: where the setting is. The value is \"Zoom\", the page of the Accessibility pane it sits under; the separators are yours. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open System Settings › Accessibility › **%@**."
-          }
-        }
-      }
-    },
-    "Open System Settings › Trackpad › **%@**.": {
-      "comment": "The first step on the sheet: where the setting is. The value is the tab of the Trackpad pane — \"Point & Click\" or \"More Gestures\" — as System Settings spells it; the separators are yours. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open System Settings › Trackpad › **%@**."
-          }
-        }
-      }
-    },
-    "Open Trackpad Settings…": {
-      "comment": "Button that opens System Settings at the Trackpad pane, on the sheet behind a gesture page's note. The ellipsis says another window follows.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Trackpad Settings…"
-          }
-        }
-      }
-    },
     "Open URL…": {
       "comment": "Action: opens a web address. Named as the Shortcuts app names its own action, singular because one address is opened. The ellipsis says a choice follows.",
       "extractionState": "manual",
@@ -1721,18 +1721,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open URL…"
-          }
-        }
-      }
-    },
-    "Open Zoom Settings…": {
-      "comment": "Button that opens System Settings at Accessibility's Zoom, on the sheet behind the ⚠︎ on a Middle Drag row while Zoom's scroll gesture is on. \"Zoom\" is the page's title, which must match System Settings › Accessibility in this language. The ellipsis says another window follows.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Zoom Settings…"
           }
         }
       }
@@ -1786,7 +1774,7 @@
       }
     },
     "Override System Protections": {
-      "comment": "In the close-up of the sheet System Settings shows from macOS 27.3 once the app is chosen under +, on onboarding's permission step and in the panel kept beside System Settings: the button to choose, which lets the app click and type in every app, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The button that allows the app fully, on the sheet of macOS 27.3; named in the app's steps to allow it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1858,7 +1846,7 @@
       }
     },
     "Point & Click": {
-      "comment": "The tab of the Trackpad pane that Look up & data detectors sits on, named in the sheet behind a gesture page's note, on the path to the setting. Must match System Settings › Trackpad in this language: the Trackpad extension's string Point & Click.",
+      "comment": "Copy what macOS writes in this language. A tab of the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1882,13 +1870,37 @@
       }
     },
     "Pointer Control": {
-      "comment": "The page of the Accessibility pane that Three Finger Drag sits under, named in the sheet behind the Three Fingers page's Click and swipe rows, on the path to the setting. Must match System Settings › Accessibility in this language: the Accessibility extension's search term AX_FEATURE_POINTERCONTROL.",
+      "comment": "Copy what macOS writes in this language. A page of the Accessibility pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pointer Control"
+          }
+        }
+      }
+    },
+    "Press **%@** on each warning, then **%@**.": {
+      "comment": "Third of the steps to take in System Settings from macOS 27.3, in the panel kept beside it: macOS lists several warnings, each with an OK button, some below the fold, and keeps its Allow button disabled until all are pressed; then it asks for Touch ID or a password. The values are those two buttons as macOS spells them; keep the asterisks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press **%1$@** on each warning, then **%2$@**."
+          }
+        }
+      }
+    },
+    "Press **%@**, not %@.": {
+      "comment": "Second of those steps: the buttons of the sheet macOS shows next. Choose Apps, its default, limits the app to apps the person picks and stops its gestures working. The values are those two buttons as macOS spells them; keep the asterisks.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press **%1$@**, not %2$@."
           }
         }
       }
@@ -1901,30 +1913,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Press **+** under the list, then choose %@ %@."
-          }
-        }
-      }
-    },
-    "Press **OK** on each warning, then **Allow**.": {
-      "comment": "Third of the steps to take in System Settings from macOS 27.3, in the panel kept beside it: macOS lists several warnings, each with an OK button, some below the fold, and keeps its Allow button disabled until all are pressed; then it asks for Touch ID or a password. Use the words your macOS shows; keep the asterisks.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press **OK** on each warning, then **Allow**."
-          }
-        }
-      }
-    },
-    "Press **Override System Protections**, not Choose Apps.": {
-      "comment": "Second of those steps: the buttons of the sheet macOS shows next. Choose Apps, its default, limits the app to apps the person picks and stops its gestures working. Use the words your macOS shows; keep the asterisks and the non-breaking spaces.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Press **Override System Protections**, not Choose Apps."
           }
         }
       }
@@ -2050,7 +2038,7 @@
       }
     },
     "Privacy & Security": {
-      "comment": "In onboarding's picture of where to find the app, after \"System Settings\": the name of its Privacy & Security section, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. A pane of System Settings.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2086,7 +2074,7 @@
       }
     },
     "Recently Requested": {
-      "comment": "In the panel kept beside System Settings from macOS 27.3, drawn in its close-up of the + menu: the heading over the apps that have asked, the app among them, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The heading over the apps that asked lately. In the menu under +, in System Settings from macOS 27.3; drawn in the app's picture of it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2326,7 +2314,7 @@
       }
     },
     "Scroll Left or Right with Two Fingers": {
-      "comment": "The choice of Swipe between pages that frees three-finger swipes left and right, offered in the second step of the sheet behind a swipe row's note. Must match the pop-up in System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_NAVIGATION_EDGE.",
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2350,7 +2338,7 @@
       }
     },
     "Set to four fingers, macOS takes four- and five-finger swipes instead, and those stop working in %@.": {
-      "comment": "The explanation on the sheet for a three-finger swipe while the setting that has it — Swipe between full-screen applications, Mission Control, or App Exposé — is on three fingers: what its four-finger choice would do to the other pages. %@ is the app's name.",
+      "comment": "The explanation on the sheet for a three-finger swipe while the setting that has it — Swipe between spaces, Mission Control, or App Exposé — is on three fingers: what its four-finger choice would do to the other pages. %@ is the app's name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2386,7 +2374,7 @@
       }
     },
     "Show Desktop": {
-      "comment": "The macOS trackpad option that shows the desktop on a spread with thumb and three fingers, named in the sheet behind the Five Fingers page's Middle Drag row and in the log line for a drag withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_SHOWDESKTOP.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2481,6 +2469,18 @@
         }
       }
     },
+    "Swipe between spaces": {
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe between spaces"
+          }
+        }
+      }
+    },
     "Swipe Down": {
       "comment": "A swipe's direction: fingers went down the trackpad, towards the person. It shows as the name of its row on a gesture page, which VoiceOver reads as well; as the title of the gesture's sheet, and what VoiceOver calls the sheet for choosing its action; after the page's title, in what VoiceOver reads for the pad demonstrating it; as the first value in \"Remove the action from %1$@ with %2$@?\"; and as the second half of \"3 Fingers · Swipe Down\" on Tuning's readout.",
       "extractionState": "manual",
@@ -2494,7 +2494,7 @@
       }
     },
     "Swipe Down with Four Fingers": {
-      "comment": "The choice of App Exposé that frees three-finger swipes down, offered in the second step of the sheet behind a swipe row's note. Must match the pop-up in System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_APPEXPOSE_V4FINGER.",
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2518,7 +2518,7 @@
       }
     },
     "Swipe Left or Right with Four Fingers": {
-      "comment": "The choice of Swipe between full-screen applications that frees three-finger swipes left and right, offered in the second step of the sheet behind a swipe row's note. Must match the pop-up in System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_DASHBOARD_H4FINGER.",
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2554,7 +2554,7 @@
       }
     },
     "Swipe Up with Four Fingers": {
-      "comment": "The choice of Mission Control that frees three-finger swipes up, offered in the second step of the sheet behind a swipe row's note. Must match the pop-up in System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_MISSIONCONTROL_V4FINGER.",
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2565,20 +2565,8 @@
         }
       }
     },
-    "Swipe between full-screen applications": {
-      "comment": "The macOS trackpad option that hands three- or four-finger swipes left and right to switching spaces, named in the sheet behind a gesture page's note and in the log line for a swipe withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_DASHBOARD.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe between full-screen applications"
-          }
-        }
-      }
-    },
     "Swipe between pages": {
-      "comment": "The macOS trackpad option that hands three-finger swipes left and right to going back and forward, named in the sheet behind the Three Fingers page's note and in the log line for a swipe withheld for it. Must match System Settings › Trackpad › More Gestures in this language: the Trackpad extension's string GNAME_NAVIGATION.",
+      "comment": "Copy what macOS writes in this language. An option on the Trackpad pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2590,7 +2578,7 @@
       }
     },
     "System Settings": {
-      "comment": "In onboarding's picture of where to find the app: the name of macOS's System Settings app, as your macOS names it.",
+      "comment": "Copy what macOS writes in this language. The app macOS's settings are in.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2657,6 +2645,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap twice or more for a different action."
+          }
+        }
+      }
+    },
+    "Tap with Three Fingers": {
+      "comment": "Copy what macOS writes in this language. A choice of an option on the Trackpad pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap with Three Fingers"
           }
         }
       }
@@ -2758,7 +2758,7 @@
       }
     },
     "Three Finger Drag": {
-      "comment": "The macOS accessibility choice that makes three fingers moving drag things, named in the sheet behind the Three Fingers page's Click and swipe rows and in the log line for a click or swipe withheld for it. Must match the choice of the Dragging style pop-up behind System Settings › Accessibility › Pointer Control › Trackpad Options… in this language: the Accessibility extension's string pointerControl.trackpadOptions.draggingStyle.threeFinger.",
+      "comment": "Copy what macOS writes in this language. A choice of the Dragging style pop-up.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2830,13 +2830,25 @@
       }
     },
     "Trackpad": {
-      "comment": "Names a trackpad in General's list when nothing identifies which model it is. The plain noun on purpose — it is all that is actually known.",
+      "comment": "Names a trackpad in General's list when nothing identifies which model it is. The plain noun on purpose — it is all that is actually known. Also macOS's own name for its Trackpad pane, on the path to a setting.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Trackpad"
+          }
+        }
+      }
+    },
+    "Trackpad Options": {
+      "comment": "Copy what macOS writes in this language. A button on the Pointer Control page, without its ellipsis.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trackpad Options"
           }
         }
       }
@@ -2961,26 +2973,26 @@
         }
       }
     },
+    "Turn off “**%@**”, or set “**%@**” to anything but “**%@**”.": {
+      "comment": "The second step on the sheet for Three Finger Drag: turning off dragging altogether frees the three-finger click and swipes, and so does every other choice of the pop-up. The values are a switch, a pop-up and the choice to move away from, each as macOS spells it. The double asterisks make what is between them bold and stay in every translation.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off “**%1$@**”, or set “**%2$@**” to anything but “**%3$@**”."
+          }
+        }
+      }
+    },
     "Turn off “**%@**”.": {
-      "comment": "The second step on the sheet for a four- or five-finger swipe: Off is the one choice of the setting that frees it, since either finger count takes it. The value is that setting's name — Swipe between full-screen applications, Mission Control, or App Exposé. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
+      "comment": "The second step on the sheet for a four- or five-finger swipe: Off is the one choice of the setting that frees it, since either finger count takes it. The value is that setting's name — Swipe between spaces, Mission Control, or App Exposé. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Turn off “**%@**”."
-          }
-        }
-      }
-    },
-    "Turn off “**Use trackpad for dragging**”, or set “**Dragging style**” to anything but “**%@**”.": {
-      "comment": "The second step on the sheet for Three Finger Drag: turning off dragging altogether frees the three-finger click and swipes, and so does every other choice of the Dragging style pop-up. Both names must match the sheet behind System Settings › Accessibility › Pointer Control › Trackpad Options… in this language: the Accessibility extension's strings pointerControl.trackpadOptions.draggingEnabled and pointerControl.trackpadOptions.draggingStyle. The value is the choice to move away from. The double asterisks make what is between them bold — what the person has to find in the pane — and stay in every translation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn off “**Use trackpad for dragging**”, or set “**Dragging style**” to anything but “**%@**”."
           }
         }
       }
@@ -3034,13 +3046,25 @@
       }
     },
     "Use scroll gesture with modifier keys to zoom": {
-      "comment": "A switch in System Settings › Accessibility › Zoom, named in the sheet behind the ⚠︎ on a Middle Drag row. Must match System Settings in this language: the Accessibility extension's string zoom.useScrollGesture.",
+      "comment": "Copy what macOS writes in this language. A setting in the Accessibility pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Use scroll gesture with modifier keys to zoom"
+          }
+        }
+      }
+    },
+    "Use trackpad for dragging": {
+      "comment": "Copy what macOS writes in this language. A setting in the Accessibility pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use trackpad for dragging"
           }
         }
       }
@@ -3154,7 +3178,7 @@
       }
     },
     "Whether set to three fingers or four, it takes this swipe.": {
-      "comment": "The explanation on the sheet for a four- or five-finger swipe: why neither finger count of the setting that has it — Swipe between full-screen applications, Mission Control, or App Exposé — would free it, since each takes its own count and every count above.",
+      "comment": "The explanation on the sheet for a four- or five-finger swipe: why neither finger count of the setting that has it — Swipe between spaces, Mission Control, or App Exposé — would free it, since each takes its own count and every count above.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -3230,7 +3254,7 @@
       }
     },
     "Zoom": {
-      "comment": "The page of the Accessibility pane that the scroll gesture to zoom sits under, named in the sheet behind the ⚠︎ on a Middle Drag row, on the path to the setting. Must match System Settings › Accessibility in this language: the Accessibility extension's search term AX_FEATURE_ZOOM.",
+      "comment": "Copy what macOS writes in this language. A page of the Accessibility pane.",
       "extractionState": "manual",
       "localizations": {
         "en": {

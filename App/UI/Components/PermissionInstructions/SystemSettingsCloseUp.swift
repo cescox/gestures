@@ -44,11 +44,11 @@ struct SystemSettingsCloseUp: View {
                 .frame(width: 230)
                 .offset(x: 14, y: -14)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Choose App…")
+                Text(MacOSName.chooseApp.text)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 8)
                 Divider().padding(.vertical, 3).padding(.horizontal, 8)
-                Text("Recently Requested")
+                Text(MacOSName.recentlyRequested.text)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.tertiary)
                     .padding(.horizontal, 8)
@@ -74,14 +74,14 @@ struct SystemSettingsCloseUp: View {
     // there is room, Choose Apps running off a faded edge where there is not.
     private var sheetButtons: some View {
         let buttons = HStack(spacing: 8) {
-            button("Override System Protections").ringed()
+            button(.overrideSystemProtections).ringed()
             Spacer(minLength: 14)
             // Quieter, words and fill together, as every control left unringed is: Choose Apps
             // keeps macOS's blue to be known by, without reading as the one to press. Fainter in
             // dark, where white words keep their contrast on the dimmed blue and would stand out.
             Group {
-                button("Cancel")
-                button("Choose Apps", isDefault: true)
+                button(.cancel)
+                button(.chooseApps, isDefault: true)
             }
             .opacity(colorScheme == .dark ? 0.35 : 0.6)
         }
@@ -114,14 +114,14 @@ struct SystemSettingsCloseUp: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 textLine(width: nil)
-                button("OK", ink: .red).ringed()
+                button(.ok, ink: .red).ringed()
             }
             HStack(spacing: 12) {
                 textLine(width: nil)
-                button("OK", ink: .red)
+                button(.ok, ink: .red)
             }
             Divider()
-            let allow = button("Allow System & App Protection Override", ink: .red)
+            let allow = button(.allowOverride, ink: .red)
                 .ringed()
                 .padding(.vertical, 6)
                 .padding(.leading, 6)
@@ -189,10 +189,8 @@ struct SystemSettingsCloseUp: View {
         if isRinged { label.ringed() } else { label.foregroundStyle(.secondary) }
     }
 
-    private func button(
-        _ title: LocalizedStringResource, isDefault: Bool = false, ink: Color? = nil
-    ) -> some View {
-        Text(title)
+    private func button(_ name: MacOSName, isDefault: Bool = false, ink: Color? = nil) -> some View {
+        Text(name.text)
             .fixedSize()
             .foregroundStyle(isDefault ? .white : ink ?? .primary)
             .padding(.horizontal, 10)
