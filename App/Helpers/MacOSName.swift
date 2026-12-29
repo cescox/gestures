@@ -58,7 +58,7 @@ enum MacOSName: CaseIterable, Sendable {
     private func written(in strings: (String) -> [String: String]) -> String? {
         let found = strings(source.table)[source.key]
             ?? olderSource.flatMap { strings($0.table)[$0.key] }
-        return self == .trackpadOptions ? found?.replacing("…", with: "").trimmingCharacters(in: .whitespaces) : found
+        return self == .trackpadOptions ? found?.withoutEllipsis : found
     }
 
     private var source: (table: String, key: String) {
@@ -136,7 +136,7 @@ enum MacOSName: CaseIterable, Sendable {
     }
 
     /// The name in the app's language, as the newest macOS spells it.
-    private var fallback: LocalizedStringResource {
+    var fallback: LocalizedStringResource {
         switch self {
         case .systemSettings:
             LocalizedStringResource(

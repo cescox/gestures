@@ -9,6 +9,7 @@ import Testing
 
     /// Suites named for what they pin rather than for a source file, so no source mirrors them.
     static let claims: Set = [
+        "AppTests/Unit/LocalisationTests.swift",
         "AppTests/Unit/PlacementTests.swift",
         "Tests/RecognitionTests/ClickTests.swift",
         "Tests/RecognitionTests/CompanionTests.swift",

@@ -55,14 +55,16 @@ import Testing
         #expect(Self.width(of: title, at: 1) == ActionIcon.faceGap, "the gap after the icon is the row's, not a space's")
     }
 
-    @Test func theTitleDropsTheListsEllipsis() {
-        var openApp = ActionPicker.Entry(id: "openApp", name: "Open App…", keycap: nil)
+    /// Apple writes the mark as ⋯ in Traditional Chinese, and German sets a space before it.
+    @Test(arguments: ["…", "⋯", "\u{00A0}…"]) func theTitleDropsTheListsEllipsis(_ mark: String) {
+        var openApp = ActionPicker.Entry(id: "openApp", name: "Open App\(mark)", keycap: nil)
         openApp.asks = true
         let button = Self.button([ActionPicker.Group(title: nil, entries: [openApp])])
         button.show("openApp")
 
         #expect(Self.title(of: button).string == "Open App")
-        #expect(Self.list(of: button).items.first?.title == "Open App…")
+        // By its end: AppKit writes the list's titles from what it draws, spaces and all.
+        #expect(Self.list(of: button).items.first?.title.hasSuffix(mark.suffix(1)) == true)
     }
 
     @Test func aNameEndingInAnEllipsisKeepsItUnlessTheEntryAsks() {

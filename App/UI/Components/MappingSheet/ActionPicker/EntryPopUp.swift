@@ -117,9 +117,9 @@ final class EntryPopUp: NSPopUpButton {
     /// Closed, an entry shows an answer, so the list's trailing ellipsis is dropped; the prompt
     /// keeps its own.
     private static func answer(_ entry: ActionPicker.Entry) -> ActionPicker.Entry {
-        guard entry.asks, entry.name.hasSuffix("…") else { return entry }
+        guard entry.asks else { return entry }
         var answer = entry
-        answer.name.removeLast()
+        answer.name = entry.name.withoutEllipsis
         return answer
     }
 

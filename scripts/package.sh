@@ -44,7 +44,9 @@ rm -rf "${OUT}/Build/Products/${CONFIGURATION}" "$PACKAGE" "${PACKAGE}.sha256"
 # The generic destination builds for Apple silicon and Intel both; a Mac's own builds only its own.
 xcodebuild -project App.xcodeproj -scheme App -configuration "$CONFIGURATION" \
     -derivedDataPath "$OUT" -destination 'generic/platform=macOS' -quiet build \
-    CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+    CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO SWIFT_EMIT_LOC_STRINGS=YES
+./scripts/check-strings.swift \
+    "${OUT}/Build/Intermediates.noindex/App.build/${CONFIGURATION}/App.build/Objects-normal/arm64"
 ./scripts/sign.sh "$SIGNING" "$APP"
 # Deep, to verify the updater's helpers too; only signing must never be deep.
 codesign --verify --deep --strict "$APP"

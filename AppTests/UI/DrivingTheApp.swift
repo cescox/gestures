@@ -220,6 +220,8 @@ extension XCUIApplication {
         }
         // Keyboard navigation on whatever the machine says: off, Tab skips buttons and rows.
         app.launchArguments += ["-AppleKeyboardUIMode", "3"]
+        // The app's copy in English whatever the Mac says: elements are found by their titles.
+        app.launchArguments += ["-AppleLanguages", "(en)"]
         app.launch()
         // Waited for a frame, not just existence: a status item exists before macOS places it.
         XCTAssertTrue(

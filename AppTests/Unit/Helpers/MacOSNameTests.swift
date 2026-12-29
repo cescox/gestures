@@ -34,5 +34,6 @@ import Testing
     /// It opens a sheet, and the dots would run into the sentence's full stop.
     @Test func theOptionsButtonIsNamedWithoutItsEllipsis() {
         #expect(MacOSName.trackpadOptions.read(in: ["en"]) == "Trackpad Options")
+        #expect(MacOSName.trackpadOptions.read(in: ["zh-Hant"])?.contains("⋯") == false)
     }
 }
