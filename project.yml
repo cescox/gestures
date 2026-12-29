@@ -76,7 +76,8 @@ targets:
     sources:
       - path: App
         type: syncedFolder
-    # The one exception to the sandbox the app asks for, and it is a read. The Dock keeps the
+    # Two reads the sandbox is asked to allow. The second is macOS's keyboard shortcuts, for the
+    # one that starts Dictation: without it the action list has no Dictation. The Dock keeps the
     # on/off switch of the Mission Control, App Exposé and Show Desktop gestures in its own
     # domain, which the sandbox does not let an app read; the trackpad's domain, which it does,
     # says only that one of a pair is on. Without this, a swipe down reads as App Exposé's while
@@ -89,6 +90,7 @@ targets:
       properties:
         com.apple.security.temporary-exception.shared-preference.read-only:
           - com.apple.dock
+          - com.apple.symbolichotkeys
         # How the sandboxed app reaches the updater's installer, which runs outside the sandbox.
         com.apple.security.temporary-exception.mach-lookup.global-name:
           - $(PRODUCT_BUNDLE_IDENTIFIER)-spks

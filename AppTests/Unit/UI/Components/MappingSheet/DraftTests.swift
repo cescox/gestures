@@ -37,6 +37,22 @@ import Testing
         #expect(draft.shown?.asks == nil)
     }
 
+    /// Dictation is a modifier key twice; the switch that makes one must not turn the sheet into it.
+    @Test func switchingAModifierToTwiceKeepsTheModifierEntry() throws {
+        let fnTwice = Action.press(.modifier(.function, twice: true))
+        OfferedActions.dictation = { fnTwice }
+        defer { OfferedActions.dictation = { nil } }
+        var draft = MappingSheet.Draft(saved: nil)
+        draft.pick(try #require(OfferedActions.offer(id: Action.Kind.modifier.rawValue)), with: .pointer)
+        draft.fill(fnTwice)
+
+        #expect(draft.shown?.asks == .modifier)
+        var opened = MappingSheet.Draft(saved: .press(.modifier(.function)))
+        opened.fill(fnTwice)
+        #expect(opened.shown?.asks == .modifier)
+        #expect(MappingSheet.Draft(saved: fnTwice).shown?.id == "dictation")
+    }
+
     @Test func anEntryPickedButNotFilledInStillShowsAndHoldsNoAction() {
         var draft = MappingSheet.Draft(saved: nil)
         draft.pick(Self.openApp, with: .pointer)

@@ -106,6 +106,16 @@ else
     exit 1
 fi
 
+# The same for macOS's keyboard shortcuts: lost, the action list just has no Dictation.
+if codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - \
+    | grep -A3 '"com.apple.security.temporary-exception.shared-preference.read-only"' \
+    | grep '"com.apple.symbolichotkeys"' > /dev/null; then
+    echo "✅ keyboard shortcuts readable — the Dictation action"
+else
+    echo "❌ keyboard shortcuts NOT readable — App/App.entitlements did not reach the bundle"
+    exit 1
+fi
+
 echo
 echo "Built ${APP}"
 if [ -z "${1:-}" ]; then

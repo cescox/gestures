@@ -44,19 +44,23 @@ enum OfferedActions {
         }
     }
 
-    /// What was built, and the keyboard it was built for. Rebuilt only when the keyboard changes:
-    /// building costs a Text Input Services call per preset.
-    private static var built: (keyboard: String, groups: [Group])?
+    /// What starts Dictation on this Mac, given by the assembly: the list follows it.
+    static var dictation: @MainActor () -> Action? = { nil }
+
+    /// What was built, and for which keyboard and Dictation shortcut. Rebuilt only when one
+    /// changes: building costs a Text Input Services call per preset.
+    private static var built: (keyboard: String, dictation: Action?, groups: [Group])?
 
     static var groups: [Group] {
         let keyboard = KeyboardLayout.inForce
-        if let built, built.keyboard == keyboard { return built.groups }
-        let groups = offered()
-        built = (keyboard, groups)
+        let dictation = dictation()
+        if let built, built.keyboard == keyboard, built.dictation == dictation { return built.groups }
+        let groups = offered(dictation: dictation)
+        built = (keyboard, dictation, groups)
         return groups
     }
 
-    private static func offered() -> [Group] {
+    private static func offered(dictation: Action?) -> [Group] {
         [
             // First: these are what the app does. An empty row pops the list from its top.
             Group(title: nil, offers: [
@@ -77,6 +81,11 @@ enum OfferedActions {
                 combination("paste", name: String(localized: "Paste", comment: "Action: sends ⌘V."), "v", .command),
                 combination("pasteAsText", name: String(localized: "Paste as Text", comment: "Action: sends ⌥⇧⌘V, which pastes without formatting."), "v", [.option, .shift, .command]),
                 combination("undo", name: String(localized: "Undo", comment: "Action: sends ⌘Z."), "z", .command),
+                dictation.map {
+                    Offer(id: "dictation",
+                          name: String(localized: "Dictation", comment: "Action: presses the shortcut that starts macOS's Dictation on this Mac. Named as System Settings names the feature."),
+                          picking: .binds($0))
+                },
             ]),
             Group(title: String(localized: "Tabs", comment: "Heading over the tab actions in the action picker."), offers: [
                 combination("closeTab", name: String(localized: "Close Tab", comment: "Action: sends ⌘W."), "w", .command),

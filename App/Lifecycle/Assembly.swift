@@ -38,6 +38,7 @@ final class Assembly {
 
     init(on machine: Machine) {
         self.machine = machine
+        OfferedActions.dictation = machine.dictation
 
         // Before anything that judges by a setting: Debug Logging off must also silence the
         // registry line.
@@ -224,6 +225,8 @@ extension Assembly {
         let posting: Posting
         /// The Trackpad pane's Tracking speed, read as each drag begins.
         let trackingSpeed: @MainActor () -> Double
+        /// What starts Dictation, read as the list of actions is.
+        let dictation: @MainActor () -> Action?
         let updater: any Updater
         let installClock: Scheduling
         /// Seconds since the person last used any input, the trackpad included.
@@ -260,6 +263,7 @@ extension Assembly {
                 trackingSpeed: {
                     UserDefaults.standard.object(forKey: "com.apple.trackpad.scaling") as? Double ?? 1
                 },
+                dictation: { Dictation.action() },
                 updater: updater,
                 installClock: RunLoopClock(),
                 // Any input: `kCGAnyInputEventType`, which Swift does not import by name.

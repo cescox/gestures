@@ -47,7 +47,7 @@ struct MappingSheet: View {
                             .id(draft.asking)
                         }
                     }
-                    if case let .press(.modifier(key, twice)) = draft.action {
+                    if draft.shown?.asks == .modifier, case let .press(.modifier(key, twice)) = draft.action {
                         Toggle(Self.pressTwice, isOn: Binding(
                             get: { twice },
                             set: { draft.fill(.press(.modifier(key, twice: $0))) }))

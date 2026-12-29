@@ -773,6 +773,18 @@
         }
       }
     },
+    "Dictation": {
+      "comment": "Action: presses the shortcut that starts macOS's Dictation on this Mac. Named as System Settings names the feature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictation"
+          }
+        }
+      }
+    },
     "Done": {
       "comment": "Closes a sheet: Tuning's Advanced sheet, whose changes have already taken effect, and a gesture's sheet, keeping the action chosen in it. Also a button at the end of onboarding, beside Choose Actions, which closes its window.",
       "extractionState": "manual",

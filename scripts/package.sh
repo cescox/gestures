@@ -67,6 +67,12 @@ if ! codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - \
     exit 1
 fi
 if ! codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - \
+    | grep -A3 '"com.apple.security.temporary-exception.shared-preference.read-only"' \
+    | grep '"com.apple.symbolichotkeys"' > /dev/null; then
+    echo "❌ the keyboard shortcuts are not readable: App/App.entitlements was lost in signing"
+    exit 1
+fi
+if ! codesign -d --entitlements - --xml "$APP" 2>/dev/null | plutil -p - \
     | grep -A2 '"com.apple.security.temporary-exception.mach-lookup.global-name"' \
     | grep -- '-spki"' > /dev/null; then
     echo "❌ the updater's installer is unreachable from the sandbox: App/App.entitlements was lost in signing"

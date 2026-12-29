@@ -20,6 +20,7 @@ extension MappingSheet {
         /// at once.
         @MainActor var shown: OfferedActions.Offer? {
             let stored = OfferedActions.offer(for: action)
+            if isChoosingModifier { return OfferedActions.offer(id: Action.Kind.modifier.rawValue) }
             if let stored, stored.asks == nil { return stored }
             if let asking, let picked = OfferedActions.offer(id: asking.id) { return picked }
             return stored ?? emptied.flatMap(OfferedActions.offer(id:))
@@ -27,12 +28,17 @@ extension MappingSheet {
 
         private var emptied: String?
 
+        /// Held from the first change under *Modifier Key…*: a key pressed twice can be
+        /// Dictation's, and showing that entry would take away the switch just thrown.
+        private var isChoosingModifier = false
+
         /// An entry that is the whole answer is the action; a different one needing filling clears
         /// what was there; the entry already in force keeps what it holds, so *Open App…* over
         /// *Firefox* asks for the panel back.
         @MainActor mutating func pick(_ offer: OfferedActions.Offer, with input: PointerOrKeyboard) {
             isRemoving = false
             if offer.id != shown?.id { action = offer.action }
+            isChoosingModifier = false
             asking = Asking(picking: offer, with: input, after: asking)
         }
 
@@ -42,6 +48,7 @@ extension MappingSheet {
         }
 
         @MainActor mutating func fill(_ answer: Action?) {
+            if shown?.asks == .modifier { isChoosingModifier = true }
             if answer == nil { emptied = shown?.id }
             action = answer
         }

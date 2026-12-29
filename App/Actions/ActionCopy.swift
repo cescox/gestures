@@ -2,16 +2,21 @@ import Foundation
 
 /// An action's name as a row shows it: *Copy*, *Right Option*, *Calculator*, *apple.com/macos*.
 extension Action {
-    /// The action as its row shows it. Only a key combination asks the preset list, so the list can
-    /// be built from the other actions' names.
+    /// The action as its row shows it. A key combination and a modifier pressed twice ask the
+    /// preset list, so the list must not be built from their names.
     @MainActor var name: String {
         switch self {
         case let .press(.keyCombination(combination)):
             OfferedActions.offer(binding: self)?.name ?? combination.symbols
         case let .press(.modifier(modifier, twice)):
-            twice
-                ? String(localized: "\(modifier.name) Twice", comment: "Action: a modifier key pressed two times in a row. The value is the key's name, such as Fn.")
-                : modifier.name
+            // Twice is how Dictation is started, so the list may have a name for it.
+            if twice, let preset = OfferedActions.offer(binding: self) {
+                preset.name
+            } else if twice {
+                String(localized: "\(modifier.name) Twice", comment: "Action: a modifier key pressed two times in a row. The value is the key's name, such as Fn.")
+            } else {
+                modifier.name
+            }
         case let .press(.mediaKey(key)): key.name
         case .press(.middleButton):
             String(

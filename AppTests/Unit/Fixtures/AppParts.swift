@@ -47,6 +47,7 @@ import Foundation
             bringToFront: { fronts.value += 1 },
             posting: posting,
             trackingSpeed: { 1 },
+            dictation: { nil },
             updater: updater,
             installClock: installClock,
             secondsIdle: { secondsIdle },
