@@ -1,9 +1,10 @@
 import type { ActionName } from "../macos/actions";
 import type { AppIconName } from "../macos/app-icons";
 import { offeredActions } from "../macos/windows/gestures/offered-actions";
+import type { Phrase } from "../translations";
 
 /** What an action is called beside a demo, and the thing it stands in for. */
-type Caption = { name: string } & (
+type Caption = { name: Phrase } & (
   | { keys: string[] }
   /** The sign on a key of its own. */
   | { sign: "microphone" | "play-pause" }
@@ -15,7 +16,7 @@ type Caption = { name: string } & (
 );
 
 /** An action that presses keys: the list in our own app says which. */
-function pressing(name: string): Caption {
+function pressing(name: Phrase): Caption {
   const listed = offeredActions
     .flatMap(({ actions }) => actions)
     .find((each) => each.name === name);

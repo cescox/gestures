@@ -1,38 +1,19 @@
 ---
+import { copyFor } from "./copy";
 import { REPOSITORY } from "./project";
+
+const { title, ...entries } = copyFor(Astro.currentLocale).privacy;
 ---
 
 <section id="privacy">
-  <h2>One permission, and nothing to sign up for.</h2>
+  <h2>{title}</h2>
   <dl>
-    <div>
-      <dt>What it's for</dt>
-      <dd>
-        The app uses Accessibility, called Device Control and Data Access from macOS 27, to see your
-        gestures and to press keys or click for you. It doesn't read what you type.
-      </dd>
-    </div>
-    <div>
-      <dt>No account</dt>
-      <dd>
-        And no server of ours. If you let it, the app asks GitHub once a day whether a new version
-        is out. It sends nothing about you or your Mac.
-      </dd>
-    </div>
-    <div>
-      <dt>Your Mac's own gestures</dt>
-      <dd>
-        They keep working. If macOS already uses a gesture, the app tells you which setting to turn
-        off to make it yours.
-      </dd>
-    </div>
-    <div>
-      <dt>Open source</dt>
-      <dd>
-        Every release is built from <a href={REPOSITORY}>the public repository</a>. It runs in the
-        App Sandbox, and reads the trackpad through Apple's public API.
-      </dd>
-    </div>
+    {Object.values(entries).map((entry) => (
+      <div>
+        <dt>{entry.title}</dt>
+        <dd set:html={entry.message.replace("<a>", `<a href="${REPOSITORY}">`)} />
+      </div>
+    ))}
   </dl>
 </section>
 
@@ -61,7 +42,8 @@ import { REPOSITORY } from "./project";
     text-wrap: pretty;
   }
 
-  a {
+  /* Written in the copy, so out of the reach of this page's own styles. */
+  dd :global(a) {
     text-underline-offset: 3px;
   }
 

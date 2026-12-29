@@ -1,5 +1,6 @@
 import { clipped, drawBox, drawDisc, drawText, gradient, type Ctx } from "./canvas";
 import { drawLineIcon, type LineIcon } from "./line-icons";
+import { translate } from "../translations";
 
 /** Our own icons, each saying what kind of app it is: a tile with a colour from top to bottom, and
  * a drawing round its middle. */
@@ -75,7 +76,7 @@ function drawBubble(ctx: Ctx, size: number) {
 function drawDate(ctx: Ctx, size: number) {
   const day = { size: size * 0.17, color: "#f0443a", weight: 700, align: "center" } as const;
   const date = { size: size * 0.56, weight: 300, align: "center" } as const;
-  drawText(ctx, "MON", 0, -size * 0.27, day);
+  drawText(ctx, translate("MON"), 0, -size * 0.27, day);
   drawText(ctx, "9", 0, size * 0.1, date);
 }
 

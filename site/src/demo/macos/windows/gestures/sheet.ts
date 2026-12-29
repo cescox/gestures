@@ -5,6 +5,7 @@ import { ACCENT, drawKeycap, drawPickerArrows, hasKeycap } from "./controls";
 import { drawDemoPad } from "./demo-pad";
 import { padOnSheet, sheetParts } from "./layout";
 import { SHOWN_PAGE, type Sheet } from "./state";
+import { translate, type Phrase } from "../../../translations";
 
 /** The sheet a row opens over the window at `place`: the gesture, performed for this many
  * `seconds`, and what it does. */
@@ -27,20 +28,20 @@ export function drawSheet(ctx: Ctx, place: Rect, { row, opened, action }: Sheet,
   const pad = padOnSheet(place);
   const title = { x: pad.x + pad.width + 16, y: centerOf(pad).y };
   drawDemoPad(ctx, pad, seconds, row);
-  drawText(ctx, row, title.x, title.y - 10, { size: 15, weight: 600 });
-  drawText(ctx, SHOWN_PAGE, title.x, title.y + 10, { color: SECONDARY_INK });
+  drawText(ctx, translate(row), title.x, title.y - 10, { size: 15, weight: 600 });
+  drawText(ctx, translate(SHOWN_PAGE), title.x, title.y + 10, { color: SECONDARY_INK });
 
   drawBox(ctx, form, { radius: 10, fill: "#f7f7f7" });
   const formMiddle = centerOf(form).y;
-  drawText(ctx, "Action", form.x + 12, formMiddle);
+  drawText(ctx, translate("Action"), form.x + 12, formMiddle);
   const right = picker.x + picker.width;
   drawPickerArrows(ctx, { x: right - 14, y: formMiddle });
   let nameEnd = right - 32;
   if (action && hasKeycap(action)) nameEnd = drawKeycap(ctx, action, nameEnd, formMiddle) - 7;
-  drawText(ctx, action?.name ?? "Choose…", nameEnd, formMiddle, { align: "right" });
+  drawText(ctx, translate(action?.name ?? "Choose…"), nameEnd, formMiddle, { align: "right" });
   const caption = action?.keys
-    ? `Presses ${action.keys}.`
-    : "Choose what happens when you make this gesture.";
+    ? translate("Presses %@.").replace("%@", action.keys)
+    : translate("Choose what happens when you make this gesture.");
   const captionStyle = { size: 12, color: SECONDARY_INK };
   drawText(ctx, caption, form.x + 12, form.y + form.height + 18, captionStyle);
 
@@ -51,8 +52,8 @@ export function drawSheet(ctx: Ctx, place: Rect, { row, opened, action }: Sheet,
   ctx.restore();
 }
 
-function drawButton(ctx: Ctx, title: string, box: Rect, fill: string, color: string) {
+function drawButton(ctx: Ctx, title: Phrase, box: Rect, fill: string, color: string) {
   const { x, y } = centerOf(box);
   drawBox(ctx, box, { radius: box.height / 2, fill });
-  drawText(ctx, title, x, y, { color, weight: 500, align: "center" });
+  drawText(ctx, translate(title), x, y, { color, weight: 500, align: "center" });
 }

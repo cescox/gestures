@@ -1,13 +1,17 @@
 ---
 import Demo from "@/demo/Demo.astro";
 import type { Desktop } from "@/demo/macos/desktop";
+import { copyFor } from "./copy";
+import { perKey } from "./copy/typed";
+
+const copy = copyFor(Astro.currentLocale).onlyWhenYouMeanIt;
 
 const desktop: Desktop = {
   windows: [
     {
       app: "notes",
       place: { x: 150, y: 58, width: 996, height: 672 },
-      writing: { text: "Ask Marco for a ride. And bring back the ladder.", written: 0 },
+      writing: { text: copy.note, written: 0, perKey: perKey(copy.note) },
     },
   ],
 };
@@ -15,10 +19,8 @@ const desktop: Desktop = {
 
 <section>
   <header>
-    <h2>Advanced gesture detection that knows when you mean it.</h2>
-    <p class="lead">
-      Type, rest your hands, leave a thumb down: nothing happens until you make a gesture.
-    </p>
+    <h2>{copy.title}</h2>
+    <p class="lead">{copy.lead}</p>
   </header>
   <Demo
     device="macbook"
@@ -27,31 +29,15 @@ const desktop: Desktop = {
     actions={["dictation"]}
     pause={2.5}
     steps={[
-      {
-        title: "Typing isn't a gesture.",
-        message: "Your palms can touch the trackpad while you write.",
-        at: 0,
-      },
-      {
-        title: "A resting hand isn't a gesture.",
-        message: "Not even with every finger down.",
-        at: 7.4,
-      },
-      {
-        title: "A thumb left down doesn't count.",
-        message: "The other fingers work as if it weren't there.",
-        at: 10.5,
-      },
-      {
-        title: "Only the gesture you make does.",
-        message: "And it works at once, even right after typing.",
-        at: 12.6,
-      },
+      { ...copy.typing, at: 0 },
+      { ...copy.resting, at: 7.4 },
+      { ...copy.thumb, at: 10.5 },
+      { ...copy.gesture, at: 12.6 },
     ]}
     views={[
       { view: "hands", at: 0 },
       { view: "whole", at: 11.9 },
     ]}
-    description="Two hands type a note on a MacBook, with their palms by the trackpad. One then rests on the trackpad, and lifts its fingers but not its thumb. Nothing happens, until it makes a gesture: Dictation starts, and the note goes on by voice."
+    description={copy.description}
   />
 </section>

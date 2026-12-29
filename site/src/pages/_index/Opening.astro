@@ -2,8 +2,10 @@
 import Demo from "@/demo/Demo.astro";
 import type { FollowUp } from "@/demo/follow-up";
 import type { Desktop } from "@/demo/macos/desktop";
+import { copyFor } from "./copy";
 import DownloadButton from "./DownloadButton.astro";
-import { SUMMARY } from "./project";
+
+const { summary, opening: copy, howItWorks } = copyFor(Astro.currentLocale);
 
 const desktop: Desktop = {
   windows: [
@@ -17,7 +19,7 @@ const desktop: Desktop = {
     {
       app: "notes",
       place: { x: 72, y: 92, width: 800, height: 480 },
-      writing: { text: "Don't forget the tent and the good coffee.", written: 0 },
+      writing: { text: copy.note, written: 0 },
     },
   ],
   // Where each article's link to the next one comes to a stop under it.
@@ -31,21 +33,13 @@ const desktop: Desktop = {
 };
 
 const followUp: FollowUp = {
-  title: "How it works",
+  title: howItWorks.title,
   movement: "choosing-an-action",
   actions: ["fill"],
   steps: [
-    {
-      title: "Pick a gesture.",
-      message: "With three fingers or more, so pointing and scrolling stay as they are.",
-      at: 0,
-    },
-    {
-      title: "Give it an action.",
-      message: "Anything on the list, or any app, shortcut or key combination of yours.",
-      at: 1.9,
-    },
-    { title: "Then just use it.", message: "It works at once, in every app.", at: 8.3 },
+    { ...howItWorks.pick, at: 0 },
+    { ...howItWorks.give, at: 1.9 },
+    { ...howItWorks.use, at: 8.3 },
   ],
   views: [
     { view: "display", at: -2 },
@@ -65,14 +59,14 @@ const followUp: FollowUp = {
     actions={["dictation", "open-browser", "open-link", "close-tab", "reopen-tab", "play-pause"]}
     {followUp}
     showsNames
-    description="A hand on a MacBook's trackpad makes one gesture after another, and each does something else: it starts Dictation, and a note writes itself; it opens the browser, opens a link in a new tab, closes a tab, brings it back and plays the music. Then the Gestures app opens on the Mac's screen, an empty gesture is given an action, and the hand makes it: the window in front fills the screen."
+    description={copy.description}
   >
     <header>
-      <h1>Your gestures, the actions you choose.</h1>
-      <p class="lead">{SUMMARY}</p>
+      <h1>{copy.headline}</h1>
+      <p class="lead">{summary}</p>
       <div class="ways">
         <DownloadButton />
-        <a href="#homebrew">or install with Homebrew</a>
+        <a href="#homebrew">{copy.homebrew}</a>
       </div>
     </header>
   </Demo>

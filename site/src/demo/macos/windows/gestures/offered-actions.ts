@@ -1,8 +1,9 @@
 import type { AppIconName } from "../../app-icons";
+import type { Phrase } from "../../../translations";
 
 /** Something a gesture can be given to do, as our app shows it. */
 export type OfferedAction = {
-  name: string;
+  name: Phrase;
   /** What is drawn beside the name: the keys it presses, the sign of a media key, or the icon of
    * the app it opens. */
   keys?: string;
@@ -10,7 +11,7 @@ export type OfferedAction = {
   app?: AppIconName;
 };
 
-type Group = { title?: string; actions: OfferedAction[] };
+type Group = { title?: Phrase; actions: OfferedAction[] };
 
 /** The app's own list, word for word. */
 export const offeredActions: Group[] = [

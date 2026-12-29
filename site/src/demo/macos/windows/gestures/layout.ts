@@ -2,6 +2,7 @@ import { centerOf, contains, type Point, type Rect } from "../../../helpers/rect
 import { SCREEN } from "../../size";
 import { offeredActions, type OfferedAction } from "./offered-actions";
 import type { GesturesApp } from "./state";
+import type { Phrase } from "../../../translations";
 
 // Where everything in our own app is, for drawing it and for clicking on it. Its measures come from
 // the app's sources and from a picture of its real window.
@@ -105,7 +106,7 @@ const LIST = { width: 236, padding: 6, margin: 6 };
 
 type ListParts = {
   frame: Rect;
-  headings: { title: string; y: number }[];
+  headings: { title: Phrase; y: number }[];
   lines: { action: OfferedAction; box: Rect }[];
 };
 

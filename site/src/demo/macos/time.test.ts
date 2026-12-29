@@ -21,7 +21,11 @@ test("time passes the same in one step or in many", () => {
 });
 
 test("a notification goes by itself once it has been read", () => {
-  const banner = { title: "Tidy my desktop", message: "Shortcut finished", shown: 1 };
+  const banner = {
+    title: "Resize images",
+    message: "24 photos, ready to send",
+    shown: 1,
+  } as const;
   const shownAfter = (seconds: number) =>
     shownOf(passTime({ windows: [], banner }, 0, seconds).banner!);
   expect([1, 9].map(shownAfter)).toEqual([1, 0]);

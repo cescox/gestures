@@ -4,6 +4,7 @@ import type { WebPageName } from "./windows/browser/web-pages";
 import type { GesturesApp } from "./windows/gestures/state";
 import type { Orbit } from "./windows/modeller/orbit";
 import type { Song } from "./windows/music/song";
+import type { Phrase } from "../translations";
 
 export type App = "browser" | "gestures" | "modeller" | "music" | "notes" | "shortcuts";
 
@@ -34,6 +35,8 @@ export type Writing = {
   text: string;
   /** How many of its characters are there. */
   written: number;
+  /** How many a key writes, where that is not one: Chinese takes several keys for each. */
+  perKey?: number;
   /** From 0 to 1, how much of Dictation's microphone shows. */
   microphone?: number;
 };
@@ -58,7 +61,7 @@ export type Desktop = {
 };
 
 /** A notification at the top right of the screen. */
-export type Banner = Passing & { title: string; message: string };
+export type Banner = Passing & { title: Phrase; message: Phrase };
 
 /** Where each app's window opens. */
 const USUAL_PLACES: Record<App, Rect> = {

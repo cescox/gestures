@@ -7,8 +7,9 @@ import { drawDemoPad } from "./demo-pad";
 import { CONTENT, groupBoxes, hoveredRow, padInWindow, rowBoxes, SIDEBAR_WIDTH } from "./layout";
 import { drawSheet } from "./sheet";
 import { SHOWN_PAGE, type GesturesApp } from "./state";
+import { translate, type Phrase } from "../../../translations";
 
-type Page = { name: string; y: number; fingers?: number; icon?: LineIcon };
+type Page = { name: Phrase; y: number; fingers?: number; icon?: LineIcon };
 
 /** The sidebar, with this far from the window's top to the middle of each line. */
 const PAGES: Page[] = [
@@ -19,7 +20,7 @@ const PAGES: Page[] = [
   { name: "General", icon: "gear", y: 209 },
 ];
 /** The pages with a gesture that does something. */
-const IN_USE = ["Three Fingers", SHOWN_PAGE];
+const IN_USE: Phrase[] = ["Three Fingers", SHOWN_PAGE];
 
 /** The app before anyone has given it anything to do. */
 const EMPTY: GesturesApp = { actions: {} };
@@ -34,8 +35,15 @@ export const gestures: WindowKind = {
 
     drawSidebar(ctx, place);
     const y = place.y + TOOLBAR_MIDDLE;
-    drawText(ctx, SHOWN_PAGE, place.x + CONTENT.x, y, { size: 15, color: "#262626", weight: 600 });
-    drawText(ctx, "Gestures", place.x + 637, y, { color: SECONDARY_INK, align: "right" });
+    drawText(ctx, translate(SHOWN_PAGE), place.x + CONTENT.x, y, {
+      size: 15,
+      color: "#262626",
+      weight: 600,
+    });
+    drawText(ctx, translate("Gestures"), place.x + 637, y, {
+      color: SECONDARY_INK,
+      align: "right",
+    });
     drawSwitch(ctx, { x: place.x + 646.5, y: y - 13.5, width: 63, height: 27 }, true);
     drawDemoPad(ctx, padInWindow(place), idle, hovered);
 
@@ -44,7 +52,7 @@ export const gestures: WindowKind = {
       if (row === hovered) drawBox(ctx, box, { radius: 10, fill: "#ebebeb" });
       const middle = centerOf(box).y;
       const right = box.x + box.width;
-      drawText(ctx, row, box.x + 10, middle);
+      drawText(ctx, translate(row), box.x + 10, middle);
       if (row === "Middle Drag") {
         drawSwitch(ctx, { x: right - 47, y: middle - 7, width: 37, height: 14 }, false);
         continue;
@@ -69,7 +77,7 @@ function drawSidebar(ctx: Ctx, { x, y, height }: Rect) {
     if (isShown) drawBox(ctx, line, { radius: 9, fill: ACCENT });
     if (page.icon) drawLineIcon(ctx, page.icon, middle.x, middle.y, { color: "#787878" });
     if (page.fingers) drawFingertips(ctx, middle, page.fingers, isShown ? "#fff" : ACCENT);
-    drawText(ctx, page.name, x + 45, middle.y, { color: isShown ? "#fff" : INK });
+    drawText(ctx, translate(page.name), x + 45, middle.y, { color: isShown ? "#fff" : INK });
     if (IN_USE.includes(page.name)) {
       drawDisc(ctx, x + 194.5, middle.y, 3.8, isShown ? "#fff" : INK);
     }

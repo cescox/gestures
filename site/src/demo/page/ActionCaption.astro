@@ -2,17 +2,20 @@
 import type { ActionName } from "../macos/actions";
 import ActionFace from "./ActionFace.astro";
 import { captions } from "./captions";
+import { toLanguage } from "@/languages";
+import { translatorInto } from "../translations";
 
 type Props = { action: ActionName };
 
 const { action } = Astro.props;
+const translate = await translatorInto(toLanguage(Astro.currentLocale));
 ---
 
 <div class="caption" data-action={action}>
-  <small>Example action</small>
+  <small>{translate("Example action")}</small>
   <div class="card">
     <ActionFace {action} />
-    <p>{captions[action].name}</p>
+    <p>{translate(captions[action].name)}</p>
   </div>
 </div>
 

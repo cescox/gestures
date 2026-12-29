@@ -9,13 +9,14 @@ import ts from "typescript-eslint";
  * folders together. */
 const KNOWN = {
   helpers: ["three"],
+  translations: [],
   hand: ["helpers", "three"],
   devices: ["helpers", "three"],
   stage: ["devices", "hand", "helpers", "three"],
   // Drawn flat, but for the one app with something in 3D in it.
-  macos: ["helpers"],
-  "macos/windows/modeller": ["helpers", "three"],
-  page: ["devices", "helpers", "macos", "root"],
+  macos: ["helpers", "translations"],
+  "macos/windows/modeller": ["helpers", "three", "translations"],
+  page: ["devices", "helpers", "macos", "root", "translations"],
 };
 
 const inDemo = readdirSync("src/demo", { withFileTypes: true });

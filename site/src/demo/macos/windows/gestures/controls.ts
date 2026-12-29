@@ -13,6 +13,7 @@ import {
 } from "../../canvas";
 import { drawPlayIcon, drawSkipIcon } from "../player-icons";
 import type { OfferedAction } from "./offered-actions";
+import { translate } from "../../../translations";
 
 export const ACCENT = "#0070f5";
 
@@ -34,10 +35,11 @@ export function drawSwitch(ctx: Ctx, box: Rect, isOn: boolean) {
 /** An action's name with what is beside it, ending at `right`. */
 export function drawAction(ctx: Ctx, action: OfferedAction, right: number, y: number) {
   const nameEnd = hasKeycap(action) ? drawKeycap(ctx, action, right, y) - GAP : right;
-  drawText(ctx, action.name, nameEnd, y, { color: SECONDARY_INK, align: "right" });
+  const name = translate(action.name);
+  drawText(ctx, name, nameEnd, y, { color: SECONDARY_INK, align: "right" });
   if (!action.app) return;
   const size = 15;
-  const iconX = nameEnd - measureText(ctx, action.name) - GAP - size;
+  const iconX = nameEnd - measureText(ctx, name) - GAP - size;
   drawAppIcon(ctx, action.app, iconX, y - size / 2, size);
 }
 

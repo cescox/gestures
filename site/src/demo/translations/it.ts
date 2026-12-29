@@ -1,0 +1,171 @@
+/** What macOS and its apps say is in Apple's own words, from macOS 27.2. */
+export const it = {
+  // Round the demo
+  "Example action": "Azione di esempio",
+  Play: "Riproduci",
+  Pause: "Metti in pausa",
+
+  // The Mac
+  File: "File",
+  Edit: "Modifica",
+  View: "Vista",
+  Window: "Finestra",
+  Help: "Aiuto",
+  "Mon Jun 9  9:41 AM": "Lun 9 giu  09:41",
+  MON: "LUN",
+  "9:41 AM": "09:41",
+  now: "adesso",
+
+  // The apps
+  Finder: "Finder",
+  Gestures: "Gestures",
+  Modeller: "Modeller",
+  Music: "Musica",
+  Notes: "Note",
+  Safari: "Safari",
+  Shortcuts: "Comandi Rapidi",
+
+  // Notes
+  "New Note": "Nuova nota",
+  "No additional text": "Nessun contenuto",
+  Lisbon: "Lisbona",
+  "Two nights near the river": "Due notti vicino al fiume",
+  Yesterday: "Ieri",
+  "Books to lend": "Libri da prestare",
+  "The one about maps": "Quello sulle mappe",
+  Friday: "Venerdì",
+  Bike: "Bici",
+  "Front brake, new cable": "Freno davanti, cavo nuovo",
+  "June 2": "2 giugno",
+
+  // Shortcuts
+  "All Shortcuts": "Tutti i comandi rapidi",
+  "Tidy my desktop": "Ordina la scrivania",
+  "Write my day": "Scrivi il diario",
+  "Save this song": "Salva il brano",
+  "Resize images": "Riduci le foto",
+  "Email my week": "Riepilogo via email",
+  "Read it later": "Leggi più tardi",
+  "24 photos, ready to send": "24 foto, pronte per l’invio",
+
+  // Modeller
+  Apartment: "Appartamento",
+  FRONT: "FRONTE",
+  RIGHT: "DESTRA",
+  BACK: "RETRO",
+  LEFT: "SINISTRA",
+  TOP: "SOPRA",
+
+  // Gestures: its window
+  "Three Fingers": "Tre dita",
+  "Four Fingers": "Quattro dita",
+  "Five Fingers": "Cinque dita",
+  Tuning: "Regolazione",
+  General: "Generali",
+  Click: "Clic",
+  "1 Tap": "1 tocco",
+  "2 Taps": "2 tocchi",
+  "3 Taps": "3 tocchi",
+  "Middle Drag": "Trascinamento centrale",
+  "Swipe Left": "Scorri a sinistra",
+  "Swipe Right": "Scorri a destra",
+  "Swipe Up": "Scorri verso l’alto",
+  "Swipe Down": "Scorri verso il basso",
+  "Add Action": "Aggiungi azione",
+  Action: "Azione",
+  "Choose…": "Scegli…",
+  "Choose what happens when you make this gesture.": "Scegli cosa succede quando fai questo gesto.",
+  "Presses %@.": "Preme %@.",
+  Cancel: "Annulla",
+  Done: "Fine",
+
+  // Gestures: its actions
+  "Key Combination…": "Combinazione di tasti…",
+  "Modifier Key…": "Tasto modificatore…",
+  "Open App": "Apri app",
+  "Open App…": "Apri app…",
+  "Open URL": "Apri URL",
+  "Open URL…": "Apri URL…",
+  "Run Shortcut": "Esegui comando rapido",
+  "Run Shortcut…": "Esegui comando rapido…",
+  Pointer: "Puntatore",
+  "Middle Click": "Clic centrale",
+  Copy: "Copia",
+  Cut: "Taglia",
+  Paste: "Incolla",
+  "Paste as Text": "Incolla come testo",
+  Undo: "Annulla",
+  Dictation: "Dettatura",
+  Tabs: "Pannelli",
+  "Close Tab": "Chiudi pannello",
+  "New Tab": "Nuovo pannello",
+  "Reopen Tab": "Riapri pannello",
+  Keys: "Tasti",
+  Escape: "Esc",
+  Return: "Invio",
+  Media: "Contenuti multimediali",
+  "Play / Pause": "Riproduci/Pausa",
+  "Next Track": "Traccia successiva",
+  "Previous Track": "Traccia precedente",
+  "Volume Up": "Alza volume",
+  "Volume Down": "Abbassa volume",
+  Mute: "Disattiva audio",
+  Screen: "Schermo",
+  Screenshot: "Screenshot",
+  Fill: "Riempi",
+  "Lock Screen": "Blocca schermo",
+
+  // The web pages
+  "Read next": "Leggi anche",
+  "Hut to hut in five days": "Cinque giorni di rifugio in rifugio",
+  "Hut to hut": "Cinque giorni",
+  "in five days": "di rifugio in rifugio",
+  "A ridge walk for the first week of September":
+    "Una traversata in cresta per la prima settimana di settembre",
+  "The path leaves the village by the old mill and climbs through larch for an hour before the first view opens. Start early: the hut serves soup until two, and after that there is only cake.":
+    "Il sentiero esce dal paese accanto al vecchio mulino e sale tra i larici per un’ora, prima che si apra la vista. Parti presto: al rifugio la zuppa c’è fino alle due, e dopo resta solo la torta.",
+  "Day two is the long one. Carry water past the saddle, and keep the lake on your left until the cairns begin. The last hour is downhill all the way, with the hut in sight and never any closer.":
+    "Il secondo giorno è il più lungo. Porta acqua anche per dopo la sella, e tieni il lago a sinistra fino ai primi ometti. L’ultima ora è tutta in discesa, con il rifugio in vista che non si avvicina mai.",
+  "The last two days": "Gli ultimi due giorni",
+  "On the third evening the clouds stay below the hut, and the summits stand out of them like islands. Nobody says much at supper.":
+    "La terza sera le nuvole restano sotto il rifugio, e le cime spuntano come isole. A cena si parla poco.",
+  "The last day is a road, then a village, then a bus. Buy the bread there: it is still made in the oven behind the church.":
+    "L’ultimo giorno è una strada, poi un paese, poi un autobus. Il pane compralo in paese: lo fanno ancora nel forno dietro la chiesa.",
+  "Bread, slowly": "Il pane lento",
+  "One bowl, one night, one oven": "Una ciotola, una notte, un forno",
+  "500 g strong flour": "500 g di farina forte",
+  "350 g water, cool": "350 g di acqua fresca",
+  "10 g salt": "10 g di sale",
+  "A pinch of yeast": "Un pizzico di lievito",
+  "Stir until no flour is left, cover, and go to bed. In the morning it will have doubled.":
+    "Mescola finché la farina non è tutta assorbita, copri e vai a dormire. Al mattino l’impasto sarà raddoppiato.",
+  "In the morning": "Al mattino",
+  "Heat the oven with the pot inside, as hot as it goes. Turn the dough out onto flour, fold it twice, and let it rest while you wait.":
+    "Scalda il forno al massimo, con la pentola dentro. Rovescia l’impasto sul piano infarinato, piegalo due volte e lascialo riposare mentre aspetti.",
+  "Bake it covered for half an hour, then open for fifteen minutes. The crust should be darker than you think, and arch like a bridge.":
+    "Cuocilo coperto per mezz’ora, poi scoperto per quindici minuti. La crosta dev’essere più scura di quanto pensi, e arcuata come un ponte.",
+  "How a bridge stands": "Come si regge un ponte",
+  "Three answers, from stone to steel": "Tre risposte, dalla pietra all’acciaio",
+  Hanging: "Sospeso",
+  "The road hangs from two cables, and the cables pull on the banks.":
+    "La strada è appesa a due cavi, ancorati alle rive.",
+  Arching: "Ad arco",
+  "Every stone pushes the next one down and out, into the ground.":
+    "Ogni pietra spinge la successiva verso il basso e verso l’esterno, fino a terra.",
+  Leaning: "A sbalzo",
+  "Each arm balances on its pier, and they meet in the middle.":
+    "Ogni braccio sta in equilibrio sul suo pilone, e i due si incontrano a metà.",
+  "What they share": "Cosa hanno in comune",
+  "All three do the same thing in the end: they take a weight in the middle of a river and carry it, by one way or another, to the ground.":
+    "Alla fine fanno tutti e tre la stessa cosa: prendono un peso in mezzo a un fiume e lo portano, in un modo o nell’altro, fino a terra.",
+  "The oldest ones still in use were built for feet and hooves. The best way to see them is the way they were meant to be crossed, on foot.":
+    "I più antichi ancora in uso furono costruiti per piedi e zoccoli. Il modo migliore per vederli è attraversarli come si faceva allora: a piedi.",
+  "Radio from everywhere": "Radio da tutto il mondo",
+  Osaka: "Osaka",
+  Reykjavík: "Reykjavík",
+  Oaxaca: "Oaxaca",
+  Tromsø: "Tromsø",
+  Dakar: "Dakar",
+  Hobart: "Hobart",
+  Trieste: "Trieste",
+};

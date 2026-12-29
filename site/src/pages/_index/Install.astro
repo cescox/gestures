@@ -1,26 +1,26 @@
 ---
+import { copyFor } from "./copy";
 import DownloadButton from "./DownloadButton.astro";
 import icon from "./icon.png";
+
+const { title, lead, download, unchecked, steps, homebrew } = copyFor(Astro.currentLocale).install;
 ---
 
 <section id="install">
   <header>
     <img src={icon.src} width="112" height="112" alt="" />
-    <h2>Choose your first gesture.</h2>
-    <p class="lead">Free and open source, for macOS 15 or later.</p>
+    <h2>{title}</h2>
+    <p class="lead">{lead}</p>
   </header>
   <div class="ways">
     <div>
-      <h3>Download</h3>
+      <h3>{download}</h3>
       <DownloadButton />
-      <p>
-        Open it, and drag Gestures to Applications. Apple hasn't checked the app, so macOS asks you
-        to confirm the first time:
-      </p>
+      <p>{unchecked}</p>
       <ol tabindex="-1">
-        <li>Open Gestures, and choose Done when macOS says it could not verify it.</li>
-        <li>In System Settings › Privacy &amp; Security, choose Open Anyway.</li>
-        <li>Choose Open Anyway again, and confirm with Touch ID or your password.</li>
+        {steps.map((step) => (
+          <li>{step}</li>
+        ))}
       </ol>
     </div>
     <div id="homebrew">
@@ -28,10 +28,7 @@ import icon from "./icon.png";
       <pre><code>brew tap cescox/tap
 brew trust --tap cescox/tap
 brew install --cask gestures</code></pre>
-      <p>
-        Homebrew asks you to trust a tap it doesn't maintain, hence the second line. macOS then
-        opens the app without asking.
-      </p>
+      <p>{homebrew}</p>
     </div>
   </div>
 </section>

@@ -1,9 +1,10 @@
 import type { Point } from "../../../helpers/rect";
-import { drawText, INK, type Ctx } from "../../canvas";
+import { drawText, fitting, INK, type Ctx } from "../../canvas";
 import type { Orbit } from "./orbit";
+import { translate, type Phrase } from "../../../translations";
 
 type Vector = [x: number, y: number, z: number];
-type Face = { name: string; across: Vector; up: Vector };
+type Face = { name: Phrase; across: Vector; up: Vector };
 
 const HALF_SIDE = 25;
 
@@ -32,7 +33,9 @@ export function drawViewCube(ctx: Ctx, middle: Point, orbit: Orbit) {
     ctx.lineWidth = 1.2;
     ctx.fillRect(-HALF_SIDE, -HALF_SIDE, 2 * HALF_SIDE, 2 * HALF_SIDE);
     ctx.strokeRect(-HALF_SIDE, -HALF_SIDE, 2 * HALF_SIDE, 2 * HALF_SIDE);
-    drawText(ctx, name, 0, 0, { size: 13, weight: 600, align: "center", color: INK });
+    const written = translate(name);
+    const style = { size: 13, weight: 600, align: "center", color: INK } as const;
+    drawText(ctx, written, 0, 0, fitting(ctx, written, 2 * HALF_SIDE - 4, style));
     ctx.restore();
   }
 }

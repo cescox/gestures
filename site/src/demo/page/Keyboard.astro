@@ -7,6 +7,8 @@ import {
 } from "../devices/keyboard-layout";
 import type { ActionName } from "../macos/actions";
 import { captions } from "./captions";
+import { toLanguage } from "@/languages";
+import { translatorInto } from "../translations";
 
 type Props = {
   /** Those whose keys the demo presses. */
@@ -14,6 +16,7 @@ type Props = {
 };
 
 const { actions } = Astro.props;
+const translate = await translatorInto(toLanguage(Astro.currentLocale));
 
 /** What is printed on a key, one line over the other, and how. */
 function printOn(legend: string): { lines: string[]; look: "middle" | "corner" | "corners" } {
@@ -72,7 +75,7 @@ for (const action of actions) {
   ))}
   {actions.map((action) => (
     <div class="name" data-action={action}>
-      {captions[action].name}
+      {translate(captions[action].name)}
     </div>
   ))}
 </div>

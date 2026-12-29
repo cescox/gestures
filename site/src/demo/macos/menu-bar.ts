@@ -1,18 +1,19 @@
 import { drawBox, drawDisc, drawText, measureText, type Ctx } from "./canvas";
 import { SCREEN } from "./size";
+import { translate, type Phrase } from "../translations";
 
 export const MENU_BAR_HEIGHT = 34;
 
 const MIDDLE = MENU_BAR_HEIGHT / 2;
 const WHITE = "rgba(255,255,255,0.96)";
-const MENUS = ["File", "Edit", "View", "Window", "Help"];
+const MENUS: Phrase[] = ["File", "Edit", "View", "Window", "Help"];
 const MENU_GAP = 22;
 
 /** The menu bar, with `appName` as the app in front. */
-export function drawMenuBar(ctx: Ctx, appName: string) {
+export function drawMenuBar(ctx: Ctx, appName: Phrase) {
   drawAppleMenu(ctx, 30);
   let x = 54;
-  for (const [i, title] of [appName, ...MENUS].entries()) {
+  for (const [i, title] of [appName, ...MENUS].map(translate).entries()) {
     const style = { size: 14, color: WHITE, weight: i === 0 ? 700 : 500 };
     drawText(ctx, title, x, MIDDLE, style);
     x += measureText(ctx, title, style) + MENU_GAP;
@@ -21,7 +22,7 @@ export function drawMenuBar(ctx: Ctx, appName: string) {
   // The status items, by how far they are from the right edge.
   const { width } = SCREEN;
   const clock = { size: 14, color: WHITE, weight: 500, align: "right" } as const;
-  drawText(ctx, "Mon Jun 9  9:41 AM", width - 22, MIDDLE, clock);
+  drawText(ctx, translate("Mon Jun 9  9:41 AM"), width - 22, MIDDLE, clock);
   drawControlCentre(ctx, width - 178);
   drawWifi(ctx, width - 211);
   drawBattery(ctx, width - 260);

@@ -3,7 +3,7 @@ import { smooth } from "./helpers/progress";
 import type { Point } from "./helpers/rect";
 import type { Action, HeldAction } from "./macos/actions/action";
 import type { Desktop } from "./macos/desktop";
-import { typeCharacter } from "./macos/keyboard";
+import { pressKey } from "./macos/keyboard";
 import { passTime } from "./macos/time";
 import { click, CLICK_DURATION, movePointer, scroll } from "./macos/trackpad";
 
@@ -70,7 +70,7 @@ export class Story {
       ...hand.clickedAt.map((at) => ({ at, action: { duration: CLICK_DURATION, change: click } })),
       ...hand.typed.map(({ at }) => ({
         at,
-        action: { duration: KEY_DURATION, change: typeCharacter },
+        action: { duration: KEY_DURATION, change: pressKey },
       })),
     ].sort((a, b) => a.at - b.at);
     this.opening = opening;

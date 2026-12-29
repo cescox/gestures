@@ -3,15 +3,17 @@
 // run again when three is updated, or anything a demo opens with looks different:
 // `pnpm build:preload-images`, with `pnpm dev` running.
 import { Buffer } from "node:buffer";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { argv } from "node:process";
 import { setTimeout } from "node:timers/promises";
 import { gzipSync } from "node:zlib";
 import { launch } from "puppeteer-core";
 import config from "../astro.config.mjs";
+import { allLanguages, DEFAULT_LANGUAGE } from "../src/languages.ts";
 
 const address = argv[2] ?? `http://localhost:4321${config.base ?? ""}/`;
 const REFLECTIONS = "src/demo/stage/reflections.packed";
+const STILLS = "src/demo/page/stills";
 
 /** The height of the frame the device is in. The picture is twice as tall, as `Still.astro` has it,
  * and wide enough for the shadows. */
@@ -42,11 +44,13 @@ const ONLY_THE_STAGE = `
 
 const browser = await launch({ channel: "chrome", args: ["--enable-gpu"] });
 const reflections = await makeReflections();
-const stills = await takeStills();
+const stills = new Map();
+for (const language of allLanguages) await takeStills(language);
 await browser.close();
 // Only now: `pnpm dev` loads the page again as soon as one of its files changes.
 writeFileSync(REFLECTIONS, reflections);
-for (const [name, picture] of stills) writeFileSync(`src/demo/page/stills/${name}.webp`, picture);
+for (const language of allLanguages) mkdirSync(`${STILLS}/${language}`, { recursive: true });
+for (const [name, picture] of stills) writeFileSync(`${STILLS}/${name}.webp`, picture);
 
 async function makeReflections() {
   const page = await browser.newPage();
@@ -71,9 +75,8 @@ async function makeReflections() {
 }
 
 /** The first moment of each demo, with nothing behind it, and what the Macs on its tiles show
- * then. */
-async function takeStills() {
-  const stills = new Map();
+ * then. Each is named for its language and what it shows. */
+async function takeStills(language) {
   const page = await browser.newPage();
   await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 2 });
   // Or a demo plays as soon as it is seen.
@@ -85,7 +88,7 @@ async function takeStills() {
       ? request.respond({ body: reflections })
       : request.continue(),
   );
-  await page.goto(address);
+  await page.goto(language === DEFAULT_LANGUAGE ? address : `${address}${language}/`);
   await page.addStyleTag({ content: ONLY_THE_STAGE });
   for (const demo of await page.$$("gesture-demo")) {
     await demo.evaluate((element) => element.scrollIntoView());
@@ -96,7 +99,7 @@ async function takeStills() {
     });
     await setTimeout(1000);
     const picture = await page.screenshot({ type: "webp", quality: 80, omitBackground: true });
-    stills.set(movement, picture);
+    stills.set(`${language}/${movement}`, picture);
     await demo.evaluate((element) => element.classList.remove("now"));
     const macs = await demo.$$eval(".tile:has(.mac)", (tiles) =>
       tiles.map((tile) => ({
@@ -104,7 +107,9 @@ async function takeStills() {
         url: tile.querySelector(".mac").toDataURL("image/webp", 0.8),
       })),
     );
-    for (const { name, url } of macs) stills.set(name, Buffer.from(url.split(",")[1], "base64"));
+    for (const { name, url } of macs) {
+      stills.set(`${language}/${name}`, Buffer.from(url.split(",")[1], "base64"));
+    }
   }
-  return stills;
+  await page.close();
 }

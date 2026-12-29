@@ -1,16 +1,18 @@
 ---
-import { DOWNLOAD, TITLE } from "./project";
+import { copyFor } from "./copy";
+import { DOWNLOAD } from "./project";
 
-const subject = encodeURIComponent(TITLE);
+const copy = copyFor(Astro.currentLocale);
+const subject = encodeURIComponent(copy.title);
 const address = encodeURIComponent(Astro.url.href);
 ---
 
 <a class="download" href={DOWNLOAD}>
-  Download for Mac
+  {copy.download}
 </a>
 {/* On a phone, which can't open the app: the page goes to a Mac by AirDrop, a message or a note. */}
 <a class="send" href={`mailto:?subject=${subject}&body=${address}`}>
-  Send to your Mac
+  {copy.send}
 </a>
 
 <script>

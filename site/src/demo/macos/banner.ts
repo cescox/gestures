@@ -4,6 +4,7 @@ import type { Banner } from "./desktop";
 import { MENU_BAR_HEIGHT } from "./menu-bar";
 import { shownOf } from "./passing";
 import { SCREEN } from "./size";
+import { translate } from "../translations";
 
 const WIDTH = 344;
 const PLACE = { x: SCREEN.width - 16 - WIDTH, y: MENU_BAR_HEIGHT + 12, width: WIDTH, height: 72 };
@@ -22,8 +23,12 @@ export function drawBanner(ctx: Ctx, banner: Banner) {
   const shadow = { blur: 26, offsetY: 8, opacity: 0.24 };
   drawBox(ctx, { ...PLACE, x }, { radius: 22, fill: "rgba(250,250,252,0.94)", shadow });
   drawAppIcon(ctx, "shortcuts", x + 14, y + 15, 42);
-  drawText(ctx, title, x + 70, y + 26, { size: 14, weight: 600 });
-  drawText(ctx, message, x + 70, y + 46, { size: 14, color: SOFT_INK });
-  drawText(ctx, "now", x + width - 16, y + 26, { size: 12, color: SECONDARY_INK, align: "right" });
+  drawText(ctx, translate(title), x + 70, y + 26, { size: 14, weight: 600 });
+  drawText(ctx, translate(message), x + 70, y + 46, { size: 14, color: SOFT_INK });
+  drawText(ctx, translate("now"), x + width - 16, y + 26, {
+    size: 12,
+    color: SECONDARY_INK,
+    align: "right",
+  });
   ctx.restore();
 }

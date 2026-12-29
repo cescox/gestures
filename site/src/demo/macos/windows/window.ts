@@ -2,13 +2,14 @@ import type { Rect } from "../../helpers/rect";
 import { clipped, drawBox, drawDisc, drawText, SOFT_INK, type Ctx } from "../canvas";
 import type { AppWindow, Desktop } from "../desktop";
 import { drawLineIcon, type LineIcon } from "../line-icons";
+import { translate, type Phrase } from "../../translations";
 
 /** What a window needs to know to draw itself. */
 type WindowState = AppWindow & Pick<Desktop, "gestures" | "pointer">;
 
 /** One kind of window: its app's name in the menu bar, and how it looks. */
 export type WindowKind = {
-  appName: string;
+  appName: Phrase;
   /** Draws what is inside the window's frame. */
   drawContent: (ctx: Ctx, place: Rect, state: WindowState) => void;
   /** Draws what covers the frame too. */
@@ -46,8 +47,8 @@ export function drawWindowFrame(ctx: Ctx, place: Rect, isFront: boolean, drawCon
   });
 }
 
-export function drawToolbarTitle(ctx: Ctx, { x, y }: Rect, title: string) {
-  drawText(ctx, title, x + TITLE_X, y + TOOLBAR_MIDDLE, { size: 17, weight: 700 });
+export function drawToolbarTitle(ctx: Ctx, { x, y }: Rect, title: Phrase) {
+  drawText(ctx, translate(title), x + TITLE_X, y + TOOLBAR_MIDDLE, { size: 17, weight: 700 });
 }
 
 /** Draws toolbar buttons that share one capsule: at the toolbar's right end, or `left` from the

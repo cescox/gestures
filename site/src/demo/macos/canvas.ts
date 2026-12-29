@@ -1,4 +1,5 @@
 import type { Point, Rect } from "../helpers/rect";
+import { wordsOf } from "./words";
 
 // Drawing on a canvas, in the screen's points.
 
@@ -101,6 +102,16 @@ export function measureText(ctx: Ctx, text: string, style: TextStyle = {}): numb
   return ctx.measureText(text).width;
 }
 
+/** The same style, smaller where the text would run past `width`. */
+export function fitting<Style extends TextStyle & { size: number }>(
+  ctx: Ctx,
+  text: string,
+  width: number,
+  style: Style,
+): Style {
+  return { ...style, size: style.size * Math.min(1, width / measureText(ctx, text, style)) };
+}
+
 /** Cuts a text short with an ellipsis where it would run past `width`. */
 export function truncate(ctx: Ctx, text: string, width: number, style: TextStyle = {}): string {
   if (measureText(ctx, text, style) <= width) return text;
@@ -118,13 +129,13 @@ export function drawParagraph(
 ): Point {
   let line = "";
   let lineY = y;
-  for (const word of text.split(" ")) {
-    const longer = line ? `${line} ${word}` : word;
-    if (line && measureText(ctx, longer, style) > width) {
+  for (const word of wordsOf(text)) {
+    if (line && measureText(ctx, (line + word).trimEnd(), style) > width) {
       drawText(ctx, line, x, lineY, style);
-      line = word;
+      line = "";
       lineY += lineHeight;
-    } else line = longer;
+    }
+    line += word;
   }
   drawText(ctx, line, x, lineY, style);
   return { x: x + measureText(ctx, line, style), y: lineY };

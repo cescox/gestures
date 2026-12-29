@@ -1,11 +1,12 @@
 import { smooth } from "../../helpers/progress";
 import { centerOf, columnsOf, type Rect } from "../../helpers/rect";
-import { drawBox, drawDisc, drawText, gradient, scaleRound, type Ctx } from "../canvas";
+import { drawBox, drawDisc, drawText, fitting, gradient, scaleRound, type Ctx } from "../canvas";
 import { drawLineIcon, type LineIcon } from "../line-icons";
 import { drawToolbarButtons, drawToolbarTitle, type WindowKind } from "./window";
+import { translate, type Phrase } from "../../translations";
 
 /** One of the person's own, as a card with a colour from corner to corner. */
-type Shortcut = { name: string; icon: LineIcon; colors: [string, string] };
+type Shortcut = { name: Phrase; icon: LineIcon; colors: [string, string] };
 
 /** The one that is run. */
 export const RUN_SHORTCUT = "Resize images";
@@ -56,7 +57,9 @@ function drawCard(ctx: Ctx, card: Rect, { name, icon, colors }: Shortcut, run?: 
   }
   drawBox(ctx, card, { radius: 16, fill });
   drawLineIcon(ctx, icon, x + 25, y + 26, { size: 24, color: "#fff", lineWidth: 2 });
-  drawText(ctx, name, x + 15, y + height - 20, { size: 16, color: "#fff", weight: 600 });
+  const written = translate(name);
+  const style = fitting(ctx, written, width - 30, { size: 16, color: "#fff", weight: 600 });
+  drawText(ctx, written, x + 15, y + height - 20, style);
   if (run !== undefined) drawRun(ctx, x + width - 25, y + 26, run);
   ctx.restore();
 }

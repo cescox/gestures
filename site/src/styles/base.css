@@ -50,6 +50,30 @@ p {
   text-wrap: pretty;
 }
 
+/* Their characters fill a square, and have no room to be drawn closer. */
+:is(h1, h2, h3, dt):is(:lang(ja), :lang(ko), :lang(zh)) {
+  letter-spacing: 0;
+}
+
+:is(h1, h2):is(:lang(ja), :lang(ko), :lang(zh), :lang(vi)) {
+  line-height: 1.22;
+}
+
+/* A line ends between words, not inside one. Chinese does not mark them, so its titles end one at
+ * the punctuation, where there is room. Safari does it only at a \u200b in the copy. */
+:lang(ko),
+:is(h1, h2):lang(zh) {
+  word-break: keep-all;
+}
+
+:is(h1, h2):lang(zh) {
+  overflow-wrap: break-word;
+}
+
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
 a {
   color: inherit;
 }

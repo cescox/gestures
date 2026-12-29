@@ -1,8 +1,9 @@
 ---
+import { toLanguage } from "@/languages";
 import { SCREEN } from "../macos/size";
 import ActionFace from "./ActionFace.astro";
 import Keyboard from "./Keyboard.astro";
-import { tileStills } from "./stills";
+import { stillOf } from "./stills";
 import type { Tile } from "./tiles";
 
 type Props = { tiles: Tile[] };
@@ -15,7 +16,7 @@ const { tiles } = Astro.props;
 <ul>
   {tiles.map(({ title, message, examples, picture }) => {
     const isKeyboard = picture === "keyboard";
-    const still = tileStills[examples[0]];
+    const still = stillOf(examples[0], toLanguage(Astro.currentLocale));
     return (
       <li class:list={["tile", { wide: isKeyboard }]}>
         <div class="picture" aria-hidden="true">
@@ -88,7 +89,7 @@ const { tiles } = Astro.props;
 
   .text {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 10px;
     padding: 12px 14px 14px 16px;
@@ -143,6 +144,12 @@ const { tiles } = Astro.props;
   @container (max-width: 210px) {
     .text {
       padding: 10px 12px 12px;
+    }
+
+    /* A German or Russian word can be wider than the tile. */
+    .text:not(:lang(en)) {
+      hyphens: auto;
+      overflow-wrap: break-word;
     }
 
     /* No room for it beside the title. */

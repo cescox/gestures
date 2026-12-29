@@ -13,15 +13,16 @@ pnpm dev
 
 ```
 src/
-  pages/        the home page, and its sections in _index/
-  demo/         the interactive demos
-    hand/       the hands and their movements
-    devices/    the MacBook and the Magic Trackpad
-    stage/      the 3D scene: camera, light, touch marks
-    macos/      what is on the Mac's screen: its windows and actions
-    page/       the HTML round a demo
-    helpers/    what more than one of them needs
-tools/          what makes the movements and the preload images
+  pages/           the home page, and its sections in _index/
+  demo/            the interactive demos
+    hand/          the hands and their movements
+    devices/       the MacBook and the Magic Trackpad
+    stage/         the 3D scene: camera, light, touch marks
+    macos/         what is on the Mac's screen: its windows and actions
+    page/          the HTML round a demo
+    translations/  what the demos show, in each language
+    helpers/       what more than one of them needs
+tools/             what makes the movements and the preload images
 ```
 
 What each folder of `demo/` may import is in `eslint.config.js`, and the linter checks it. The files at the root of `demo/` put the folders together; start from `Demo.astro` and `scene.ts`.
@@ -53,6 +54,7 @@ What a demo shows depends only on the time, so any moment of it can be drawn and
 
 - **An action**: a file in `demo/macos/actions/`, its name in `index.ts` there, and its caption in `demo/page/captions.ts`.
 - **A window**: a file in `demo/macos/windows/`, and its name in `index.ts` there.
+- **A language**: its name in `languages.ts`, the page's copy in `pages/_index/copy/`, and what the demos show in `demo/translations/`, each with its name in `index.ts` there. What macOS and its apps say has to be in Apple's own words. Then `pnpm build:preload-images`, as below.
 - **A movement**: see [`tools/hand-generator`](tools/hand-generator/README.md).
 
 If what a demo opens with looks different, or three.js is updated, run `pnpm build:preload-images` with `pnpm dev` running: it makes the pictures shown while a demo loads.

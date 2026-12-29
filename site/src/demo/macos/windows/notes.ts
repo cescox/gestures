@@ -14,11 +14,14 @@ import {
 import type { Writing } from "../desktop";
 import { drawLineIcon } from "../line-icons";
 import { drawToolbarButtons, type WindowKind } from "./window";
+import { translate, type Phrase } from "../../translations";
 
 const YELLOW = "#e9ae1d";
 const BLUE = "#007aff";
 
-const olderNotes = [
+type OlderNote = { title: Phrase; firstLine: Phrase; date: Phrase };
+
+const olderNotes: OlderNote[] = [
   { title: "Lisbon", firstLine: "Two nights near the river", date: "Yesterday" },
   { title: "Books to lend", firstLine: "The one about maps", date: "Friday" },
   { title: "Bike", firstLine: "Front brake, new cable", date: "June 2" },
@@ -40,7 +43,7 @@ export const notes: WindowKind = {
   },
 };
 
-const textSoFar = ({ text, written }: Writing): string => text.slice(0, written);
+const textSoFar = ({ text, written }: Writing): string => text.slice(0, Math.round(written));
 
 /** All the notes, the new one first and selected. */
 function drawList(ctx: Ctx, { x, y, width, height }: Rect, newTitle: string) {
@@ -49,11 +52,16 @@ function drawList(ctx: Ctx, { x, y, width, height }: Rect, newTitle: string) {
   ctx.fillStyle = HAIRLINE;
   ctx.fillRect(x + width, y, 1, height);
   const newNote = {
-    title: newTitle || "New Note",
-    firstLine: "No additional text",
-    date: "9:41 AM",
+    title: newTitle || translate("New Note"),
+    firstLine: translate("No additional text"),
+    date: translate("9:41 AM"),
   };
-  [newNote, ...olderNotes].forEach(({ title, firstLine, date }, i) => {
+  const older = olderNotes.map(({ title, firstLine, date }) => ({
+    title: translate(title),
+    firstLine: translate(firstLine),
+    date: translate(date),
+  }));
+  [newNote, ...older].forEach(({ title, firstLine, date }, i) => {
     const top = y + 62 + i * 68;
     const selection = { x: x + 10, y: top, width: width - 20, height: 60 };
     if (i === 0) drawBox(ctx, selection, { radius: 12, fill: "#fbe08a" });

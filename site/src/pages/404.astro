@@ -1,0 +1,60 @@
+---
+import { allLanguages, DEFAULT_LANGUAGE } from "@/languages";
+import "@/styles/base.css";
+import { pathOf } from "./_index/addresses";
+import { copyFor } from "./_index/copy";
+import icon from "./_index/icon.png";
+---
+
+<!doctype html>
+<html lang={DEFAULT_LANGUAGE}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={icon.src} type="image/png" />
+    <title>Gestures</title>
+  </head>
+  <body>
+    <main>
+      <img src={icon.src} width="96" height="96" alt="" />
+      {allLanguages.map((each) => (
+        <div lang={each} hidden={each !== DEFAULT_LANGUAGE}>
+          <h1>{copyFor(each).missing.title}</h1>
+          <a href={pathOf(each)}>{copyFor(each).missing.home}</a>
+        </div>
+      ))}
+    </main>
+  </body>
+</html>
+
+<script>
+  // GitHub Pages has one such page for the whole site, so it is the browser that picks the language.
+  import { DEFAULT_LANGUAGE, firstOurs } from "@/languages";
+
+  const language = firstOurs(navigator.languages) ?? DEFAULT_LANGUAGE;
+  document.documentElement.lang = language;
+  for (const each of document.querySelectorAll<HTMLElement>("main > div")) {
+    each.hidden = each.lang !== language;
+  }
+</script>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 24px;
+    min-height: 100svh;
+    padding: 24px;
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: clamp(30px, 3.6vw, 52px);
+  }
+
+  a {
+    color: var(--accent);
+  }
+</style>

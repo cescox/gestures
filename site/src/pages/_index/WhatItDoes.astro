@@ -1,18 +1,19 @@
 ---
 import Demo from "@/demo/Demo.astro";
 import type { Tile } from "@/demo/page/tiles";
+import { copyFor } from "./copy";
+
+const copy = copyFor(Astro.currentLocale).whatItDoes;
 
 /** From what opens the most, down to what asks for something of one's own. */
 const tiles: Tile[] = [
   {
-    title: "Press any keyboard shortcut",
-    message: "The ones you use all day, and the ones you never remember.",
+    ...copy.keys,
     examples: ["fill", "lock-screen"],
     picture: "keyboard",
   },
   {
-    title: "Write with your voice",
-    message: "Start your Mac's Dictation, wherever you're writing.",
+    ...copy.voice,
     examples: ["dictation"],
     picture: {
       desktop: {
@@ -20,7 +21,7 @@ const tiles: Tile[] = [
           {
             app: "notes",
             place: { x: 60, y: 60, width: 760, height: 480 },
-            writing: { text: "Tell Anna the train is at nine.", written: 0 },
+            writing: { text: copy.voice.note, written: 0 },
           },
         ],
       },
@@ -28,8 +29,7 @@ const tiles: Tile[] = [
     },
   },
   {
-    title: "Middle click",
-    message: "The button your trackpad never had. Open a link in a new tab.",
+    ...copy.middleClick,
     examples: ["open-link"],
     picture: {
       desktop: {
@@ -46,8 +46,7 @@ const tiles: Tile[] = [
     },
   },
   {
-    title: "Middle drag",
-    message: "Turn and pan around in 3D and CAD apps, without a mouse.",
+    ...copy.middleDrag,
     examples: ["middle-drag"],
     picture: {
       desktop: { windows: [{ app: "modeller" }], pointer: { x: 400, y: 520 } },
@@ -55,8 +54,7 @@ const tiles: Tile[] = [
     },
   },
   {
-    title: "Control your music",
-    message: "Play, skip or change the volume, whatever app you're in.",
+    ...copy.music,
     examples: ["play-pause"],
     picture: {
       desktop: {
@@ -72,8 +70,7 @@ const tiles: Tile[] = [
     },
   },
   {
-    title: "Open any app or site",
-    message: "The one you need, in front of you at once.",
+    ...copy.open,
     examples: ["open-browser", "open-website"],
     picture: {
       desktop: {
@@ -90,8 +87,7 @@ const tiles: Tile[] = [
     },
   },
   {
-    title: "Run your own Shortcuts",
-    message: "Whatever you've automated, started with one move.",
+    ...copy.shortcuts,
     examples: ["run-shortcut"],
     picture: {
       desktop: {
@@ -105,10 +101,8 @@ const tiles: Tile[] = [
 
 <section>
   <header>
-    <h2>What you do most, one gesture away.</h2>
-    <p class="lead">
-      Every gesture starts empty, and does what you give it. On a MacBook, or with a Magic Trackpad.
-    </p>
+    <h2>{copy.title}</h2>
+    <p class="lead">{copy.lead}</p>
   </header>
   <Demo
     device="magic-trackpad"
@@ -125,6 +119,6 @@ const tiles: Tile[] = [
       "run-shortcut",
     ]}
     {tiles}
-    description="A hand makes one gesture after another on a Magic Trackpad, and each sets something off on a Mac: a note that writes itself by voice, a keyboard shortcut, a link in a new tab, a 3D model that turns, music that plays, another keyboard shortcut, an app that opens from the Dock, a website, and a Shortcut that runs."
+    description={copy.description}
   />
 </section>

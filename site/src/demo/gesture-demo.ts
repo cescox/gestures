@@ -7,6 +7,8 @@ import { clamp } from "./helpers/progress";
 import type { Player } from "./player";
 import type { SceneOptions } from "./scene";
 import reflectionsUrl from "./stage/reflections.packed?url";
+import { drawIn, translate } from "./translations";
+import { toLanguage } from "../languages";
 
 /** `<gesture-demo>`, as `Demo.astro` writes it. It loads its 3D scene when the reader gets near it,
  * and plays once most of it is on the screen. If it cannot, it shows its description instead. */
@@ -33,6 +35,7 @@ class GestureDemo extends HTMLElement {
       import("./scene"),
       import("./show"),
       import("./page/prepare-page"),
+      drawIn(toLanguage(document.documentElement.lang)),
     ]);
     const stage = this.querySelector<HTMLCanvasElement>(".stage")!;
     const [first, grown] = this.querySelectorAll<HTMLElement>(".frame:not(.still)");
@@ -52,7 +55,7 @@ class GestureDemo extends HTMLElement {
     });
     const show = new Show(scene, (isPlaying) => {
       button.toggleAttribute("data-playing", isPlaying);
-      button.setAttribute("aria-label", isPlaying ? "Pause" : "Play");
+      button.setAttribute("aria-label", translate(isPlaying ? "Pause" : "Play"));
       loop.wake();
     });
     const { player } = show;

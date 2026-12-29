@@ -1,9 +1,10 @@
 ---
+import { toLanguage } from "@/languages";
 import ActionCaption from "./page/ActionCaption.astro";
 import PlayButton from "./page/PlayButton.astro";
 import Steps from "./page/Steps.astro";
 import Still from "./page/Still.astro";
-import { stills } from "./page/stills";
+import { stillOf } from "./page/stills";
 import Tiles from "./page/Tiles.astro";
 import type { SceneOptions } from "./scene";
 import { narrowestFrame } from "./stage/camera";
@@ -17,7 +18,7 @@ type Props = SceneOptions & {
 
 const { description, showsNames, ...scene } = Astro.props;
 const { device, movement, actions, steps, tiles, followUp } = scene;
-const still = stills[movement];
+const still = stillOf(movement, toLanguage(Astro.currentLocale));
 ---
 
 {/* Its slot is for words above the device, on the same desk. */}

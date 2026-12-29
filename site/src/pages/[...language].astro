@@ -1,36 +1,51 @@
 ---
+import { allLanguages, DEFAULT_LANGUAGE, languages, toLanguage } from "@/languages";
 import "@/styles/base.css";
+import { addressOf, pathOf } from "./_index/addresses";
+import { copyFor } from "./_index/copy";
 import icon from "./_index/icon.png";
 import Install from "./_index/Install.astro";
+import Languages from "./_index/Languages.astro";
 import OnlyWhenYouMeanIt from "./_index/OnlyWhenYouMeanIt.astro";
 import Opening from "./_index/Opening.astro";
 import Privacy from "./_index/Privacy.astro";
-import { REPOSITORY, SUMMARY, TITLE } from "./_index/project";
+import { AUTHOR, REPOSITORY } from "./_index/project";
 import socialPreview from "./_index/social-preview.png";
 import WhatItDoes from "./_index/WhatItDoes.astro";
+
+/** A page for each language, under its name but for the first. */
+export const getStaticPaths = () =>
+  allLanguages.map((each) => ({
+    params: { language: each === DEFAULT_LANGUAGE ? undefined : each },
+  }));
+
+const language = toLanguage(Astro.currentLocale);
+const { title, summary, socialPreview: previewText, footer } = copyFor(language);
+const [beforeAuthor, afterAuthor] = footer.credits.split(AUTHOR.name);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={SUMMARY} />
+    <meta name="description" content={summary} />
     <link rel="icon" href={icon.src} type="image/png" />
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={addressOf(language)} />
+    {allLanguages.map((each) => (
+      <link rel="alternate" hreflang={each} href={addressOf(each)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={addressOf(DEFAULT_LANGUAGE)} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
-    <meta property="og:title" content={TITLE} />
-    <meta property="og:description" content={SUMMARY} />
+    <meta property="og:url" content={addressOf(language)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={summary} />
     <meta property="og:image" content={new URL(socialPreview.src, Astro.url).href} />
     <meta property="og:image:width" content={String(socialPreview.width)} />
     <meta property="og:image:height" content={String(socialPreview.height)} />
-    <meta
-      property="og:image:alt"
-      content="The window of Gestures: three fingers tap on its drawing of a trackpad, and each gesture has a row with the action it does."
-    />
+    <meta property="og:image:alt" content={previewText} />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>{TITLE}</title>
+    <title>{title}</title>
   </head>
   <body>
     <header class="top">
@@ -38,6 +53,15 @@ import WhatItDoes from "./_index/WhatItDoes.astro";
         <img src={icon.src} width="40" height="40" alt="" />
         Gestures
       </strong>
+      <nav aria-label={footer.language}>
+        {allLanguages
+          .filter((each) => each !== language)
+          .map((each) => (
+            <a class="offered" href={pathOf(each)} hreflang={each} lang={each} hidden>
+              {languages[each]}
+            </a>
+          ))}
+      </nav>
       <a href={REPOSITORY}>
         <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
           <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656" />
@@ -53,15 +77,32 @@ import WhatItDoes from "./_index/WhatItDoes.astro";
       <Install />
     </main>
     <footer>
-      <nav aria-label="Project">
-        <a href={REPOSITORY}>Source on GitHub</a>
-        <a href={`${REPOSITORY}/releases`}>Releases</a>
-        <a href={`${REPOSITORY}/issues/new/choose`}>Report a problem</a>
-      </nav>
-      <p>Made by Francesco Carrella. Released under the GPLv3.</p>
+      <div>
+        <Languages />
+        <nav aria-label={footer.project}>
+          <a href={REPOSITORY}>{footer.source}</a>
+          <a href={`${REPOSITORY}/releases`}>{footer.releases}</a>
+          <a href={`${REPOSITORY}/issues/new/choose`}>{footer.report}</a>
+        </nav>
+      </div>
+      <p>
+        {beforeAuthor}
+        <a href={AUTHOR.site}>{AUTHOR.name}</a>
+        {afterAuthor}
+      </p>
     </footer>
   </body>
 </html>
+
+<script>
+  // Offers a reader the page in their own language, where this one is in another.
+  import { firstOurs } from "@/languages";
+
+  const theirs = firstOurs(navigator.languages);
+  for (const link of document.querySelectorAll<HTMLAnchorElement>(".offered")) {
+    link.hidden = link.hreflang !== theirs;
+  }
+</script>
 
 <style>
   /* Over the opening, at the corners its words leave free. */
@@ -78,8 +119,17 @@ import WhatItDoes from "./_index/WhatItDoes.astro";
     font-size: 15px;
   }
 
+  .top nav {
+    margin-left: auto;
+    margin-right: 24px;
+  }
+
+  .top [hidden] {
+    display: none;
+  }
+
   strong,
-  .top a {
+  .top a:not([hidden]) {
     display: flex;
     align-items: center;
     gap: 7px;
@@ -107,6 +157,7 @@ import WhatItDoes from "./_index/WhatItDoes.astro";
   footer {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 12px 32px;
     padding: 28px max(24px, (100vw - 1160px) / 2);
@@ -115,13 +166,20 @@ import WhatItDoes from "./_index/WhatItDoes.astro";
     font-size: 14px;
   }
 
-  nav {
+  nav,
+  footer div {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px 24px;
   }
 
   footer p {
     margin: 0;
+  }
+
+  footer p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

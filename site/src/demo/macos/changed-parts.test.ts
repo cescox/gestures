@@ -73,7 +73,7 @@ test("all of it changes when a window opens, moves or goes, or something covers 
     { windows: [music] },
     { windows: [music, { ...ourApp, opened: 0.5 }] },
     { windows: [ourApp, music] },
-    { banner: { title: "Done", message: "", shown: 1 } },
+    { banner: { title: "Resize images", message: "Done", shown: 1 } },
   ];
   for (const change of others) {
     expect(changedParts(desktop, { ...desktop, ...change })).toEqual([WHOLE]);

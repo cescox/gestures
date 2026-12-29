@@ -4,6 +4,7 @@ import type { Tab } from "../../desktop";
 import { drawLineIcon } from "../../line-icons";
 import { drawToolbarButtons, drawToolbarCapsule, TOOLBAR_MIDDLE, type WindowKind } from "../window";
 import { webPages } from "./web-pages";
+import { translate } from "../../../translations";
 
 const TOOLBAR_HEIGHT = 2 * TOOLBAR_MIDDLE;
 const TAB_ROW_HEIGHT = 40;
@@ -62,7 +63,7 @@ function drawTabRow(ctx: Ctx, place: Rect, tabs: Tab[], shown: Tab) {
     if (box.width < TAB.minWidth) continue;
     ctx.save();
     ctx.globalAlpha *= opened;
-    drawTab(ctx, box, webPages[page].title, tab === shown);
+    drawTab(ctx, box, translate(webPages[page].title), tab === shown);
     ctx.restore();
   }
 }
