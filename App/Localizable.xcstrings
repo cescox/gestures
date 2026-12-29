@@ -169,6 +169,18 @@
         }
       }
     },
+    "%@ Twice": {
+      "comment": "Action: a modifier key pressed two times in a row. The value is the key's name, such as Fn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Twice"
+          }
+        }
+      }
+    },
     "%@, not found": {
       "comment": "What VoiceOver reads for a gesture's action when the app it opens or the Shortcut it runs is no longer there. The value is the app's or the Shortcut's name.",
       "extractionState": "manual",
@@ -1941,6 +1953,18 @@
         }
       }
     },
+    "Press Twice": {
+      "comment": "Switch in a gesture's sheet bound to a modifier key alone: the key is pressed two times in a row, as macOS's Dictation shortcut is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press Twice"
+          }
+        }
+      }
+    },
     "Presses %@ on its own, then lets go.": {
       "comment": "Under the form in a gesture's sheet bound to a modifier key alone. The value is the key's name, such as Right Option.",
       "extractionState": "manual",
@@ -1949,6 +1973,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Presses %@ on its own, then lets go."
+          }
+        }
+      }
+    },
+    "Presses %@ twice, then lets go.": {
+      "comment": "Under the form in a gesture's sheet bound to a modifier key pressed two times in a row. The value is the key's name, such as Fn.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Presses %@ twice, then lets go."
           }
         }
       }

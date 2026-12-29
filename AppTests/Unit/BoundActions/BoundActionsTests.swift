@@ -318,6 +318,7 @@ import struct Trackpads.Claims
         Action.press(.keyCombination(KeyCombination(key: 9, modifiers: [.option, .shift, .command]))),
         .press(.keyCombination(KeyCombination(key: 53))),
         .press(.modifier(.rightOption)),
+        .press(.modifier(.function, twice: true)),
         .press(.mediaKey(.playPause)),
         .middleClick,
         .launch(.shortcut(name: "Start Recording")),

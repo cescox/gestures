@@ -12,6 +12,7 @@ extension BoundActions {
         static let key = "key"
         static let modifiers = "modifiers"
         static let modifier = "modifier"
+        static let twice = "twice"
         static let mediaKey = "mediaKey"
         static let name = "name"
         static let url = "url"
@@ -23,8 +24,9 @@ extension BoundActions {
         case let .press(.keyCombination(combination)):
             stored[Field.key] = Int(combination.key)
             stored[Field.modifiers] = combination.modifiers.rawValue
-        case let .press(.modifier(modifier)):
+        case let .press(.modifier(modifier, twice)):
             stored[Field.modifier] = modifier.rawValue
+            if twice { stored[Field.twice] = true }
         case let .press(.mediaKey(mediaKey)):
             stored[Field.mediaKey] = mediaKey.rawValue
         case .press(.middleButton):
@@ -49,8 +51,10 @@ extension BoundActions {
                 key: CGKeyCode(truncatingIfNeeded: key),
                 modifiers: KeyCombination.Modifiers(rawValue: modifiers))))
         case .modifier:
+            let twice = stored[Field.twice] as? Bool ?? false
             return (stored[Field.modifier] as? String)
-                .flatMap(KeyOrButton.ModifierKey.init(rawValue:)).map { .press(.modifier($0)) }
+                .flatMap(KeyOrButton.ModifierKey.init(rawValue:))
+                .map { .press(.modifier($0, twice: twice)) }
         case .mediaKey:
             return (stored[Field.mediaKey] as? String)
                 .flatMap(KeyOrButton.MediaKey.init(rawValue:)).map { .press(.mediaKey($0)) }

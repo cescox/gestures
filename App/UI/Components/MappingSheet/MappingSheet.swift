@@ -47,6 +47,11 @@ struct MappingSheet: View {
                             .id(draft.asking)
                         }
                     }
+                    if case let .press(.modifier(key, twice)) = draft.action {
+                        Toggle(Self.pressTwice, isOn: Binding(
+                            get: { twice },
+                            set: { draft.fill(.press(.modifier(key, twice: $0))) }))
+                    }
                 } footer: {
                     Text(Self.caption(draft, shortcuts: shortcuts))
                         .foregroundStyle(.secondary)
@@ -138,6 +143,10 @@ struct MappingSheet: View {
         }
         return action.caption
     }
+
+    private static let pressTwice = String(
+        localized: "Press Twice",
+        comment: "Switch in a gesture's sheet bound to a modifier key alone: the key is pressed two times in a row, as macOS's Dictation shortcut is.")
 
     private static let removeAction = String(
         localized: "Remove Action",

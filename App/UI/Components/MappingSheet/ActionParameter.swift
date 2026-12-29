@@ -37,8 +37,10 @@ struct ActionParameter: View {
     }
 
     private var modifier: some View {
-        Self.picker(listing: Self.modifierKeys, selection: chosenModifier?.rawValue, pickedWith: pickedWith) { id in
-            if let key = KeyOrButton.ModifierKey(rawValue: id) { chosen(.press(.modifier(key))) }
+        Self.picker(listing: Self.modifierKeys, selection: chosenModifier?.key.rawValue, pickedWith: pickedWith) { id in
+            if let key = KeyOrButton.ModifierKey(rawValue: id) {
+                chosen(.press(.modifier(key, twice: chosenModifier?.twice ?? false)))
+            }
         }
     }
 
@@ -98,8 +100,8 @@ struct ActionParameter: View {
         if case let .press(.keyCombination(combination)) = action { combination } else { nil }
     }
 
-    private var chosenModifier: KeyOrButton.ModifierKey? {
-        if case let .press(.modifier(modifier)) = action { modifier } else { nil }
+    private var chosenModifier: (key: KeyOrButton.ModifierKey, twice: Bool)? {
+        if case let .press(.modifier(key, twice)) = action { (key, twice) } else { nil }
     }
 
     private var chosenApp: URL? {

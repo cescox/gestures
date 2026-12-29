@@ -7,8 +7,9 @@ import IOKit.hidsystem
 enum KeyOrButton: Hashable, Sendable {
     /// A key with its modifiers, each modifier its own event.
     case keyCombination(KeyCombination)
-    /// One modifier key on its own, the side it is on included.
-    case modifier(ModifierKey)
+    /// One modifier key on its own, the side it is on included. Twice is macOS's double press,
+    /// as Dictation is started with.
+    case modifier(ModifierKey, twice: Bool = false)
     /// Play, skip or mute — a system-defined event rather than a keystroke.
     case mediaKey(MediaKey)
     /// The button no trackpad has and no keyboard can send.

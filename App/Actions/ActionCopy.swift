@@ -8,7 +8,10 @@ extension Action {
         switch self {
         case let .press(.keyCombination(combination)):
             OfferedActions.offer(binding: self)?.name ?? combination.symbols
-        case let .press(.modifier(modifier)): modifier.name
+        case let .press(.modifier(modifier, twice)):
+            twice
+                ? String(localized: "\(modifier.name) Twice", comment: "Action: a modifier key pressed two times in a row. The value is the key's name, such as Fn.")
+                : modifier.name
         case let .press(.mediaKey(key)): key.name
         case .press(.middleButton):
             String(
@@ -51,7 +54,10 @@ extension Action {
                 return String(localized: "Presses \(combination.symbols).", comment: "Under the action's pop-up, in a gesture's sheet and on onboarding's first-gesture step, while it is a preset such as Copy. The value is the preset's key combination as symbols, such as ⌘C.")
             }
             return String(localized: "Presses these keys. To change them, click the keys and press new ones.", comment: "Under the form in a gesture's sheet bound to a key combination the person recorded.")
-        case let .press(.modifier(key)):
+        case let .press(.modifier(key, twice)):
+            if twice {
+                return String(localized: "Presses \(key.name) twice, then lets go.", comment: "Under the form in a gesture's sheet bound to a modifier key pressed two times in a row. The value is the key's name, such as Fn.")
+            }
             return String(localized: "Presses \(key.name) on its own, then lets go.", comment: "Under the form in a gesture's sheet bound to a modifier key alone. The value is the key's name, such as Right Option.")
         case let .press(.mediaKey(key)):
             return String(localized: "Presses the \(key.name) key.", comment: "Under the action's pop-up, in a gesture's sheet and on onboarding's first-gesture step, while it is a media key. The value is the key's name, such as Play / Pause.")

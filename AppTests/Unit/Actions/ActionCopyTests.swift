@@ -13,6 +13,7 @@ import Testing
         #expect(Action.press(.keyCombination(copy)).name == "Copy")
         #expect(Action.press(.keyCombination(unusual)).name == unusual.symbols)
         #expect(Action.press(.modifier(.rightOption)).name == "Right Option")
+        #expect(Action.press(.modifier(.function, twice: true)).name == "Fn Twice")
         #expect(Action.launch(.shortcut(name: "Lights Off")).name == "Lights Off")
         #expect(Action.launch(.app(URL(fileURLWithPath: "/System/Applications/Calculator.app"))).name == "Calculator")
         #expect(Action.launch(.webAddress(URL(string: "https://www.example.com/docs/a")!)).name == "example.com/docs")

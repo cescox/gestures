@@ -32,9 +32,9 @@ struct HIDPosting: Posting {
             let events = Self.events(
                 for: keyOrButton, isDown: isDown, at: at, flags: Self.flagsHeld,
                 from: CGEventSource(stateID: .hidSystemState))
-            for event in events {
+            for (index, event) in events.enumerated() {
                 event.post(tap: .cghidEventTap)
-                if !isButton { Thread.sleep(forTimeInterval: Self.gap) }
+                Thread.sleep(forTimeInterval: Self.pause(after: index, of: keyOrButton, isDown: isDown))
             }
         }
     }
@@ -177,8 +177,11 @@ struct HIDPosting: Posting {
         case let .keyCombination(combination):
             events = (isDown ? combination.pressing : combination.releasing)
                 .map { event(for: $0, from: source) }
-        case let .modifier(modifier):
-            events = [event(for: isDown ? modifier.pressing : modifier.releasing, from: source)]
+        case let .modifier(modifier, twice):
+            let strokes = !isDown ? [modifier.releasing]
+                : twice ? [modifier.pressing, modifier.releasing, modifier.pressing]
+                : [modifier.pressing]
+            events = strokes.map { event(for: $0, from: source) }
         // Media keys are system-defined events with no keycode.
         case let .mediaKey(key):
             let state = Int(isDown ? NX_KEYDOWN : NX_KEYUP)
@@ -191,6 +194,19 @@ struct HIDPosting: Posting {
                 isDown ? .otherMouseDown : .otherMouseUp, at: location, flags: flags, from: source)]
         }
         return events.compactMap { $0 }.map(marked)
+    }
+
+    /// How long to wait after the event at `index` of those. A double press keeps a hand's pace:
+    /// macOS does not count one whose presses are far apart, and nothing promises it counts an
+    /// instant one.
+    nonisolated static func pause(
+        after index: Int, of keyOrButton: KeyOrButton, isDown: Bool
+    ) -> TimeInterval {
+        switch keyOrButton {
+        case .modifier(_, twice: true) where isDown: index == 1 ? between : hold
+        case .keyCombination, .modifier, .mediaKey: gap
+        case .middleButton: 0
+        }
     }
 
     /// The pointer moved to `location`, `delta` whole points from the last event, with the button
@@ -280,6 +296,10 @@ struct HIDPosting: Posting {
     }
 
     nonisolated private static let gap: TimeInterval = 0.01
+
+    /// A double press: how long each press is down, and the rest between the two.
+    nonisolated private static let hold: TimeInterval = 0.08
+    nonisolated private static let between: TimeInterval = 0.1
 
     /// Serial, so two gestures cannot interleave their events.
     private static let queue = DispatchQueue(label: "posting")

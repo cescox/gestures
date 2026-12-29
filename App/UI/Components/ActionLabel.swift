@@ -51,7 +51,7 @@ struct ActionLabel: View {
         switch action {
         case let .press(.keyCombination(combination)):
             combination.symbols.isEmpty ? nil : combination.symbols
-        case let .press(.modifier(key)): key.symbol
+        case let .press(.modifier(key, _)): key.symbol
         case let .press(.mediaKey(key)): key.symbol
         case .press(.middleButton), .launch: nil
         }

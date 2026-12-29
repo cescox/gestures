@@ -32,6 +32,29 @@ import Trackpads
         #expect(up.flags.isDisjoint(with: Self.modifierFlags))
     }
 
+    @Test func aModifierPressedTwiceGoesDownUpAndDownAgainAndComesUpOnce() {
+        let twice = KeyOrButton.modifier(.function, twice: true)
+        let once = KeyOrButton.ModifierKey.function
+
+        let downs = HIDPosting.events(for: twice, isDown: true, at: .zero, flags: [], from: nil)
+        let ups = HIDPosting.events(for: twice, isDown: false, at: .zero, flags: [], from: nil)
+
+        #expect(downs.map(\.flags.rawValue) == [once.pressing, once.releasing, once.pressing].map(\.flags.rawValue))
+        #expect(ups.map(\.flags.rawValue) == [once.releasing.flags.rawValue])
+    }
+
+    @Test func aPressMadeTwiceIsHeldAndSpacedAsAHandWould() {
+        func pause(_ index: Int, _ keyOrButton: KeyOrButton, isDown: Bool = true) -> TimeInterval {
+            HIDPosting.pause(after: index, of: keyOrButton, isDown: isDown)
+        }
+        let twice = KeyOrButton.modifier(.function, twice: true)
+
+        #expect((0 ..< 3).map { pause($0, twice) } == [0.08, 0.1, 0.08])
+        #expect(pause(0, twice, isDown: false) == 0.01)
+        #expect(pause(0, .modifier(.function)) == 0.01)
+        #expect(pause(0, .middleButton) == 0)
+    }
+
     private static let modifierFlags: CGEventFlags = [
         .maskSecondaryFn, .maskControl, .maskAlternate, .maskShift, .maskCommand,
     ]
