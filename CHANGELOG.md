@@ -1,5 +1,15 @@
 # What's new
 
+## 0.7.0
+
+Gestures now speaks your language.
+
+- **14 new languages:** Italian, German, French, Spanish, Brazilian Portuguese, Polish, Russian, Ukrainian, Turkish, Japanese, Korean, Vietnamese, and Simplified and Traditional Chinese. macOS's settings and buttons are named as your Mac shows them. Something worded oddly? Open an issue.
+- **Dictation** is a new action you can give any gesture. It shows while Dictation is on in System Settings, with a shortcut other than the microphone key.
+- **Press a modifier key twice**, such as Fn or Control, with the new Press Twice switch in the gesture's sheet.
+- **Installing is easier.** The download is a disk image, and an app opened from it or from Downloads offers to move itself to Applications.
+- **A security fix** in the part that installs updates.
+
 ## 0.6.0
 
 Drag with the middle button, right from the trackpad.
