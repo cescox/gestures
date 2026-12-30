@@ -59,6 +59,8 @@ struct SystemSettingsCloseUp: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 2)
                 .ringed()
+                // Room for the ring, which would otherwise cross the heading.
+                .padding(.top, 4)
             }
             .padding(6)
             .frame(width: 190, alignment: .leading)
@@ -66,36 +68,23 @@ struct SystemSettingsCloseUp: View {
             .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(.separator) }
             .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
             // Hung below the +, as macOS hangs it, leaving the ring in sight.
-            .offset(x: 26, y: 66)
+            .offset(x: 26, y: 62)
         }
     }
 
     // The foot of the sheet, its buttons where macOS puts them: spread as wide as the sheet where
-    // there is room, Choose Apps running off a faded edge where there is not.
+    // there is room, drawn closer where a language makes them longer, and Choose Apps running off a
+    // faded edge where even that is not enough.
     private var sheetButtons: some View {
-        let buttons = HStack(spacing: 8) {
-            button(.overrideSystemProtections).ringed()
-            Spacer(minLength: 14)
-            // Quieter, words and fill together, as every control left unringed is: Choose Apps
-            // keeps macOS's blue to be known by, without reading as the one to press. Fainter in
-            // dark, where white words keep their contrast on the dimmed blue and would stand out.
-            Group {
-                button(.cancel)
-                button(.chooseApps, isDefault: true)
-            }
-            .opacity(colorScheme == .dark ? 0.35 : 0.6)
-        }
-        .padding(.horizontal, 18)
-        // Room for the ring, which a fade would otherwise cut.
-        .padding(.vertical, 8)
-        .frame(minWidth: 420)
+        let spread = sheetButtonRow(margin: 18, gap: 14)
         return VStack(spacing: 10) {
             textLine(width: 200)
             textLine(width: 140)
             Divider().padding(.top, 6)
             ViewThatFits(in: .horizontal) {
-                buttons
-                buttons
+                spread
+                sheetButtonRow(margin: 10, gap: 0)
+                spread
                     .fixedSize(horizontal: true, vertical: false)
                     // A zero floor, or the frame takes the buttons' width and the close-up
                     // overflows the panel.
@@ -105,6 +94,25 @@ struct SystemSettingsCloseUp: View {
         }
         .padding(.top, 16)
         .frame(maxWidth: .infinity)
+    }
+
+    private func sheetButtonRow(margin: CGFloat, gap: CGFloat) -> some View {
+        HStack(spacing: 8) {
+            button(.overrideSystemProtections).ringed()
+            Spacer(minLength: gap)
+            // Quieter, words and fill together, as every control left unringed is: Choose Apps
+            // keeps macOS's blue to be known by, without reading as the one to press. Fainter in
+            // dark, where white words keep their contrast on the dimmed blue and would stand out.
+            Group {
+                button(.cancel)
+                button(.chooseApps, isDefault: true)
+            }
+            .opacity(colorScheme == .dark ? 0.35 : 0.6)
+        }
+        .padding(.horizontal, margin)
+        // Room for the ring, which a fade would otherwise cut.
+        .padding(.vertical, 8)
+        .frame(minWidth: 420)
     }
 
     // The warnings' OK buttons, their words left out, and Allow under them, which macOS enables
