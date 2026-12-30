@@ -58,7 +58,7 @@ extension Permission {
         AttributedString(
             localized: """
                 It never reads what you type, and nothing leaves your Mac. \
-                [See the code](https://github.com/cescox/mac-gestures).
+                [See the code](https://github.com/cescox/gestures).
                 """,
             comment: """
                 Beside a lock, under the paragraph of onboarding's permission step and under the \

@@ -9271,98 +9271,98 @@
         }
       }
     },
-    "It never reads what you type, and nothing leaves your Mac. [See the code](https://github.com/cescox/mac-gestures).": {
+    "It never reads what you type, and nothing leaves your Mac. [See the code](https://github.com/cescox/gestures).": {
       "comment": "Beside a lock, under the paragraph of onboarding's permission step and under the warnings step in the panel kept beside System Settings: what the app never does with the permission; \"It\" is the app, named just before in both places. The brackets make a link to the app's public source code, so anyone can check; translate the words inside them and keep the address in parentheses unchanged.",
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die App liest nie mit, was du schreibst, und nichts verlässt deinen Mac. [Code ansehen](https://github.com/cescox/mac-gestures)."
+            "value": "Die App liest nie mit, was du schreibst, und nichts verlässt deinen Mac. [Code ansehen](https://github.com/cescox/gestures)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It never reads what you type, and nothing leaves your Mac. [See the code](https://github.com/cescox/mac-gestures)."
+            "value": "It never reads what you type, and nothing leaves your Mac. [See the code](https://github.com/cescox/gestures)."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La app nunca lee lo que escribes y nada sale de tu Mac. [Ver el código](https://github.com/cescox/mac-gestures)."
+            "value": "La app nunca lee lo que escribes y nada sale de tu Mac. [Ver el código](https://github.com/cescox/gestures)."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’app ne lit jamais ce que vous saisissez, et rien ne quitte votre Mac. [Voir le code](https://github.com/cescox/mac-gestures)."
+            "value": "L’app ne lit jamais ce que vous saisissez, et rien ne quitte votre Mac. [Voir le code](https://github.com/cescox/gestures)."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’app non legge mai ciò che scrivi e nulla esce dal tuo Mac. [Guarda il codice](https://github.com/cescox/mac-gestures)."
+            "value": "L’app non legge mai ciò che scrivi e nulla esce dal tuo Mac. [Guarda il codice](https://github.com/cescox/gestures)."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアプリが入力内容を読み取ることはなく、情報がMacの外に送信されることもありません。[ソースコードを見る](https://github.com/cescox/mac-gestures)"
+            "value": "このアプリが入力内容を読み取ることはなく、情報がMacの外に送信されることもありません。[ソースコードを見る](https://github.com/cescox/gestures)"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 앱은 사용자가 입력하는 내용을 절대 읽지 않으며, 어떤 정보도 Mac 외부로 전송하지 않습니다. [코드 보기](https://github.com/cescox/mac-gestures)"
+            "value": "이 앱은 사용자가 입력하는 내용을 절대 읽지 않으며, 어떤 정보도 Mac 외부로 전송하지 않습니다. [코드 보기](https://github.com/cescox/gestures)"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikacja nigdy nie odczytuje tego, co piszesz, i nic nie opuszcza Twojego Maca. [Zobacz kod](https://github.com/cescox/mac-gestures)."
+            "value": "Aplikacja nigdy nie odczytuje tego, co piszesz, i nic nie opuszcza Twojego Maca. [Zobacz kod](https://github.com/cescox/gestures)."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O app nunca lê o que você digita, e nada sai do seu Mac. [Veja o código](https://github.com/cescox/mac-gestures)."
+            "value": "O app nunca lê o que você digita, e nada sai do seu Mac. [Veja o código](https://github.com/cescox/gestures)."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Приложение никогда не читает то, что Вы вводите, и никакие данные не покидают Ваш Mac. [Посмотреть код](https://github.com/cescox/mac-gestures)."
+            "value": "Приложение никогда не читает то, что Вы вводите, и никакие данные не покидают Ваш Mac. [Посмотреть код](https://github.com/cescox/gestures)."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uygulama, yazdıklarınızı hiçbir zaman okumaz ve Mac’inizden dışarıya hiçbir şey göndermez. [Kodu inceleyin](https://github.com/cescox/mac-gestures)."
+            "value": "Uygulama, yazdıklarınızı hiçbir zaman okumaz ve Mac’inizden dışarıya hiçbir şey göndermez. [Kodu inceleyin](https://github.com/cescox/gestures)."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Програма ніколи не читає того, що ви вводите, і нічого не передає за межі вашого Mac. [Переглянути код](https://github.com/cescox/mac-gestures)."
+            "value": "Програма ніколи не читає того, що ви вводите, і нічого не передає за межі вашого Mac. [Переглянути код](https://github.com/cescox/gestures)."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng này không bao giờ đọc nội dung bạn nhập và không có dữ liệu nào rời khỏi máy Mac của bạn. [Xem mã nguồn](https://github.com/cescox/mac-gestures)."
+            "value": "Ứng dụng này không bao giờ đọc nội dung bạn nhập và không có dữ liệu nào rời khỏi máy Mac của bạn. [Xem mã nguồn](https://github.com/cescox/gestures)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "它绝不会读取你键入的内容，也不会有任何数据离开你的Mac。[查看源代码](https://github.com/cescox/mac-gestures)。"
+            "value": "它绝不会读取你键入的内容，也不会有任何数据离开你的Mac。[查看源代码](https://github.com/cescox/gestures)。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "它絕不會讀取你輸入的內容，也不會有任何資料離開你的Mac。[查看程式碼](https://github.com/cescox/mac-gestures)。"
+            "value": "它絕不會讀取你輸入的內容，也不會有任何資料離開你的Mac。[查看程式碼](https://github.com/cescox/gestures)。"
           }
         }
       }

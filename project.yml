@@ -103,7 +103,7 @@ targets:
         # XcodeGen writes fixed placeholders for these, which would win over the build settings.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        SUFeedURL: https://github.com/cescox/mac-gestures/releases/latest/download/appcast.xml
+        SUFeedURL: https://github.com/cescox/gestures/releases/latest/download/appcast.xml
         # The key every update is signed with, in CI, by the private half kept in its secrets.
         SUPublicEDKey: mqmAI2gpwpMmz9SO0yOJdIijlIHXJ+X8JeAPSTT3UqY=
         # A sandboxed app cannot replace itself: an installer outside the sandbox does it.
